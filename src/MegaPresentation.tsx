@@ -57,9 +57,9 @@ export default function MegaPresentation() {
     if (content) { content.scrollTop = 0; content.scrollLeft = 0; }
   }, [state.frameId]);
   const update = useCallback((p: Partial<DeckState>) => setState(s => ({ ...s, ...p })), []);
-  // Listanje knjige: pregledač slika staru stranu (View Transitions API) i okreće je
-  // kao list, a nova strana se pojavi ispod. Bez kopija u DOM-u; uz smanjeno kretanje
-  // ili bez podrške strana se samo smeni.
+  // Prelaz između slajdova (View Transitions API): kratko pretapanje uz blagi pomak
+  // u smeru listanja. Bez kopija u DOM-u; uz smanjeno kretanje ili bez podrške
+  // strana se samo smeni.
   const turnPage = useCallback((dir: 1 | -1, apply: () => void) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     if (presenterMode || reduced || typeof document.startViewTransition !== 'function') { apply(); return; }

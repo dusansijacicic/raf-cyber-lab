@@ -151,4 +151,4 @@ Redosled poglavlja: **SQL injection → IDOR → brute-force → fajlovi (upload
 - **DoS/DDoS** i **man-in-the-middle** su nova poglavlja sa teorijom, pet ilustracija, interaktivnim demoom i poukom.
 - Kviz: XSS pitanje je zamenjeno pitanjem o dužini lozinke.
 
-Animacije: prelazak na sledeći ili prethodni slajd okreće stranu kao list knjige (View Transitions API; stara strana je slika pregledača, pa u DOM-u nema duplikata). Uz to: savijeni ugao strane za listanje, brojač koji se prevrne, tekst koji izranja red po red, slika koja se zakreće u 3D, pečat broja poglavlja, odsjaj preko naslova i spori zum fotografija. Uz smanjeno kretanje sve se isključuje, a strana se samo smeni.
+Animacije: prelazak na sledeći ili prethodni slajd je diskretan — kratko pretapanje uz blagi pomak u smeru listanja (View Transitions API, bez duplikata u DOM-u). Uz to: savijeni ugao strane za listanje, brojač koji se prevrne, tekst koji izranja red po red, slika koja se zakreće u 3D, pečat broja poglavlja, odsjaj preko naslova i spori zum fotografija. Uz smanjeno kretanje sve se isključuje, a strana se samo smeni.
