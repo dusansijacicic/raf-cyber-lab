@@ -1,6 +1,6 @@
 # RAF Cyber Lab — jedna prezentacija na sajtu
 
-Glavni prikaz je objedinjena prezentacija sa **135 slajdova**, uključujući 32 teorijska uvoda, 40 uzastopnih ilustracija, osam ugrađenih demonstracija i pet kviz pitanja. Sažeti tok ima 68 slajdova i tri pitanja. Svaka tema počinje teorijom, pre konkretnog primera.
+Glavni prikaz je objedinjena prezentacija sa **142 slajda**, uključujući 32 teorijska uvoda, 40 uzastopnih ilustracija, osam ugrađenih demonstracija i pet kviz pitanja. Sažeti tok ima 73 slajda i tri pitanja. Svaka tema počinje teorijom, pre konkretnog primera.
 
 ## Novo poglavlje: savremene pretnje i AI
 
@@ -48,7 +48,7 @@ npm run preview
 
 U Windows PowerShell-u koristi `npm.cmd` ako je blokiran `npm.ps1`. Vite sluša na `http://127.0.0.1:5173`; produkcioni preview podrazumevano na portu 4173. Browser provera podrazumeva pokrenut server; drugu adresu postavi kroz `LAB_TEST_URL`.
 
-`npm test` proverava model simulacija, oba plana i redosled prezentacije. `npm run test:mega` prolazi svih slajdova (135), osam demoa, kviz, prozor predavača, animacije, reduced motion i mobilne rasporede. Za kompatibilnost, prethodni laboratorijski prikaz ostaje na `?lab=1`, sa njegovim proverama `npm run test:browser`. Glavni sajt otvara novu objedinjenu prezentaciju.
+`npm test` proverava model simulacija, oba plana i redosled prezentacije. `npm run test:mega` prolazi svih slajdova (142), osam demoa, kviz, prozor predavača, animacije, reduced motion i mobilne rasporede. Za kompatibilnost, prethodni laboratorijski prikaz ostaje na `?lab=1`, sa njegovim proverama `npm run test:browser`. Glavni sajt otvara novu objedinjenu prezentaciju.
 
 ## Struktura
 
@@ -72,7 +72,7 @@ node scripts/make-offline.mjs
 python scripts/package-delivery.py
 ```
 
-Samostalni HTML sadrži sve biblioteke, stilove i Roboto font, bez mrežnog preuzimanja fontova ili API-ja. PowerPoint fajlovi od 24/39 slajdova ostaju kao kraća rezerva; aktuelna glavna prezentacija na sajtu ima 135 slajdova. Interakcije i nova ilustrovana priča rade direktno na sajtu i u ažuriranom HTML fajlu.
+Samostalni HTML sadrži sve biblioteke, stilove i Roboto font, bez mrežnog preuzimanja fontova ili API-ja. PowerPoint fajlovi od 24/39 slajdova ostaju kao kraća rezerva; aktuelna glavna prezentacija na sajtu ima 142 slajda. Interakcije i nova ilustrovana priča rade direktno na sajtu i u ažuriranom HTML fajlu.
 
 Za PowerPoint koristi `RAF_Cyber_Lab_VELIKI_FONT.pptx` ili `RAF_Cyber_Lab_50_min_VELIKI_FONT.pptx` iz `ISPORUKA`. Obe kopije imaju uvećan tekst u Tahomi, kod u Consolasu i sačuvane izvorne animacije (110/174). Originalne datoteke ostaju sačuvane. Skripta `scripts/large-powerpoint.ps1` pravi nove kopije pomoću instaliranog PowerPoint-a i proverava prelivanje svih tekstualnih polja; ne zatvara korisnikove dokumente.
 
@@ -96,7 +96,7 @@ Skripta za pripremu je u `ISPORUKA/TEORIJA_NAPADA.md`, odnosno `public/TEORIJA_N
 
 ## Vibe coding — dopuna
 
-Četiri slajda: osnovna ideja u uvodu, interaktivna provera prototipa u četiri koraka, povezivanje sa IDOR/SQL/XSS/tajnama/paketima i provere pre javne objave. Detaljna skripta sa govorom i izvorima je u `public/VIBE_CODING.md`; generiše se naredbom `node scripts/make-vibe-guide.mjs` pre build-a. Provera novih kadrova i interakcije: `node scripts/vibe-check.mjs` uz preview na 4173.
+Četiri slajda: osnovna ideja u uvodu, interaktivna provera prototipa u četiri koraka, povezivanje sa IDOR/SQL/unosom/tajnama/paketima i provere pre javne objave. Detaljna skripta sa govorom i izvorima je u `public/VIBE_CODING.md`; generiše se naredbom `node scripts/make-vibe-guide.mjs` pre build-a. Provera novih kadrova i interakcije: `node scripts/vibe-check.mjs` uz preview na 4173.
 
 Kratko predstavljanje Dušana Šijačića je drugi slajd u oba toka. Podaci koje je predavač dostavio su u `src/data/presenterProfile.ts`, prikaz u `SpeakerIntro.tsx`, a govor u sinhronizovanim beleškama. Uvod ističe devet godina rada kao saradnika u nastavi na RAF-u, skoro dve decenije podučavanja i oblasti relevantne za temu. Datum rođenja i puna radna biografija nisu deo slajda.
 
@@ -141,3 +141,14 @@ Dugme **Predavač**, beleške na ekranu (N) i adrese `?presenter=mega` i `?lab=1
 Ograničenje: ovo je zaključavanje u pregledaču, za statički sajt. Učenik sa linkom ne može da klikne do beleški, ali tekst beleški je i dalje u JavaScript paketu sajta, a `VODIC_ZA_PREDAVACA.md` i `TRANSKRIPT_PREDAVACA.md` su dostupni preko svoje adrese. Za pravu zaštitu potrebna je serverska provera.
 
 Browser provere (`scripts/*-check.mjs`) dobijaju pristup preko `scripts/presenter-access.mjs`, bez lozinke u kodu.
+
+## Novi redosled napada i listanje knjige — 27. novembar 2026.
+
+Redosled poglavlja: **SQL injection → IDOR → brute-force → fajlovi (upload) → phishing → DoS/DDoS → man-in-the-middle → CSRF**. XSS je uklonjen iz prezentacije. Sesija više nije poseban napad: pojmovi sesije, tokena i kolačića (Secure, HttpOnly, SameSite) objašnjeni su u uvodu, na slajdovima „Prijava jednom. Propusnica za svaki klik.“ i „Tri oznake na ceduljici.“, jer ih koriste brute-force, man-in-the-middle i CSRF.
+
+- **Brute-force** dobija tri slajda pre primera: rečnički napad (kako „marko“ postaje „Marko2008!“), skup znakova (osnova na stepen dužine) i interaktivni kalkulator vremena pogađanja sa četiri pretpostavljene brzine (online sa ograničenjem i bez njega, ukradena baza sa sporim i brzim hešom) i prekidačem „u rečniku je“. Računica je u `src/data/deepDive.ts` i pokrivena je testovima.
+- **Fajlovi** dobijaju dva slajda: prvi bajtovi fajla naspram imena i MIME tipa, i četiri stanice puta fajla (prijem, obrada, čuvanje, prikaz).
+- **DoS/DDoS** i **man-in-the-middle** su nova poglavlja sa teorijom, pet ilustracija, interaktivnim demoom i poukom.
+- Kviz: XSS pitanje je zamenjeno pitanjem o dužini lozinke.
+
+Animacije: prelazak na sledeći ili prethodni slajd okreće stranu kao list knjige (View Transitions API; stara strana je slika pregledača, pa u DOM-u nema duplikata). Uz to: savijeni ugao strane za listanje, brojač koji se prevrne, tekst koji izranja red po red, slika koja se zakreće u 3D, pečat broja poglavlja, odsjaj preko naslova i spori zum fotografija. Uz smanjeno kretanje sve se isključuje, a strana se samo smeni.

@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { getNotes, getPlan, scenarios, questions, formatMinute } from './scenario';
-import { initialDemo, performStep, resultFor, sqlTableRemoved, TEST_COMMENT, TEST_SQL } from './simulation';
+import { initialDemo, performStep, resultFor, sqlTableRemoved, TEST_SQL } from './simulation';
+import { alphabetSize, crackTime, formatCombinations, log10Combinations, plural } from './deepDive';
 
 describe('plan predavanja', () => {
   it.each([30, 50] as const)('plan od %i minuta nema praznine ni preklapanja', duration => {
@@ -12,7 +13,7 @@ describe('plan predavanja', () => {
     plan.forEach(slide => expect(getNotes(slide.id).length).toBeGreaterThan(0));
   });
   it('osnovni plan prikazuje četiri glavna demoa i zajedničke kartice', () => {
-    expect(getPlan(30).map(p => p.id)).toEqual(['intro', 'architecture', 'sql', 'idor', 'xss', 'brute', 'quick', 'quiz', 'outro']);
+    expect(getPlan(30).map(p => p.id)).toEqual(['intro', 'architecture', 'sql', 'idor', 'brute', 'upload', 'quick', 'quiz', 'outro']);
     expect(getPlan(50).filter(p => scenarios.some(s => s.id === p.id))).toHaveLength(8);
     expect(formatMinute(29.5)).toBe('29:30');
   });
@@ -64,11 +65,15 @@ describe('determinističke simulacije', () => {
     expect(resultFor('idor', { ...s, selected: 16 }).title).toContain('403');
     expect(resultFor('idor', { ...s, selected: 17, safe: false }).tone).toBe('bad');
   });
-  it('XSS marker je samo tekst; zaštićeni prikaz ima bezbedan ishod', () => {
-    const s = { ...initialDemo(), tested: true, input: TEST_COMMENT };
-    expect(resultFor('xss', s).tone).toBe('bad');
-    expect(resultFor('xss', { ...s, safe: true }).tone).toBe('good');
-    expect(resultFor('xss', { ...s, input: 'Super slika!' }).tone).toBe('good');
+  it('DoS: normalan saobraćaj prolazi, poplava daje 503, zaštita vraća 200 pravom korisniku', () => {
+    const normal = performStep('dos', 0, initialDemo('dos'));
+    expect(resultFor('dos', normal).title).toContain('200');
+    const flood = performStep('dos', 1, normal);
+    expect(resultFor('dos', flood).title).toContain('503');
+    expect(resultFor('dos', flood).tone).toBe('bad');
+    const guarded = performStep('dos', 3, performStep('dos', 2, flood));
+    expect(resultFor('dos', guarded).title).toContain('429');
+    expect(resultFor('dos', guarded).tone).toBe('good');
   });
   it('puna provera razlikuje JPEG, PDF i sumnjivu virtuelnu datoteku', () => {
     const s = { ...initialDemo(), tested: true, safe: true };
@@ -78,13 +83,35 @@ describe('determinističke simulacije', () => {
     expect(resultFor('upload', { ...s, selected: 2, safe: false }).tone).toBe('bad');
     expect(initialDemo('upload').selected).toBe(0);
   });
-  it('zaštitni slojevi ne poništavaju automatski već kompromitovanu sesiju', () => {
-    const compromised = performStep('session', 1, initialDemo('session'));
-    const protections = performStep('session', 2, compromised);
-    expect(protections.safe).toBe(true);
-    expect(protections.tested).toBe(false);
-    const revoked = performStep('session', 3, protections);
-    expect(resultFor('session', revoked).title).toContain('poništena');
+  it('MitM: bez HTTPS-a posrednik čita, sa HTTPS-om vidi samo bajtove', () => {
+    const connected = performStep('mitm', 0, initialDemo('mitm'));
+    expect(connected.revealed).toBe(true);
+    expect(resultFor('mitm', connected).tone).toBe('neutral');
+    const plain = performStep('mitm', 1, connected);
+    expect(resultFor('mitm', plain).tone).toBe('bad');
+    const https = performStep('mitm', 2, plain);
+    expect(https.safe).toBe(true);
+    expect(https.tested).toBe(false);
+    expect(resultFor('mitm', performStep('mitm', 3, https)).title).toContain('Šifrovano');
+  });
+});
+describe('računica za pogađanje lozinke', () => {
+  it('broji kombinacije kao osnovu na stepen dužine', () => {
+    expect(alphabetSize(['digits'])).toBe(10);
+    expect(alphabetSize(['lower', 'upper', 'digits'])).toBe(62);
+    expect(alphabetSize(['digits', 'lower', 'upper', 'symbols'])).toBe(95);
+    expect(formatCombinations(log10Combinations(10, 4))).toBe('10.000');
+    expect(formatCombinations(log10Combinations(26, 8))).toBe('≈ 209 milijardi');
+  });
+  it('vreme raste sa dužinom i zavisi od brzine pogađanja', () => {
+    expect(crackTime(26, 8, 1e10).text).toBe('21 sekunda');
+    expect(crackTime(26, 16, 1e10).level).toBe('long');
+    expect(crackTime(95, 12, 100).text).toBe('duže od starosti svemira');
+    expect(crackTime(10, 4, 10 / 60).text).toBe('17 sati');
+  });
+  it('koristi pravilne srpske oblike uz broj', () => {
+    expect([1, 2, 5, 11, 21, 22, 25].map(n => plural(n, 'dan', 'dana', 'dana'))).toEqual(['dan', 'dana', 'dana', 'dana', 'dan', 'dana', 'dana']);
+    expect(plural(2, 'godina', 'godine', 'godina')).toBe('godine');
   });
 });
 describe('kviz', () => {

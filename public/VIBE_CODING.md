@@ -91,7 +91,7 @@ Ovo su tačke pregleda, a ne tvrdnja da se svaka javlja u svakom generisanom pro
 [Otvori slajd](https://raf-cyber-lab.vercel.app/#vibe-coding-rizici)
 
 - **IDOR / DOZVOLE — Ko sme da pristupi?** Autorizaciju proverava server za svaku radnju i konkretan resurs.
-- **SQL / XSS — Kako se koristi unos?** Vrednosti ostaju podaci; prikaz i upit traže odgovarajuće zaštite.
+- **SQL / UNOS — Kako se koristi unos?** Vrednosti ostaju podaci; prikaz i upit traže odgovarajuće zaštite.
 - **TAJNE / PODACI — Šta stiže u browser?** Poverljivi serverski ključevi ne ulaze u javni paket, repozitorijum ni logove.
 - **PAKETI / ODRŽAVANJE — Šta smo uvezli?** Proveri poreklo, verzije i poznate probleme; planiraj bezbedne nadogradnje.
 

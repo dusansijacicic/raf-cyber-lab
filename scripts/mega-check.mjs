@@ -82,7 +82,7 @@ try{
   await expect(page.locator('.m-map-chapter button')).toHaveCount(total);
   await page.getByRole('button',{name:'40 min · sažeto',exact:true}).click();
   const shortCount=await page.locator('.m-map-chapter button').count();expect(shortCount).toBeLessThan(total);
-  expect(shortCount).toBe(68);
+  expect(shortCount).toBe(73);
   await page.getByRole('button',{name:'75 min · kompletno',exact:true}).click();
   await page.keyboard.press('Escape');
   await page.goto(`${base}#sql-slika-3`);await expect(page.locator('.m-story-art')).toHaveAttribute('data-step','2');
@@ -94,7 +94,7 @@ try{
   console.log('Pregled, oba trajanja, zasebne beleške i sinhronizacija: OK');
   for(const width of [360,390,768]){
     await page.setViewportSize({width,height:844});
-    for(const id of ['pocetak','posao-programera','put-zahteva-1','sql-slika-4','idor-slika-5','xss-slika-4','brute-slika-5','csrf-slika-4','upload-slika-5','phishing-rnicrosoft','phishing-slika-3','session-slika-5','sql-demonstracija','sql-pouka','velika-slika','trend-paketi','trend-lanac-isporuke','trend-provera-paketa','trend-adaptivni-malver','trend-ai-malver','trend-ai-odbrana','trend-ai-programer','trend-ai-agent']){
+    for(const id of ['pocetak','posao-programera','put-zahteva-1','sql-slika-4','idor-slika-5','dos-slika-4','brute-slika-5','csrf-slika-4','upload-slika-5','phishing-rnicrosoft','phishing-slika-3','mitm-slika-5','sql-demonstracija','sql-pouka','velika-slika','trend-paketi','trend-lanac-isporuke','trend-provera-paketa','trend-adaptivni-malver','trend-ai-malver','trend-ai-odbrana','trend-ai-programer','trend-ai-agent']){
       await page.goto(`${base}#${id}`);await expect(page.locator('.m-content')).toBeVisible();await fits(page,`${width}px ${id}`);
     }
     if(width===390){await page.goto(base);await page.screenshot({path:path.join(out,'mobile-cover.png')});await page.goto(`${base}#phishing-rnicrosoft`);await page.screenshot({path:path.join(out,'mobile-rnicrosoft.png')});}

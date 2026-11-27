@@ -35,8 +35,8 @@ try {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.getByRole('button', { name: 'Pregled simulacija', exact: true }).click();
   await expect(page.locator('.library-card')).toHaveCount(8);
-  const ids = ['sql', 'idor', 'xss', 'brute', 'csrf', 'upload', 'phishing', 'session'];
-  const vulnerableAt = [2, 1, 2, 1, 1, 2, 1, 1];
+  const ids = ['sql', 'idor', 'brute', 'upload', 'phishing', 'dos', 'mitm', 'csrf'];
+  const vulnerableAt = [2, 1, 1, 2, 1, 1, 1, 1];
   // The application continues operating while all network access is disabled.
   await context.setOffline(true);
   for (let i = 0; i < ids.length; i++) {
@@ -52,10 +52,8 @@ try {
     }
     await expect(modal.locator('.outcome.good')).toBeVisible();
     await expect(modal.getByRole('button', { name: 'Zaštićeno', exact: true })).toHaveAttribute('aria-pressed', 'true');
-    if (ids[i] === 'xss') {
-      await expect(modal.locator('.comment-result p')).toContainText('<script>');
-      expect(await page.evaluate(() => document.querySelector('.comment-result script'))).toBe(null);
-    }
+    if (ids[i] === 'mitm') await expect(modal.locator('.session-ticket code')).toContainText('9f 3a');
+    if (ids[i] === 'dos') await expect(modal.locator('.dos-row b')).toHaveText('200');
     await modal.getByRole('button', { name: 'Pokaži kod', exact: true }).click();
     await expect(page.locator('.code-modal')).toBeVisible();
     await page.keyboard.press('Escape');
@@ -110,7 +108,7 @@ try {
   await page.keyboard.press('ArrowRight');
   await expect(presenter.locator('.presenter-layout h1')).toHaveText('IDOR');
   await presenter.getByRole('button', { name: 'Sledeće', exact: true }).click();
-  await expect(page.locator('.demo-heading h1')).toContainText('XSS');
+  await expect(page.locator('.demo-heading h1')).toContainText('Brute-force');
   await presenter.screenshot({ path: path.join(output, 'presenter.png'), fullPage: true });
   await presenter.close();
   passed('Zaseban prozor: kompletan govor i dvosmerna sinhronizacija slajda');
@@ -131,7 +129,7 @@ try {
   for (let i = 0; i < 4; i++) await page.getByRole('button', { name: /Otkrij sledeću ideju/ }).click();
   await expect(page.locator('.quick-card.revealed')).toHaveCount(4);
   await page.getByRole('button', { name: 'Otvori kratki demo', exact: true }).first().click();
-  await expect(page.locator('.library-demo-modal .demo-heading h1')).toHaveText('CSRF.');
+  await expect(page.locator('.library-demo-modal .demo-heading h1')).toHaveText('Phishing.');
   await page.keyboard.press('Escape');
   await page.keyboard.press('ArrowRight');
   await expect(page.locator('.quiz-count')).toContainText('/ 03');

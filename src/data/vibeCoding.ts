@@ -59,7 +59,7 @@ export const vibeCaseSteps = [
 
 export const vibeRisks = [
   { tag: 'IDOR / DOZVOLE', title: 'Ko sme da pristupi?', text: 'Autorizaciju proverava server za svaku radnju i konkretan resurs.' },
-  { tag: 'SQL / XSS', title: 'Kako se koristi unos?', text: 'Vrednosti ostaju podaci; prikaz i upit traže odgovarajuće zaštite.' },
+  { tag: 'SQL / UNOS', title: 'Kako se koristi unos?', text: 'Vrednosti ostaju podaci; prikaz i upit traže odgovarajuće zaštite.' },
   { tag: 'TAJNE / PODACI', title: 'Šta stiže u browser?', text: 'Poverljivi serverski ključevi ne ulaze u javni paket, repozitorijum ni logove.' },
   { tag: 'PAKETI / ODRŽAVANJE', title: 'Šta smo uvezli?', text: 'Proveri poreklo, verzije i poznate probleme; planiraj bezbedne nadogradnje.' }
 ];

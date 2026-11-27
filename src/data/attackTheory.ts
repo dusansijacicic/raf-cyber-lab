@@ -125,58 +125,6 @@ export const attackTheory: Record<DemoId, AttackTheory> = {
     },
     sources: [source('OWASP · IDOR', cs('Insecure_Direct_Object_Reference_Prevention')), history2007, history2013, current]
   },
-  xss: {
-    question: 'Ko odlučuje šta je na stranici tekst, a šta aktivan kod?',
-    historicalSummary: 'XSS je A1 u OWASP listi 2007. i A3 u 2013; 2025. je obuhvaćen kategorijom Injection.',
-    preventionSummary: 'Preventabilan uz bezbedno prikazivanje za svaki kontekst; HTML zahteva sanitizaciju.',
-    pages: {
-      idea: {
-        title: 'XSS:\ntuđ sadržaj dobija moć koda.',
-        lead: 'Cross-Site Scripting nastaje kada nepoverljiv sadržaj dospe na mesto gde ga browser tumači kao aktivan sadržaj aplikacije.',
-        points: [
-          { title: 'Gde se događa', text: 'U browseru osobe koja otvara ranjivu stranicu, u kontekstu njenog sajta.' },
-          { title: 'Ideja napada', text: 'Preći granicu između korisničkog sadržaja i programa koji upravlja stranicom.' },
-          { title: 'Moguće posledice', text: 'Izmena prikaza, obmanjujuće radnje ili pristup podacima dostupnim stranici.' }
-        ],
-        detail: 'XSS nije napad na SQL bazu. Ovde pogrešno tumači browser. Zamislite oglasnu tablu: svako može okačiti poruku, ali poruka ne sme postati pravilo koje upravlja celom tablom. Konkretan efekat zavisi od mesta prikaza i zaštita aplikacije.',
-        speech: 'Najpre razdvoji SQL i XSS pitanjem: „Ko sada tumači unos?“ Ovde je odgovor browser. Naglasi da ne pokazujemo samo ružan tekst u komentaru, već problem kada sadržaj dobije ovlašćenja stranice.'
-      },
-      mechanism: {
-        title: 'Isti problem.\nViše puteva do stranice.',
-        lead: 'Nazivi opisuju put sadržaja; presudan ostaje način na koji se koristi.',
-        points: [
-          { title: 'Stored · sačuvani', text: 'Sadržaj se sačuva i kasnije prikaže drugim posetiocima.' },
-          { title: 'Reflected · vraćeni', text: 'Sadržaj iz zahteva se odmah uključi u odgovor stranice.' },
-          { title: 'DOM-based', text: 'Kod u browseru nebezbedno povezuje izvor podataka i mesto upisa u DOM.' }
-        ],
-        detail: 'DOM je model elemenata stranice kojim skripte upravljaju. DOM-based opisuje klijentski uzrok i može se preklapati sa drugim podelama. Oznake koje liče na HTML nisu dovoljne za XSS: važni su kontekst i opasno mesto upisa. Kodiranje za tekst nije automatski pravilno za URL ili JavaScript.',
-        speech: 'Za svaki put upotrebi po jednu rečenicu, bez payload-a. Pitaj: „Da li svaki komentar sa zagradama postaje napad?“ Ne — odlučuje način upotrebe. U primeru ćemo bezbedno animirati posledicu, bez izvršavanja unosa.'
-      },
-      history: {
-        title: 'Framework pomaže.\nGranica ostaje.',
-        lead: 'XSS je među dugo dokumentovanim rizicima veb aplikacija.',
-        points: [
-          { title: '2007', text: 'Cross-Site Scripting je A1 na OWASP listi.' },
-          { title: '2013', text: 'XSS je A3; i dalje je zasebna kategorija.' },
-          { title: '2025', text: 'XSS je deo kategorije A05 Injection, zajedno sa drugim vrstama ubrizgavanja.' }
-        ],
-        detail: 'Ovo ne dokazuje da je 2007. bio globalni vrhunac. Moderne biblioteke često bezbedno prikazuju običan tekst, ali mogu nuditi i zaobilazne puteve za sirov HTML. U našem nastavnom modelu ključno pitanje je da li programer čuva bezbedan način prikaza pri svakoj izmeni.',
-        speech: 'Reci: „React nam pomaže kada ga koristimo kako je predviđeno. To nije obećanje da je svaka React aplikacija imuna.“ Poveži istoriju sa praksom: bezbedna podrazumevana opcija vredi samo ako je ne zaobiđemo.'
-      },
-      prevention: {
-        title: 'Prikaži sadržaj.\nSačuvaj njegovu ulogu.',
-        lead: 'Zaštita mora odgovarati mestu na kom podatak završava.',
-        points: [
-          { title: 'Običan tekst', text: 'Koristi bezbedne tekstualne API-je i odgovarajuće izlazno kodiranje.' },
-          { title: 'Kada je HTML potreban', text: 'Primeni održavanu sanitizaciju; izbegavaj opasne kontekste i naknadno kvarenje rezultata.' },
-          { title: 'Dodatni slojevi', text: 'CSP ograničava neke posledice. Testiraj sva mesta prikaza i održavaj zavisnosti.' }
-        ],
-        detail: 'CSP je politika browsera za dozvoljene izvore i ponašanja sadržaja; sama nije zamena za bezbedan prikaz. HTTPS štiti prenos, a ne rešava XSS. HttpOnly ograničava čitanje kolačića iz skripte, ali ne sprečava svaku radnju već prisutnog zlonamernog koda.',
-        speech: 'Traži da publika dovrši: „Komentar treba da ostane… tekst.“ Potom prikaži primer. U popravci objasni šta tačno React tekstualna interpolacija radi i zašto pravila ne preslikavamo nekritički na druge kontekste.'
-      }
-    },
-    sources: [source('OWASP · XSS', cs('Cross_Site_Scripting_Prevention')), source('OWASP · DOM XSS', cs('DOM_based_XSS_Prevention')), history2007, history2013, current]
-  },
   brute: {
     question: 'Šta ako je provera lozinke tačna, ali broj pokušaja nije ograničen?',
     historicalSummary: 'NIST smernice iz 2017. već obrađuju rate limiting; izdanje 2025. nastavlja taj zahtev.',
@@ -228,58 +176,6 @@ export const attackTheory: Record<DemoId, AttackTheory> = {
       }
     },
     sources: [source('OWASP · autentikacija', cs('Authentication')), source('OWASP · credential stuffing', cs('Credential_Stuffing_Prevention')), nist, source('NIST · izdanje 2017', 'https://pages.nist.gov/800-63-3/sp800-63b.html')]
-  },
-  csrf: {
-    question: 'Da li važeća sesija dokazuje da je korisnik želeo ovu radnju?',
-    historicalSummary: 'CSRF je A5 u OWASP listi 2007, A8 u 2013; zaštita i danas zavisi od arhitekture.',
-    preventionSummary: 'Preventabilan za konkretne tokove uz provere zahteva; SameSite je deo odbrane.',
-    pages: {
-      idea: {
-        title: 'CSRF:\nsesija bez namere.',
-        lead: 'Cross-Site Request Forgery navodi browser prijavljenog korisnika da pošalje neželjeni zahtev aplikaciji kojoj taj korisnik veruje.',
-        points: [
-          { title: 'Šta se zloupotrebljava', text: 'Autentikacioni podatak koji browser u odgovarajućim okolnostima automatski prilaže zahtevu.' },
-          { title: 'Ideja napada', text: 'Izazvati promenu u ime korisnika bez odgovarajuće provere porekla i namere zahteva.' },
-          { title: 'Moguće posledice', text: 'Neželjene promene postavki ili druge radnje koje nalog inače sme da izvrši.' }
-        ],
-        detail: 'Napadač ne mora pročitati odgovor da bi neželjena promena bila problem. CSRF nije isto što i krađa lozinke ili XSS: zahtevu daje identitet postojeća sesija. Primer za publiku je uredno potpisan nalog čiji sadržaj vlasnik nije nameravao da pošalje.',
-        speech: 'Ponovi dva odvojena pitanja: „Ko je korisnik?“ i „Zašto je ovaj zahtev stigao?“ Prvo može imati tačan odgovor, a da druga provera nedostaje. Tek zatim uvedi dva taba u budućem primeru.'
-      },
-      mechanism: {
-        title: 'Kada browser\npostane posrednik.',
-        lead: 'Rizik postoji kada se spoje uslovi za slanje i nedostaju provere na prijemnoj strani.',
-        points: [
-          { title: '01 · Važeća prijava', text: 'Korisnik ima akreditiv koji browser može automatski poslati uz zahtev.' },
-          { title: '02 · Izazvan zahtev', text: 'Nepouzdana stranica može pokrenuti zahtev za radnju pod uslovima browsera.' },
-          { title: '03 · Nedostaje potvrda', text: 'Server prihvata promenu bez odgovarajućeg tokena ili drugih provera zahteva.' }
-        ],
-        detail: 'Pravila kolačića, metoda i načina slanja utiču na izvodljivost. API koji prihvata samo eksplicitni Authorization header ima drugačiji profil rizika od automatski poslatog kolačića. CORS nije univerzalni lek: ograničavanje čitanja odgovora ne sprečava svako slanje zahteva.',
-        speech: 'Nemoj reći da svaki drugi tab uvek nosi sesiju. Pređi kroz uslove i reci da arhitektura određuje zaštitu. Pomozi publici da razlikuje „može da izazove promenu“ od „može da pročita sve podatke“.'
-      },
-      history: {
-        title: 'Zaštite napreduju.\nProvere ostaju potrebne.',
-        lead: 'CSRF je dugo prepoznat, a biblioteke i browseri daju slojeve odbrane.',
-        points: [
-          { title: '2007', text: 'CSRF je A5 na OWASP Top 10 listi.' },
-          { title: '2013', text: 'CSRF je A8. Niži rang nije dokaz da je problem nestao.' },
-          { title: 'Danas', text: 'OWASP smernice kombinuju tokene, osobine kolačića i provere konteksta zahteva.' }
-        ],
-        detail: 'Ovo su istorijski orijentiri iz konkretnih izdanja, ne univerzalna statistika napada. U nastavnoj proceni relevantnost zavisi od toga kako aplikacija autentikuje zahteve i menja stanje. Zaštita ugrađena u framework mora biti uključena i pravilno korišćena.',
-        speech: 'Pitaj: „Ako je problem star, da li smemo da isključimo kontrolu koju biblioteka već pruža?“ Poveži odgovor sa novim endpointima i izuzecima koji mogu zaobići postojeću zaštitu.'
-      },
-      prevention: {
-        title: 'Potvrdi zahtev.\nSačuvaj stanje.',
-        lead: 'Koristi podržani mehanizam frameworka i proveravaj radnje koje menjaju podatke.',
-        points: [
-          { title: 'Osnovni mehanizam', text: 'Odgovarajući CSRF token i serverska validacija; ne menjaj stanje običnim GET zahtevom.' },
-          { title: 'Dodatne provere', text: 'SameSite politika i odgovarajuće Origin/Referer ili Fetch Metadata provere.' },
-          { title: 'Osetljive promene', text: 'Po potrebi traži ponovnu potvrdu i testiraj odbijanje nedostajućeg ili nevažećeg tokena.' }
-        ],
-        detail: 'SameSite=Lax nije zabrana svih cross-site zahteva. Token nije univerzalna odbrana od XSS-a, koji može delovati iz samog sajta. Autentikacija i autorizacija i dalje su potrebne. Popravka je proverljiva za konkretan tok; ne postoji jedan atribut koji rešava svaku arhitekturu.',
-        speech: 'Pre primera traži formulaciju: „Prijavljen ne znači da je želeo ovu promenu.“ Zatim pokaži istu radnju bez i sa proverom, bez pravih mrežnih zahteva. U oba slučaja identitet ostaje isti.'
-      }
-    },
-    sources: [source('OWASP · CSRF', cs('Cross-Site_Request_Forgery_Prevention')), history2007, history2013, source('RFC 6265 · cookies', 'https://datatracker.ietf.org/doc/html/rfc6265')]
   },
   upload: {
     question: 'Šta sve aplikacija obećava kada prihvati tuđ fajl?',
@@ -385,56 +281,160 @@ export const attackTheory: Record<DemoId, AttackTheory> = {
     },
     sources: [source('APWG · osnivanje', 'https://education.apwg.org/about-APWG/APWG/'), source('APWG · decembar 2004', 'https://docs.apwg.org/reports/APWGPhishingActivityReport-December2004.pdf'), nist, source('OWASP · MFA', cs('Multifactor_Authentication'))]
   },
-  session: {
-    question: 'Zašto digitalnu propusnicu štitimo i nakon uspešne prijave?',
-    historicalSummary: 'Cookies su standardizovani u RFC 2109 iz 1997; RFC 6265 iz 2011. uređuje njihov mehanizam.',
-    preventionSummary: 'Smanjujemo krađu i zloupotrebu; kompromitovana važeća sesija mora umeti da se poništi.',
+  dos: {
+    question: 'Šta ako napad ništa ne krade, nego samo zaustavi uslugu?',
+    historicalSummary: '2000: tinejdžer DDoS-om obara Yahoo i eBay; 2016: Mirai botnet od kamera i rutera.',
+    preventionSummary: 'Smanjuje se granicama, kapacitetom i zaštitom ispred servera; imunost ne postoji.',
     pages: {
       idea: {
-        title: 'Sesija:\nprijava nije kraj zaštite.',
-        lead: 'Sesija povezuje naredne zahteve sa korisnikom koji je već prošao prijavu. Token često funkcioniše kao digitalna propusnica.',
+        title: 'DoS:\nusluga prestaje da radi.',
+        lead: 'Denial of Service (uskraćivanje usluge) cilja dostupnost: pravi korisnici ne dobijaju odgovor jer su resursi potrošeni.',
         points: [
-          { title: 'Prijava', text: 'Jednom se proverava identitet i uspostavlja stanje prijavljenog korisnika.' },
-          { title: 'Propusnica', text: 'Browser kasnije prilaže identifikator koji server povezuje sa tom sesijom.' },
-          { title: 'Ideja zloupotrebe', text: 'Važeću propusnicu koristi pogrešna osoba; server može prepoznati pogrešnog nosioca.' }
+          { title: 'Šta se troši', text: 'Procesor, memorija, mreža ili disk — svaki ograničen resurs.' },
+          { title: 'Ideja napada', text: 'Zatrpati uslugu zahtevima jeftinim za napadača, a skupim za server.' },
+          { title: 'Moguće posledice', text: 'Sajt ne radi kad je potreban — bez ijednog ukradenog podatka.' }
         ],
-        detail: 'Bearer token se prihvata na osnovu posedovanja. To objašnjava zašto čuvanje lozinke nije dovoljna zaštita posle prijave. Poređenje je ulaznica: onaj ko je pokaže može biti prihvaćen dok važi, čak i ako nije osoba koja ju je prvobitno dobila.',
-        speech: 'Počni pitanjem zašto ne kucamo lozinku pri svakom kliku. Zatim uvedi sesiju i njenu propusnicu. Razdvoji korisnika od dokaza koji server vidi; upravo tu nastaje rizik u našem kasnijem modelu.'
+        detail: 'DDoS je distribuirani DoS: zahtevi stižu sa hiljada uređaja odjednom (botnet), pa blokiranje jedne adrese ne pomaže. Poređenje za publiku: šalter na koji neko dovede hiljadu ljudi bez ikakvog posla — pravi klijenti ne stižu na red.',
+        speech: 'Vrati se na tri cilja sa početka: poverljivost, integritet, dostupnost. Reci: „Do sada smo štitili podatke. Ovde napadač ništa ne čita — samo želi da aplikacija prestane da radi.“'
       },
       mechanism: {
-        title: 'Krađa i fiksacija\nnisu ista stvar.',
-        lead: 'Zaštita obuhvata izdavanje, upotrebu i prestanak važenja sesije.',
+        title: 'Količina ili\nskup zahtev.',
+        lead: 'Uslugu ne obara samo broj zahteva; dovoljan je i mali broj skupih.',
         points: [
-          { title: '01 · Preuzimanje', text: 'Već izdata važeća sesija dospe pogrešnoj osobi i bude ponovo upotrebljena.' },
-          { title: '02 · Fiksacija', text: 'Aplikacija posle prijave nastavi da koristi ranije poznat ili nametnut identifikator.' },
-          { title: '03 · Predugo važenje', text: 'Sesija ostaje upotrebljiva i nakon trenutka kada je pristup trebalo ukinuti.' }
+          { title: '01 · Poplava', text: 'Ogroman broj zahteva ili paketa popuni mrežu ili red za obradu.' },
+          { title: '02 · Skupa operacija', text: 'Teška pretraga, ogroman upload ili spora obrada troše nesrazmerno mnogo.' },
+          { title: '03 · Pojačanje', text: 'Mali upit ka loše podešenom servisu vraća ogroman odgovor ka žrtvi.' }
         ],
-        detail: 'Putevi kompromitovanja mogu uključiti nebezbedan prenos, skladištenje ili druge propuste. Na ovom času ih ne izvodimo. HttpOnly otežava čitanje kolačića skriptom, ali kod koji već radi u stranici može i dalje slati radnje. Važeća sesija zato traži i kontrolu životnog veka.',
-        speech: 'Razdvoji dve metafore: ukradena već izdata ulaznica i izdavanje nove ulaznice sa brojem koji druga osoba već zna. Rotacija pri prijavi rešava određeni problem fiksacije, dok poništavanje rešava prestanak važenja.'
+        detail: 'Aplikacijski DoS cilja logiku: pretragu bez granice veličine, obradu koja se zaglavi, beskonačno čekanje na spor zahtev. Mrežni DoS cilja kapacitet veze. Zato zaštita postoji na više nivoa — od koda do mreže.',
+        speech: 'Pitaj: „Šta je skuplje za server — otvoriti početnu stranicu ili pretražiti sve ocene svih učenika?“ Poveži sa fajlovima: upload od 10 GB je takođe pokušaj iscrpljivanja.'
       },
       history: {
-        title: 'Duga istorija\nveb propusnice.',
-        lead: 'Istorija mehanizma nije isto što i datum prvog napada na njega.',
+        title: 'Od tinejdžera\ndo botneta.',
+        lead: 'Poznati slučajevi pokazuju da je dostupnost meta decenijama.',
         points: [
-          { title: '1997', text: 'RFC 2109 opisuje HTTP upravljanje stanjem pomoću kolačića.' },
-          { title: '2011', text: 'RFC 6265 opisuje Cookie i Set-Cookie i bezbednosna ograničenja mehanizma.' },
-          { title: 'Danas', text: 'OWASP smernice pokrivaju atribute, rotaciju, vremenska ograničenja i poništavanje sesija.' }
+          { title: '2000', text: 'Petnaestogodišnji „Mafiaboy“ DDoS-om obara Yahoo, eBay i CNN.' },
+          { title: '2016', text: 'Mirai botnet od zaraženih kamera i rutera obara DNS servis Dyn i mnoge sajtove.' },
+          { title: '2018', text: 'GitHub odoleva napadu od oko 1,35 Tbps (pojačanje preko memcached servera).' }
         ],
-        detail: 'Ovo su datumi standardizacije, ne tvrdnja kada je preuzimanje sesija bilo najpopularnije. U našem modelu relevantnost proizlazi iz načina rada: dok aplikacija priznaje neku propusnicu, mora kontrolisati njeno izdavanje, zaštitu i važenje, bez obzira na tehnologiju interfejsa.',
-        speech: 'Reci: „Stari standard ne znači da je svaki kolačić nebezbedan.“ Važna je upotreba. Ne mešaj obične postavke sajta sa sesijskim identifikatorom koji može nositi pravo pristupa.'
+        detail: 'Ovo su dokumentovani slučajevi, ne statistika učestalosti. Mirai je pokazao da jeftini uređaji sa fabričkom lozinkom postaju vojska za napad — veza sa poglavljem o pogađanju lozinki. I Mafiaboy i autori Miraija bili su mladi — i odgovarali su pred zakonom.',
+        speech: 'Naglasi: „Kamera sa lozinkom admin/admin nije samo tvoj problem — može da postane deo napada na nekog drugog.“'
       },
       prevention: {
-        title: 'Zaštiti. Ograniči.\nPoništi.',
-        lead: 'Različite kontrole štite različite delove životnog veka sesije.',
+        title: 'Granice, kapacitet,\nzaštita ispred.',
+        lead: 'Cilj je da napad bude skup, a pravi korisnici i dalje usluženi.',
         points: [
-          { title: 'Prenos i browser', text: 'HTTPS; Secure za slanje preko HTTPS-a, HttpOnly protiv čitanja iz skripte, odgovarajući SameSite.' },
-          { title: 'Izdavanje i rok', text: 'Nepredvidljiv token, rotacija pri prijavi i promeni privilegija, ograničeno trajanje.' },
-          { title: 'Prestanak pristupa', text: 'Serverska invalidacija, ispravna odjava i ponovna potvrda identiteta za osetljive radnje.' }
+          { title: 'U kodu', text: 'Ograničenje učestalosti, granice veličine i vremenska ograničenja.' },
+          { title: 'U arhitekturi', text: 'Keširanje, skaliranje i redovi za skupe poslove.' },
+          { title: 'Ispred servera', text: 'CDN i DDoS zaštita upijaju poplavu pre nego što stigne do aplikacije.' }
         ],
-        detail: 'SameSite ograničava određeno cross-site slanje; ne dokazuje ko poseduje već kompromitovan token. Brisanje prikaza login-a nije odjava ako server i dalje prihvata staru propusnicu. Zaštita je skup kontrola; nijedan atribut naknadno ne razlikuje pravog vlasnika od svakog drugog nosioca.',
-        speech: 'Pitaj šta bi trebalo da se desi ako stara propusnica stigne posle odjave. Očekivanje je odbijanje. U primeru ćemo pokazati upravo to ponašanje na izmišljenom tokenu, bez čitanja pravih kolačića.'
+        detail: 'Nijedna mera nije beskonačna: dovoljno veliki napad može da preplavi i dobru zaštitu. Zato postoje i praćenje, upozorenja i plan sa provajderom. Trajno zaključavanje naloga posle pogrešnih lozinki je primer kako i sama zaštita može postati DoS.',
+        speech: 'Pre primera reci: „Pogledaćemo isti server bez i sa granicama. Nema pravih zahteva — sve je animacija u browseru.“'
       }
     },
-    sources: [source('OWASP · sesije', cs('Session_Management')), source('RFC 2109 · 1997', 'https://datatracker.ietf.org/doc/html/rfc2109'), source('RFC 6265 · 2011', 'https://datatracker.ietf.org/doc/html/rfc6265')]
+    sources: [source('OWASP · Denial of Service', cs('Denial_of_Service')), source('CISA · DoS napadi', 'https://www.cisa.gov/news-events/news/understanding-denial-service-attacks'), source('OWASP API · potrošnja resursa', 'https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/'), source('Cloudflare · Mirai botnet', 'https://www.cloudflare.com/learning/ddos/glossary/mirai-botnet/')]
+  },
+  mitm: {
+    question: 'Ko još može da vidi tvoje podatke dok putuju do sajta?',
+    historicalSummary: 'Firesheep 2010. krade sesije na Wi-Fi-ju; HSTS je iz 2012, a TLS 1.3 iz 2018.',
+    preventionSummary: 'Preventabilno: HTTPS svuda, HSTS i Secure kolačići; upozorenje se ne preskače.',
+    pages: {
+      idea: {
+        title: 'Man-in-the-middle:\nneko je na putu.',
+        lead: 'Napadač se postavi između korisnika i servera, pa može da čita ili menja ono što putuje između njih.',
+        points: [
+          { title: 'Gde se dešava', text: 'Javni Wi-Fi, lažna pristupna tačka ili zaražen ruter na putu.' },
+          { title: 'Ideja napada', text: 'Presresti nešifrovan saobraćaj ili se lažno predstaviti kao sajt.' },
+          { title: 'Moguće posledice', text: 'Pročitane lozinke i sesije, izmenjena stranica ili preuzimanje.' }
+        ],
+        detail: 'Podaci na internetu ne idu direktno: prolaze kroz rutere i mreže koje ne kontrolišemo. Bez šifrovanja, poruka je kao razglednica — svako ko je usput drži može da je pročita i prepravi. Sa šifrovanjem je kao zapečaćeno pismo.',
+        speech: 'Pitaj: „Ko je sve dotakao vašu poruku dok je putovala od telefona do sajta?“ Uvedi razglednicu nasuprot zapečaćenom pismu.'
+      },
+      mechanism: {
+        title: 'Prisluškivanje.\nPodmetanje.',
+        lead: 'Posrednik može samo da gleda, ali i da menja ili da se predstavlja kao neko drugi.',
+        points: [
+          { title: '01 · Pasivno', text: 'Čitanje nešifrovanog saobraćaja: forme, kolačići, poruke.' },
+          { title: '02 · Aktivno', text: 'Izmena odgovora: ubačen link, lažna stranica ili zlonamerno preuzimanje.' },
+          { title: '03 · Spuštanje na HTTP', text: 'Veza ostaje nešifrovana ako sajt ne traži HTTPS (HSTS).' }
+        ],
+        detail: 'TLS, osnova HTTPS-a, daje tri stvari: tajnost (niko ne čita), integritet (niko ne menja neprimećeno) i proveru identiteta servera preko sertifikata. Lažni sertifikat browser prijavljuje upozorenjem — i tu je odluka korisnika presudna.',
+        speech: 'Naglasi razliku: „Katanac znači da je put do tog domena zaštićen. Ne znači da je domen pošten — to je bila lekcija phishinga.“'
+      },
+      history: {
+        title: 'Od Firesheepa\ndo HTTPS-a svuda.',
+        lead: 'Šifrovanje celog veba postalo je podrazumevano tek poslednjih desetak godina.',
+        points: [
+          { title: '2010', text: 'Dodatak Firesheep jednim klikom prikazuje tuđe sesije na otvorenom Wi-Fi-ju.' },
+          { title: '2012', text: 'RFC 6797 standardizuje HSTS: sajt traži da se otvara samo preko HTTPS-a.' },
+          { title: '2018', text: 'RFC 8446 objavljuje TLS 1.3, brži i bezbedniji protokol šifrovanja.' }
+        ],
+        detail: 'Firesheep nije izmislio problem, nego ga je učinio vidljivim: veliki sajtovi su posle toga prešli na HTTPS za sve stranice. Besplatni sertifikati su kasnije učinili HTTPS dostupnim svakom sajtu.',
+        speech: 'Reci: „Pre petnaestak godina ovo je bilo dugme u dodatku za browser. Danas je HTTPS standard — ali samo ako ga sajt zaista sprovodi.“'
+      },
+      prevention: {
+        title: 'Šifruj put.\nNe preskači upozorenje.',
+        lead: 'Zaštita postoji i na strani sajta i na strani korisnika.',
+        points: [
+          { title: 'Za sajt', text: 'HTTPS na svakoj stranici, HSTS i kolačići sa oznakom Secure.' },
+          { title: 'Za korisnika', text: 'Ne klikći „Nastavi svejedno“; na javnoj mreži izbegavaj osetljive radnje.' },
+          { title: 'Za aplikacije', text: 'Proveravaj sertifikate i nikad ne isključuj proveru „privremeno“ u kodu.' }
+        ],
+        detail: 'VPN šifruje put do VPN servera, ali ne zamenjuje HTTPS do samog sajta. HTTPS ne štiti od grešaka u aplikaciji kao što su IDOR ili SQL injection — štiti samo put. Isključena provera sertifikata „samo za test“ često završi u produkciji.',
+        speech: 'Pre primera: „Isti put, dva puta: prvo kao razglednica, pa kao zapečaćeno pismo. Ništa se stvarno ne šalje.“'
+      }
+    },
+    sources: [source('OWASP · Manipulator-in-the-middle', 'https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack'), source('OWASP · TLS', cs('Transport_Layer_Security')), source('OWASP · HSTS', cs('HTTP_Strict_Transport_Security')), source('RFC 6797 · HSTS', 'https://datatracker.ietf.org/doc/html/rfc6797'), source('RFC 8446 · TLS 1.3', 'https://datatracker.ietf.org/doc/html/rfc8446')]
+  },
+  csrf: {
+    question: 'Da li važeća sesija dokazuje da je korisnik želeo ovu radnju?',
+    historicalSummary: 'CSRF je A5 u OWASP listi 2007, A8 u 2013; zaštita i danas zavisi od arhitekture.',
+    preventionSummary: 'Preventabilan za konkretne tokove uz provere zahteva; SameSite je deo odbrane.',
+    pages: {
+      idea: {
+        title: 'CSRF:\nsesija bez namere.',
+        lead: 'Cross-Site Request Forgery navodi browser prijavljenog korisnika da pošalje neželjeni zahtev aplikaciji kojoj taj korisnik veruje.',
+        points: [
+          { title: 'Šta se zloupotrebljava', text: 'Autentikacioni podatak koji browser u odgovarajućim okolnostima automatski prilaže zahtevu.' },
+          { title: 'Ideja napada', text: 'Izazvati promenu u ime korisnika bez odgovarajuće provere porekla i namere zahteva.' },
+          { title: 'Moguće posledice', text: 'Neželjene promene postavki ili druge radnje koje nalog inače sme da izvrši.' }
+        ],
+        detail: 'Napadač ne mora pročitati odgovor da bi neželjena promena bila problem. CSRF nije isto što i krađa lozinke ili sesije: zahtevu daje identitet postojeća, ispravna sesija. Primer za publiku je uredno potpisan nalog čiji sadržaj vlasnik nije nameravao da pošalje.',
+        speech: 'Ponovi dva odvojena pitanja: „Ko je korisnik?“ i „Zašto je ovaj zahtev stigao?“ Prvo može imati tačan odgovor, a da druga provera nedostaje. Tek zatim uvedi dva taba u budućem primeru.'
+      },
+      mechanism: {
+        title: 'Kada browser\npostane posrednik.',
+        lead: 'Rizik postoji kada se spoje uslovi za slanje i nedostaju provere na prijemnoj strani.',
+        points: [
+          { title: '01 · Važeća prijava', text: 'Korisnik ima akreditiv koji browser može automatski poslati uz zahtev.' },
+          { title: '02 · Izazvan zahtev', text: 'Nepouzdana stranica može pokrenuti zahtev za radnju pod uslovima browsera.' },
+          { title: '03 · Nedostaje potvrda', text: 'Server prihvata promenu bez odgovarajućeg tokena ili drugih provera zahteva.' }
+        ],
+        detail: 'Pravila kolačića, metoda i načina slanja utiču na izvodljivost. API koji prihvata samo eksplicitni Authorization header ima drugačiji profil rizika od automatski poslatog kolačića. CORS nije univerzalni lek: ograničavanje čitanja odgovora ne sprečava svako slanje zahteva.',
+        speech: 'Nemoj reći da svaki drugi tab uvek nosi sesiju. Pređi kroz uslove i reci da arhitektura određuje zaštitu. Pomozi publici da razlikuje „može da izazove promenu“ od „može da pročita sve podatke“.'
+      },
+      history: {
+        title: 'Zaštite napreduju.\nProvere ostaju potrebne.',
+        lead: 'CSRF je dugo prepoznat, a biblioteke i browseri daju slojeve odbrane.',
+        points: [
+          { title: '2007', text: 'CSRF je A5 na OWASP Top 10 listi.' },
+          { title: '2013', text: 'CSRF je A8. Niži rang nije dokaz da je problem nestao.' },
+          { title: 'Danas', text: 'OWASP smernice kombinuju tokene, osobine kolačića i provere konteksta zahteva.' }
+        ],
+        detail: 'Ovo su istorijski orijentiri iz konkretnih izdanja, ne univerzalna statistika napada. U nastavnoj proceni relevantnost zavisi od toga kako aplikacija autentikuje zahteve i menja stanje. Zaštita ugrađena u framework mora biti uključena i pravilno korišćena.',
+        speech: 'Pitaj: „Ako je problem star, da li smemo da isključimo kontrolu koju biblioteka već pruža?“ Poveži odgovor sa novim endpointima i izuzecima koji mogu zaobići postojeću zaštitu.'
+      },
+      prevention: {
+        title: 'Potvrdi zahtev.\nSačuvaj stanje.',
+        lead: 'Koristi podržani mehanizam frameworka i proveravaj radnje koje menjaju podatke.',
+        points: [
+          { title: 'Osnovni mehanizam', text: 'Odgovarajući CSRF token i serverska validacija; ne menjaj stanje običnim GET zahtevom.' },
+          { title: 'Dodatne provere', text: 'SameSite politika i odgovarajuće Origin/Referer ili Fetch Metadata provere.' },
+          { title: 'Osetljive promene', text: 'Po potrebi traži ponovnu potvrdu i testiraj odbijanje nedostajućeg ili nevažećeg tokena.' }
+        ],
+        detail: 'SameSite=Lax nije zabrana svih cross-site zahteva. Token ne pomaže ako je zlonamerni kod već unutar samog sajta. Autentikacija i autorizacija i dalje su potrebne. Popravka je proverljiva za konkretan tok; ne postoji jedan atribut koji rešava svaku arhitekturu.',
+        speech: 'Pre primera traži formulaciju: „Prijavljen ne znači da je želeo ovu promenu.“ Zatim pokaži istu radnju bez i sa proverom, bez pravih mrežnih zahteva. U oba slučaja identitet ostaje isti.'
+      }
+    },
+    sources: [source('OWASP · CSRF', cs('Cross-Site_Request_Forgery_Prevention')), history2007, history2013, source('RFC 6265 · cookies', 'https://datatracker.ietf.org/doc/html/rfc6265')]
   }
 };

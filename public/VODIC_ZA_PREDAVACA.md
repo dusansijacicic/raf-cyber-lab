@@ -1,10 +1,10 @@
 # Režija predavanja — RAF Cyber Lab
 
-Glavna prezentacija: https://raf-cyber-lab.vercel.app. Kompletan tok ima 135 slajdova; sažeti ima 68. Ovo uputstvo prati aktuelni sajt i offline HTML. Rezervni PowerPoint fajlovi zadržavaju raniji, kraći raspored.
+Glavna prezentacija: https://raf-cyber-lab.vercel.app. Kompletan tok ima 142 slajda; sažeti ima 73. Ovo uputstvo prati aktuelni sajt i offline HTML. Rezervni PowerPoint fajlovi zadržavaju raniji, kraći raspored.
 
 Tekst je uvećan za prikaz publici: Roboto naslovi, Tahoma tekst, glavni opisi 22–26 px na desktopu. U panelu „Šta se ovde dešava?“ klikni ikonu za uvećanje ako želiš celo objašnjenje u većem prozoru; Esc ga zatvara. Automatsko puštanje zastaje dok čitaš. Roboto je ugrađen i u offline HTML, pa radi bez interneta.
 
-Za rezervni PowerPoint izaberi nove kopije `RAF_Cyber_Lab_VELIKI_FONT.pptx` (24 slajda) ili `RAF_Cyber_Lab_50_min_VELIKI_FONT.pptx` (39 slajdova). Tekst je uvećan, animacije i beleške su sačuvane. One zadržavaju kraći raspored ranije prezentacije; svih 132 slajda dostupno je na sajtu i u HTML-u.
+Za rezervni PowerPoint izaberi nove kopije `RAF_Cyber_Lab_VELIKI_FONT.pptx` (24 slajda) ili `RAF_Cyber_Lab_50_min_VELIKI_FONT.pptx` (39 slajdova). Tekst je uvećan, animacije i beleške su sačuvane. One zadržavaju kraći raspored ranije prezentacije; svih 142 slajda dostupno je na sajtu i u HTML-u.
 
 ## Lično predstavljanje — 30–45 sekundi
 
@@ -26,23 +26,23 @@ Detaljna priprema svih osam tema je u `TEORIJA_NAPADA.md`. Primarni izvori su i 
 
 | Vreme | Tema | Naglasak pre primera |
 |---|---|---|
-| 00:00–07:00 | Problem i uloga programera | Ranjivost, pokušaj i posledica; browser/server/baza; identitet i dozvola. |
-| 07:00–15:00 | SQL injection | Podatak i SQL struktura; uslovi izvršavanja; parametrizacija i prava. |
-| 15:00–23:00 | IDOR | Identifikator nije dozvola; pravilo za korisnika, resurs i radnju. |
-| 23:00–31:00 | XSS | Aktivni sadržaj u browseru; stored/reflected/DOM; zaštita zavisi od konteksta. |
-| 31:00–38:00 | Napadi na prijavu | Brute-force, spraying i stuffing; online naspram offline zaštite. |
-| 38:00–45:00 | CSRF | Sesija ne dokazuje nameru; token i drugi slojevi provere zahteva. |
-| 45:00–52:00 | Upload | Prijem, obrada, čuvanje i prikaz; naziv i MIME nisu dokaz bezbednosti. |
-| 52:00–59:00 | Phishing | Poverenje, hitnost i identitet; nezavisna provera pre primera rnicrosoft. |
-| 59:00–66:00 | Sesije | Digitalna propusnica, krađa i fiksacija; zaštita i poništavanje. |
-| 66:00–72:00 | Savremene pretnje i AI | Paketi, promenljivi malver, dokumentovani eksperimenti, odbrana i AI agenti. |
-| 72:00–75:00 | Kviz i zaključak | Poveži odgovore sa principima zaštite. |
+| 00:00–08:00 | Problem i uloga programera | Ranjivost, pokušaj i posledica; browser/server/baza; identitet i dozvola; pojmovi sesije i kolačića (Secure, HttpOnly, SameSite). |
+| 08:00–15:00 | SQL injection | Podatak i SQL struktura; uslovi izvršavanja; parametrizacija i prava. |
+| 15:00–22:00 | IDOR | Identifikator nije dozvola; pravilo za korisnika, resurs i radnju. |
+| 22:00–31:00 | Napadi na prijavu | Rečnički napad, skup znakova, vreme pogađanja po dužini; online naspram offline zaštite. |
+| 31:00–38:00 | Fajlovi (upload) | Bajtovi naspram imena; prijem, obrada, čuvanje i prikaz. |
+| 38:00–44:00 | Phishing | Poverenje, hitnost i identitet; nezavisna provera, primer rnicrosoft. |
+| 44:00–50:00 | DoS / DDoS | Dostupnost; poplava i skupi zahtevi; granice i zaštita ispred servera. |
+| 50:00–56:00 | Man-in-the-middle | Javni Wi-Fi; razglednica naspram zapečaćenog pisma; HTTPS, HSTS, Secure. |
+| 56:00–62:00 | CSRF | Sesija ne dokazuje nameru; token i SameSite. |
+| 62:00–70:00 | Savremene pretnje i AI | Paketi, promenljivi malver, dokumentovani eksperimenti, odbrana i AI agenti. |
+| 70:00–75:00 | Kviz, RAF i zaključak | Poveži odgovore sa principima zaštite. |
 
 Raspored je procena za vođeno izlaganje; uz detaljnu diskusiju računaj 75–90 minuta. Ako publika postavlja pitanja, prilagodi tempo ili koristi sažeti tok.
 
 ## Sažeti tok — oko 40 minuta
 
-Uvod 5 minuta; SQL, IDOR, XSS i napadi na prijavu ukupno 20 minuta; CSRF, upload, phishing i sesije ukupno 8 minuta; savremene pretnje 4 minuta; kviz i završnica 3 minuta. Osnovni teorijski slajd svake teme ostaje i sadrži istorijski trag i procenu mogućnosti sprečavanja. Četiri dodatne teme imaju kraći prikaz; ne tvrdi da si detaljno izveo sve demonstracije. Za proširenje klikni karticu **Mehanizam**, **Istorija** ili **Zaštita**: aplikacija prelazi na kompletan tok.
+Uvod sa pojmovima 6 minuta; SQL, IDOR, napadi na prijavu i fajlovi ukupno 20 minuta; phishing, DoS, man-in-the-middle i CSRF ukupno 8 minuta; savremene pretnje 4 minuta; kviz i završnica 3 minuta. Osnovni teorijski slajd svake teme ostaje i sadrži istorijski trag i procenu mogućnosti sprečavanja. Četiri dodatne teme imaju kraći prikaz; ne tvrdi da si detaljno izveo sve demonstracije. Za proširenje klikni karticu **Mehanizam**, **Istorija** ili **Zaštita**: aplikacija prelazi na kompletan tok.
 
 ## Redosled unutar svakog poglavlja
 
@@ -61,12 +61,12 @@ U phishing poglavlju poređenje **microsoft/rnicrosoft** dolazi tek posle teorij
 
 - SQL: DROP iza ; zahteva podršku drajvera za više naredbi i odgovarajuća prava. Python sqlite3.Cursor.execute prihvata jednu naredbu. Ništa se stvarno ne izvršava.
 - IDOR: Marko je već prijavljen. Pristup tuđem privatnom profilu se odbija na osnovu dozvole, ne skrivanja broja.
-- XSS: unos ostaje tekst; posledica je unapred pripremljena animacija.
-- Prijava: sačekaj prikaz pet događaja. Pet pokušaja ne garantuje pogodak; posmatramo odgovor na ponavljanje.
-- CSRF: ista sesija, različita provera zahteva; ne šalju se pravi mrežni zahtevi.
-- Upload: biraju se virtuelne datoteke. Provera formata je samo deo punog produkcionog procesa.
+- Prijava: pre primera prođi rečnik, skup znakova i kalkulator vremena (pomeraj dužinu, pa uključi „u rečniku je“). U demou sačekaj pet događaja; pet pokušaja ne garantuje pogodak.
+- Upload: prvo bajtovi na početku fajla, pa četiri stanice puta. U demou se biraju virtuelne datoteke.
 - Phishing: uvećaj razliku, pa poveži adresu sa kontekstom poruke i nezavisnom proverom.
-- Sesija: izmišljena propusnica se poništava u modelu; aplikacija ne čita prave kolačiće.
+- DoS: normalan saobraćaj → poplava (503) → granice (429 za poplavu, 200 za Marka). Animacija, bez mrežnih zahteva.
+- Man-in-the-middle: ista prijava preko HTTP-a (posrednik čita) i HTTPS-a (vidi bajtove). Poveži sa oznakom Secure iz uvoda.
+- CSRF: ista sesija, različita provera zahteva; ne šalju se pravi mrežni zahtevi.
 
 ## Kontrole i praktične napomene
 
@@ -78,7 +78,7 @@ U phishing poglavlju poređenje **microsoft/rnicrosoft** dolazi tek posle teorij
 
 Beleške otvorene tasterom N vidljive su na trenutnom ekranu. Za privatnost koristi odvojen prozor i proširene ekrane. Za najpouzdaniju lokalnu sinhronizaciju pokreni `npm.cmd run dev` i oba prozora otvori na istom `http://127.0.0.1:5173`; ponašanje skladišta za file: adrese zavisi od browsera. Ako nema drugog ekrana, odštampaj skriptu.
 
-Prozor predavača i beleške traže lozinku predavača; u istom pregledaču se unosi jednom. Ako je prozor predavača blokiran, dozvoli iskačući prozor pre predavanja ili koristi odštampane beleške. Offline HTML radi bez mreže; spoljne reference tada čitaj iz ranije pripremljenog materijala. Rezervni PPTX sadrži prethodnu verziju sa 24/39 slajdova; aktuelna prezentacija sa teorijom (132 slajda) je na sajtu i u HTML-u.
+Prozor predavača i beleške traže lozinku predavača; u istom pregledaču se unosi jednom. Ako je prozor predavača blokiran, dozvoli iskačući prozor pre predavanja ili koristi odštampane beleške. Offline HTML radi bez mreže; spoljne reference tada čitaj iz ranije pripremljenog materijala. Rezervni PPTX sadrži prethodnu verziju sa 24/39 slajdova; aktuelna prezentacija sa teorijom (142 slajda) je na sajtu i u HTML-u.
 
 ## Vibe coding — kako izvodiš dodatak
 

@@ -8,7 +8,7 @@ const text = [
   '# RAF Cyber Lab — teorija svih osam napada',
   `Provera izvora: ${theoryReviewedAt}.`,
   'Skripta prati glavni sajt: https://raf-cyber-lab.vercel.app. Za svaku temu prvo idu ideja, mehanizam, istorijski kontekst i zaštita; tek zatim ilustracija, demonstracija i popravka.',
-  'Kompletan tok ima 135 slajdova i predviđa oko 75 minuta, odnosno 75–90 minuta uz detaljnu diskusiju. Sažeti tok ima 68 slajdova i okvirno traje 40 minuta. To su procene za vođeno predavanje, ne trajanje automatskog prikaza.',
+  'Kompletan tok ima 142 slajda i predviđa oko 75 minuta, odnosno 75–90 minuta uz detaljnu diskusiju. Sažeti tok ima 73 slajda i okvirno traje 40 minuta. To su procene za vođeno predavanje, ne trajanje automatskog prikaza.',
   'Istorijski datumi su dokumentovani orijentiri. Rang šire OWASP kategorije nije procenat svih napada niti dokaz godine globalne najveće popularnosti. Godina standarda ili smernice nije datum nastanka napada.',
   '## Redosled izvođenja',
   '1. Najavi temu i postavi početno pitanje.\n2. Objasni šta napad pokušava i koju granicu prelazi.\n3. Prođi kroz uslove, varijante i mehanizam.\n4. Daj istorijski kontekst i objasni današnju relevantnost.\n5. Razdvoji osnovnu zaštitu, dodatne slojeve i preostali rizik.\n6. Pokaži normalan tok, pokušaj, grešku, posledicu i popravku.\n7. Izvedi ugrađeni demo i završi poukom za programera.',

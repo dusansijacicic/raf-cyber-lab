@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { ArrowLeftRight, ArrowRight, Check, CheckCheck, CircleAlert, Code2, Database, FileImage, Fingerprint, Globe, KeyRound, LockKeyhole, Mail, MessageSquare, Monitor, Search, Server, ShieldCheck, ShieldX, Ticket, UserRound, X } from 'lucide-react';
+import { ArrowRight, Check, CircleAlert, Code2, Database, Eye, FileImage, Fingerprint, Gauge, Globe, KeyRound, LockKeyhole, Mail, Monitor, Search, Server, ShieldCheck, Smartphone, UserRound, X } from 'lucide-react';
 import { type DemoId, profiles } from '../data/scenario';
 import { ScenarioIcon } from './Icons';
 import { SQL_TEST_INPUT } from '../data/sqlDemo';
@@ -28,11 +28,6 @@ export function StoryVisual({ id, step }: { id: DemoId; step: number }) {
       {safe ? <div className="m-denied"><ShieldCheck size={45} /><strong>403</strong><span>Nemate ovlašćenje</span><small>Tuđi privatni profil ostaje privatan.</small></div> : <div className={`m-profile-card ${step === 3 ? 'exposed' : ''}`}><span className={`m-person-avatar large ${step === 3 ? 'pink' : ''}`}>{step === 3 ? 'AJ' : 'MP'}</span><div><span className="m-private"><LockKeyhole size={11} />PRIVATAN PROFIL</span><h3>{step === 3 ? profiles[1].name : profiles[0].name}</h3><p>{step === 3 ? 'Poruka: Priprema za sekciju robotike' : 'Poruka: Dogovor za školski projekat'}</p><small>Svi podaci su izmišljeni.</small></div>{step === 3 && <CircleAlert size={26} />}</div>}
       {step === 2 && <Result safe={false} title="Nedostaje provera dozvole">Prijavljen ≠ ovlašćen za svaki profil.</Result>}
     </>}
-    {id === 'xss' && <ArtWindow title="SkolaNet / objava">
-      <div className="m-post-heading"><span className="m-person-avatar">SN</span><div><strong>SkolaNet · IT sekcija</strong><small>Izmišljena objava</small></div></div><div className={`m-post-image ${step === 3 ? 'm-glitch' : ''}`}><Code2 size={45} /><span>{step === 3 ? 'IZGLED JE PROMENJEN' : 'Ideje postaju kod.'}</span><small>{step === 3 ? 'Kontrolisana animacija posledice' : 'Koju aplikaciju biste vi napravili?'}</small></div>
-      <div className="m-comment"><MessageSquare size={19} /><div><span>KOMENTAR KORISNIKA</span><code>{step === 0 ? 'Super ideja za školski projekat!' : '<script>DEMO: samo tekst</script>'}</code></div></div>
-      <div className={`m-render-choice ${safe ? 'safe' : step >= 2 ? 'danger' : ''}`}>{safe ? <ShieldCheck size={24} /> : step >= 2 ? <Code2 size={24} /> : <MessageSquare size={24} />}<div><strong>{safe ? 'Prikaz: običan tekst' : step >= 2 ? 'Model: tretirano kao aktivan kod' : 'Korisnički sadržaj'}</strong><p>{safe ? 'Oznake se vide doslovno. Ništa se ne izvršava.' : step >= 2 ? 'Ovde se samo simulira pogrešna interpretacija.' : 'Tekst dolazi od drugog korisnika.'}</p></div></div>
-    </ArtWindow>}
     {id === 'brute' && <>
       <ArtWindow title="SkolaNet / prijavljivanje"><div className="m-login-heading"><KeyRound size={28} /><div><h3>marko15</h3><p>Izmišljeni nalog. Bez pravih lozinki.</p></div><LockKeyhole size={23} /></div><div className="m-five-attempts">{Array.from({ length: 5 }, (_, i) => <div className={`m-attempt ${safe && i > 2 ? 'limited' : ''} ${step === 0 && i > 0 ? 'waiting' : ''}`} key={i} style={{ animationDelay: `${i * .25}s` }}><span>0{i+1}</span><div><strong>{safe && i > 2 ? 'Ograničeno' : 'Neuspešno'}</strong><small>{safe && i > 2 ? 'Pauza i provera' : 'Demo pokušaj'}</small></div>{safe && i > 2 ? <ShieldCheck size={20} /> : <X size={18} />}</div>)}</div></ArtWindow>
       {step >= 2 && <Result safe={safe} title={safe ? 'Uključen dodatni sloj zaštite' : 'Svaki novi pokušaj se obrađuje'}>{safe ? 'Ograniči učestalost, uvedi MFA prema riziku.' : 'Nema vremenskog ograničenja ponavljanja.'}</Result>}
@@ -50,11 +45,32 @@ export function StoryVisual({ id, step }: { id: DemoId; step: number }) {
       <div className="m-two-tabs m-phishing-tabs">{[false, true].map(fake => <ArtWindow key={String(fake)} title={fake ? 'skolanet-prijava.example' : 'skolanet.local'} tone={fake && step >= 1 ? 'untrusted' : ''}><div className="m-fictional-brand"><ShieldCheck size={32} />SkolaNet</div><h3>{fake ? 'Potvrdi nalog hitno.' : 'Dobro došao nazad.'}</h3><p>{fake ? 'Poruka traži brzu reakciju preko neočekivane adrese.' : 'Poznata aplikacija i očekivana obaveštenja.'}</p><span className={fake ? 'm-domain-warning' : 'm-known-channel'}>{fake ? <CircleAlert size={17} /> : <Check size={17} />}{fake ? 'Pročitaj ceo domen' : 'Poznati kanal'}</span></ArtWindow>)}</div>
       {safe && <Result safe title="Zastani → proveri → otvori poznat kanal">Poznat izgled i HTTPS nisu dokaz da je to očekivani sajt.</Result>}
     </>}
-    {id === 'session' && <>
-      <div className="m-session-journey"><div className="m-device"><Monitor size={40} /><strong>Browser</strong><small>Prijavljen Marko</small></div><Wire label="ZAHTEV" safe={safe} /><div className={`m-pass ${safe ? 'revoked' : ''}`}><Ticket size={24} /><small>DIGITALNA PROPUSNICA</small><code>DEMO-TOKEN-123</code><span>{safe ? 'PONIŠTENA' : 'VAŽEĆA U MODELU'}</span></div><Wire label="PROVERA" safe={safe} /><div className="m-device"><Server size={40} /><strong>Server</strong><small>Prepoznaje sesiju</small></div></div>
-      {step >= 2 && !safe && <div className="m-stolen-pass"><UserRound size={26} /><span>Neovlašćeni nosilac</span><code>DEMO-TOKEN-123</code><CircleAlert size={24} /></div>}
-      <div className={`m-session-layers ${safe ? 'enabled' : ''}`}>{['HTTPS', 'HttpOnly', 'Secure', 'SameSite', 'Ograničen vek', 'Poništavanje'].map(flag => <span key={flag}><ShieldCheck size={14} />{flag}</span>)}</div>
-      {step >= 3 && <Result safe={safe} title={safe ? 'Stara propusnica više ne važi' : 'Rizik prepoznavanja pogrešnog nosioca'}>{safe ? 'Zaštitni slojevi + serversko poništavanje sesije.' : 'Važeća kompromitovana sesija može biti zloupotrebljena.'}</Result>}
+    {id === 'dos' && (() => {
+      const flood = step >= 1, load = [24, 82, 100, 100, 46][step], code = ['200', 'čeka…', 'čeka…', '503', '200'][step];
+      return <>
+        <ArtWindow title="SkolaNet / server rasporeda" tone={step === 3 ? 'untrusted' : ''}>
+          <div className="m-dos-meter"><span><Gauge size={17} />OPTEREĆENJE</span><div className={`m-dos-bar ${load >= 100 ? 'full' : ''} ${safe ? 'safe' : ''}`}><i style={{ width: `${load}%` }} /></div><strong>{load}%</strong></div>
+          <div className={`m-dos-queue ${flood ? 'flood' : ''} ${safe ? 'limited' : ''}`} aria-hidden="true">
+            {Array.from({ length: flood ? 26 : 6 }, (_, i) => <i key={i} className={!flood || i % 7 === 3 ? 'legit' : 'junk'} style={{ animationDelay: `${(i * 0.13) % 1.6}s` }} />)}
+            {safe && <span className="m-dos-gate"><ShieldCheck size={18} />429</span>}
+          </div>
+          <div className="m-dos-legend"><span><i className="legit" />učenici</span>{flood && <span><i className="junk" />poplava iz jednog izvora</span>}</div>
+        </ArtWindow>
+        <div className={`m-dos-request ${step === 3 ? 'failed' : safe || step === 0 ? 'ok' : 'waiting'}`}><UserRound size={20} /><span>Marko: <code>GET /raspored</code></span><b>{code}</b></div>
+        {step >= 2 && <Result safe={safe} title={safe ? 'Poplava usporena, Marko uslužen' : step === 3 ? 'Usluga nije dostupna' : 'Svaki zahtev ide na skupu obradu'}>{safe ? 'Ograničenje po izvoru, granice obrade i zaštita ispred servera.' : step === 3 ? 'Nijedan podatak nije ukraden — narušena je dostupnost.' : 'Nema ograničenja po izvoru ni granica veličine i trajanja.'}</Result>}
+      </>;
+    })()}
+    {id === 'mitm' && <>
+      <div className="m-session-journey m-mitm-path">
+        <div className="m-device"><Smartphone size={38} /><strong>Telefon</strong><small>Kafic_Besplatno</small></div>
+        <Wire label={step === 0 ? 'WI-FI' : safe ? 'HTTPS' : 'HTTP'} safe={safe} />
+        <div className={`m-pass m-mitm-eye ${step >= 2 && !safe ? 'watching' : ''} ${safe ? 'revoked' : ''}`}><Eye size={24} /><small>POSREDNIK</small><span>{safe ? 'vidi samo bajtove' : step >= 2 ? 'čita i menja' : 'na istoj mreži'}</span></div>
+        <Wire label={safe ? 'TLS' : 'DALJE'} safe={safe} />
+        <div className="m-device"><Server size={38} /><strong>SkolaNet</strong><small>server</small></div>
+      </div>
+      {step >= 1 && <div className={`m-mitm-packet ${safe ? 'sealed' : 'postcard'}`}><span>{safe ? <><LockKeyhole size={14} />ZAPEČAĆENO PISMO · TLS</> : <><Mail size={14} />RAZGLEDNICA · HTTP</>}</span><code>{safe ? '17 03 03 01 2a 9f 3a c1 7e 0b d4 52 e8 6c …' : 'POST /prijava  user=marko15 · Cookie: session=DEMO-TOKEN-123'}</code></div>}
+      {step === 3 && <div className="m-stolen-pass"><UserRound size={24} /><span>Posrednik šalje kao Marko</span><code>DEMO-TOKEN-123</code><CircleAlert size={22} /></div>}
+      {(step === 2 || safe) && <Result safe={safe} title={safe ? 'HTTPS + HSTS + Secure kolačić' : 'Posrednik vidi sve što putuje'}>{safe ? 'Lažni sertifikat bi izazvao upozorenje — koje ne preskačemo.' : 'Bez šifrovanja nema ni tajnosti ni zaštite od izmene.'}</Result>}
     </>}
     <span className="m-art-footnote">Ilustracija · izmišljeni podaci · bez izvršavanja napada</span>
   </div>;

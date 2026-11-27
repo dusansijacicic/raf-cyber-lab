@@ -10,7 +10,7 @@ try{
   const errors=[],scrolling=[];page.on('pageerror',e=>errors.push(e.message));
   await page.goto(base);await page.evaluate(()=>localStorage.clear());await page.reload();await page.evaluate(()=>document.fonts.ready);
   const total=Number((await page.locator('.m-counter>span').innerText()).replace(/\D/g,''));
-  const shots=['pocetak','o-predavacu','sql-teorija-idea','sql-teorija-history','sql-slika-4','sql-slika-5','idor-slika-4','xss-slika-4','brute-slika-5','csrf-slika-4','upload-slika-5','phishing-rnicrosoft','session-slika-5','sql-demonstracija','sql-pouka','trend-paketi','trend-lanac-isporuke','trend-ai-odbrana','vibe-coding-primer','vibe-coding-rizici','vibe-coding-pre-objave','velika-slika'];
+  const shots=['pocetak','o-predavacu','sql-teorija-idea','sql-teorija-history','sql-slika-4','sql-slika-5','idor-slika-4','dos-slika-4','brute-slika-5','csrf-slika-4','upload-slika-5','phishing-rnicrosoft','mitm-slika-5','sql-demonstracija','sql-pouka','trend-paketi','trend-lanac-isporuke','trend-ai-odbrana','vibe-coding-primer','vibe-coding-rizici','vibe-coding-pre-objave','velika-slika'];
   const fonts=[];
   for(let i=0;i<total;i++){
     const id=new URL(page.url()).hash.slice(1);
