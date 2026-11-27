@@ -385,56 +385,56 @@ export const attackTheory: Record<DemoId, AttackTheory> = {
     },
     sources: [source('OWASP · Manipulator-in-the-middle', 'https://owasp.org/www-community/attacks/Manipulator-in-the-middle_attack'), source('OWASP · TLS', cs('Transport_Layer_Security')), source('OWASP · HSTS', cs('HTTP_Strict_Transport_Security')), source('RFC 6797 · HSTS', 'https://datatracker.ietf.org/doc/html/rfc6797'), source('RFC 8446 · TLS 1.3', 'https://datatracker.ietf.org/doc/html/rfc8446')]
   },
-  csrf: {
-    question: 'Da li važeća sesija dokazuje da je korisnik želeo ovu radnju?',
-    historicalSummary: 'CSRF je A5 u OWASP listi 2007, A8 u 2013; zaštita i danas zavisi od arhitekture.',
-    preventionSummary: 'Preventabilan za konkretne tokove uz provere zahteva; SameSite je deo odbrane.',
+  social: {
+    question: 'Zašto provaljivati sistem ako je lakše ubediti čoveka?',
+    historicalSummary: '2008: zaražen USB postaje najteži upad u američke vojne mreže; 2023: jedan poziv obara sisteme MGM-a.',
+    preventionSummary: 'Smanjuje se procedurama, obukom i tehnikom; ljudsku grešku ne briše nijedan filter.',
     pages: {
       idea: {
-        title: 'CSRF:\nsesija bez namere.',
-        lead: 'Cross-Site Request Forgery navodi browser prijavljenog korisnika da pošalje neželjeni zahtev aplikaciji kojoj taj korisnik veruje.',
+        title: 'Ljudski faktor:\nhakovanje ljudi.',
+        lead: 'Društveni inženjering navodi osobu da sama otvori vrata: kaže lozinku, uključi nađeni USB, pusti nekoga unutra ili odobri prijavu.',
         points: [
-          { title: 'Šta se zloupotrebljava', text: 'Autentikacioni podatak koji browser u odgovarajućim okolnostima automatski prilaže zahtevu.' },
-          { title: 'Ideja napada', text: 'Izazvati promenu u ime korisnika bez odgovarajuće provere porekla i namere zahteva.' },
-          { title: 'Moguće posledice', text: 'Neželjene promene postavki ili druge radnje koje nalog inače sme da izvrši.' }
+          { title: 'Meta', text: 'Ljudi koji žele da pomognu: podrška, recepcija, nove kolege, porodica.' },
+          { title: 'Ideja napada', text: 'Zaobići tehničku zaštitu tako što je neko sa pristupom sam isključi ili preda.' },
+          { title: 'Moguće posledice', text: 'Preuzet nalog, ukradeni podaci ili prebačen novac — bez ijedne linije koda.' }
         ],
-        detail: 'Napadač ne mora pročitati odgovor da bi neželjena promena bila problem. CSRF nije isto što i krađa lozinke ili sesije: zahtevu daje identitet postojeća, ispravna sesija. Primer za publiku je uredno potpisan nalog čiji sadržaj vlasnik nije nameravao da pošalje.',
-        speech: 'Ponovi dva odvojena pitanja: „Ko je korisnik?“ i „Zašto je ovaj zahtev stigao?“ Prvo može imati tačan odgovor, a da druga provera nedostaje. Tek zatim uvedi dva taba u budućem primeru.'
+        detail: 'Phishing je jedan oblik: poruke i linkovi. Ovde su ostali kanali — telefon, fizički ulaz, USB, video-poziv. Zajedničko: napadač ne obija bravu, nego ubedi nekoga da otključa.',
+        speech: 'Pitaj: „Šta je lakše — razbiti lozinku od 16 znakova ili pozvati nekoga ko je zna?“ Pusti publiku da odgovori pre nego što nastaviš.'
       },
       mechanism: {
-        title: 'Kada browser\npostane posrednik.',
-        lead: 'Rizik postoji kada se spoje uslovi za slanje i nedostaju provere na prijemnoj strani.',
+        title: 'Uloga, pritisak,\nprečica.',
+        lead: 'Gotovo svaki napad na ljude koristi iste tri poluge.',
         points: [
-          { title: '01 · Važeća prijava', text: 'Korisnik ima akreditiv koji browser može automatski poslati uz zahtev.' },
-          { title: '02 · Izazvan zahtev', text: 'Nepouzdana stranica može pokrenuti zahtev za radnju pod uslovima browsera.' },
-          { title: '03 · Nedostaje potvrda', text: 'Server prihvata promenu bez odgovarajućeg tokena ili drugih provera zahteva.' }
+          { title: '01 · Uloga', text: 'Napadač je „IT podrška“, „nova koleginica“, „serviser“ ili „direktor“.' },
+          { title: '02 · Pritisak', text: 'Hitnost, autoritet i strah — ili nagrada i radoznalost.' },
+          { title: '03 · Prečica', text: 'Traži da se preskoči procedura: „samo ovaj put“, „nemam vremena“.' }
         ],
-        detail: 'Pravila kolačića, metoda i načina slanja utiču na izvodljivost. API koji prihvata samo eksplicitni Authorization header ima drugačiji profil rizika od automatski poslatog kolačića. CORS nije univerzalni lek: ograničavanje čitanja odgovora ne sprečava svako slanje zahteva.',
-        speech: 'Nemoj reći da svaki drugi tab uvek nosi sesiju. Pređi kroz uslove i reci da arhitektura određuje zaštitu. Pomozi publici da razlikuje „može da izazove promenu“ od „može da pročita sve podatke“.'
+        detail: 'Kanali: poziv (vishing), SMS (smishing), USB na parkingu (baiting), ulazak za nekim (tailgating), gledanje preko ramena, bombardovanje zahtevima za odobrenje (MFA umor), deepfake glas ili video.',
+        speech: 'Na tabli napiši tri reči: uloga, pritisak, prečica. U svakoj priči koja sledi pitaj publiku da ih pronađe.'
       },
       history: {
-        title: 'Zaštite napreduju.\nProvere ostaju potrebne.',
-        lead: 'CSRF je dugo prepoznat, a biblioteke i browseri daju slojeve odbrane.',
+        title: 'Od USB-a u bazi\ndo lažnog video-poziva.',
+        lead: 'Neke od najvećih šteta nisu počele rupom u kodu, nego čovekom.',
         points: [
-          { title: '2007', text: 'CSRF je A5 na OWASP Top 10 listi.' },
-          { title: '2013', text: 'CSRF je A8. Niži rang nije dokaz da je problem nestao.' },
-          { title: 'Danas', text: 'OWASP smernice kombinuju tokene, osobine kolačića i provere konteksta zahteva.' }
+          { title: '2008', text: 'Zaražen USB u vojnom laptopu na Bliskom istoku postaje najteži upad u američke vojne mreže.' },
+          { title: '2023', text: 'Napadači pronalaze zaposlenog na LinkedIn-u i pozivaju IT podršku; kazina MGM danima bez sistema.' },
+          { title: '2024', text: 'Zaposleni firme Arup prebacuje oko 25 miliona dolara posle deepfake video-poziva.' }
         ],
-        detail: 'Ovo su istorijski orijentiri iz konkretnih izdanja, ne univerzalna statistika napada. U nastavnoj proceni relevantnost zavisi od toga kako aplikacija autentikuje zahteve i menja stanje. Zaštita ugrađena u framework mora biti uključena i pravilno korišćena.',
-        speech: 'Pitaj: „Ako je problem star, da li smemo da isključimo kontrolu koju biblioteka već pruža?“ Poveži odgovor sa novim endpointima i izuzecima koji mogu zaobići postojeću zaštitu.'
+        detail: 'Ovo su javno opisani slučajevi; ko je stajao iza njih je ponegde sporno. Zajedničko: tehnička zaštita je postojala, a vrata je otvorio čovek koji je verovao da pomaže.',
+        speech: 'Reci: „Pentagon, kazino i velika inženjerska firma — svi su imali skupu zaštitu. Nijedna nije pomogla kad je čovek otvorio vrata.“'
       },
       prevention: {
-        title: 'Potvrdi zahtev.\nSačuvaj stanje.',
-        lead: 'Koristi podržani mehanizam frameworka i proveravaj radnje koje menjaju podatke.',
+        title: 'Procedura je\nzaštita za ljude.',
+        lead: 'Cilj nije da ljudi budu sumnjičavi, nego da im pravilo olakša da kažu „ne“.',
         points: [
-          { title: 'Osnovni mehanizam', text: 'Odgovarajući CSRF token i serverska validacija; ne menjaj stanje običnim GET zahtevom.' },
-          { title: 'Dodatne provere', text: 'SameSite politika i odgovarajuće Origin/Referer ili Fetch Metadata provere.' },
-          { title: 'Osetljive promene', text: 'Po potrebi traži ponovnu potvrdu i testiraj odbijanje nedostajućeg ili nevažećeg tokena.' }
+          { title: 'Za organizaciju', text: 'Povratni poziv na zvanični broj i dva odobrenja za osetljive radnje.' },
+          { title: 'Tehnika pomaže', text: 'Passkeys, odobrenje sa brojem umesto „Da/Ne“, blokada nepoznatih USB uređaja.' },
+          { title: 'Za svakog', text: 'Zastani na hitnost; proveri drugim kanalom; nađeni USB predaj, ne uključuj.' }
         ],
-        detail: 'SameSite=Lax nije zabrana svih cross-site zahteva. Token ne pomaže ako je zlonamerni kod već unutar samog sajta. Autentikacija i autorizacija i dalje su potrebne. Popravka je proverljiva za konkretan tok; ne postoji jedan atribut koji rešava svaku arhitekturu.',
-        speech: 'Pre primera traži formulaciju: „Prijavljen ne znači da je želeo ovu promenu.“ Zatim pokaži istu radnju bez i sa proverom, bez pravih mrežnih zahteva. U oba slučaja identitet ostaje isti.'
+        detail: 'Obuka pomaže, ali ne garantuje: i stručnjaci nasedaju. Zato organizacija ne sme da kažnjava prijavu greške — brza prijava smanjuje štetu više nego stid koji je skriva.',
+        speech: 'Završi: „Pravilo ‚pozvaću vas nazad na zvanični broj‘ štiti i onoga ko pita i onoga ko odgovara.“'
       }
     },
-    sources: [source('OWASP · CSRF', cs('Cross-Site_Request_Forgery_Prevention')), history2007, history2013, source('RFC 6265 · cookies', 'https://datatracker.ietf.org/doc/html/rfc6265')]
+    sources: [source('CISA · društveni inženjering', 'https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks'), source('Pentagon 2008 · USB', 'https://www.darkreading.com/cyberattacks-data-breaches/pentagon-confirms-flash-drive-breached-military-network'), source('MGM 2023 · poziv podršci', 'https://specopssoft.com/blog/mgm-resorts-service-desk-hack/'), source('Arup 2024 · deepfake', 'https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/'), source('Uber 2022 · MFA umor', 'https://www.darkreading.com/cyberattacks-data-breaches/uber-breach-external-contractor-mfa-bombing-attack'), source('USB eksperiment 2016', 'https://research.google/pubs/users-really-do-plug-in-usb-drives-they-find/')]
   }
 };

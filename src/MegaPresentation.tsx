@@ -9,7 +9,7 @@ import TheoryVisual from './components/TheoryVisual';
 import SpeakerIntro from './components/SpeakerIntro';
 import VibeVisual from './components/VibeVisual';
 import RafVisual from './components/RafVisual';
-import { BruteMath, ConceptVisual, FileDeep } from './components/DeepVisual';
+import { BruteMath, ConceptVisual, FileDeep, SocialDeep } from './components/DeepVisual';
 import { PresenterLockScreen, PresenterPasswordForm } from './components/PresenterLock';
 import { hasPresenterAccess, lockPresenter } from './presenterAccess';
 import { attackTheory } from './data/attackTheory';
@@ -108,7 +108,7 @@ export default function MegaPresentation() {
     const interval = window.setInterval(() => setNow(Date.now()), 1000);
     return () => { window.removeEventListener('storage', sync); window.removeEventListener('hashchange', hash); window.clearInterval(interval); };
   }, []);
-  const waiting = ['cover', 'speaker', 'vote', 'live', 'quiz', 'lookalike', 'outro'].includes(frame.kind) || frame.kind === 'vibe' && frame.vibeTopic === 'case' || frame.kind === 'brutemath' && frame.bruteTopic === 'time';
+  const waiting = ['cover', 'speaker', 'vote', 'live', 'quiz', 'lookalike', 'outro'].includes(frame.kind) || frame.kind === 'vibe' && frame.vibeTopic === 'case' || frame.kind === 'brutemath' && frame.bruteTopic === 'time' || frame.kind === 'socialdeep' && frame.socialTopic === 'stories';
   useEffect(() => {
     if (presenterMode || !state.autoplay || waiting || mapOpen || notesOpen || helpOpen || explanationOpen || gate) return;
     const timer = window.setTimeout(() => move(1), state.seconds * 1000);
@@ -167,6 +167,7 @@ export default function MegaPresentation() {
       case 'concept': return <ConceptVisual key={frame.id} topic={frame.conceptTopic!} />;
       case 'brutemath': return <BruteMath key={frame.id} topic={frame.bruteTopic!} />;
       case 'filedeep': return <FileDeep key={frame.id} topic={frame.fileTopic!} />;
+      case 'socialdeep': return <SocialDeep key={frame.id} topic={frame.socialTopic!} />;
       case 'summary': return <div className="m-summary-grid">{scenarios.map(s=><div key={s.id} className={s.color}><span><ScenarioIcon id={s.id} size={23}/></span><div><h3>{s.title}</h3><p>{s.takeaway}</p></div></div>)}</div>;
       case 'outro': return <div className="m-outro-art"><img className="m-outro-logo" src="./raf/raf-logo.svg" alt="Računarski fakultet"/><div><span><Code2 size={23}/>Pravim aplikacije.</span><span><ShieldCheck size={23}/>Pronalazim i popravljam greške.</span></div><p>Potrebni su nam i jedni i drugi.</p><button className="m-button primary" onClick={()=>{setState(fresh());setZoom(false);}}><RotateCcw size={17}/>Vrati prezentaciju na početak</button><small>RAČUNARSKI FAKULTET / RAF CYBER LAB</small></div>;
       default: return null;

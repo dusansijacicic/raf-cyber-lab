@@ -95,6 +95,17 @@ describe('determinističke simulacije', () => {
     expect(resultFor('mitm', performStep('mitm', 3, https)).title).toContain('Šifrovano');
   });
 });
+describe('ljudski faktor', () => {
+  it('poziv bez procedure predaje nalog, a povratni poziv obara prevaru', () => {
+    const ringing = performStep('social', 0, initialDemo('social'));
+    expect(ringing.revealed).toBe(true);
+    expect(resultFor('social', ringing).tone).toBe('neutral');
+    const handedOver = performStep('social', 1, ringing);
+    expect(resultFor('social', handedOver).title).toContain('predat');
+    const procedure = performStep('social', 3, performStep('social', 2, handedOver));
+    expect(resultFor('social', procedure).title).toContain('Povratni poziv');
+  });
+});
 describe('računica za pogađanje lozinke', () => {
   it('broji kombinacije kao osnovu na stepen dužine', () => {
     expect(alphabetSize(['digits'])).toBe(10);

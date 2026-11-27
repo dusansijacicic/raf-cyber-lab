@@ -17,7 +17,8 @@ export function performStep(id: DemoId, index: number, current: DemoState): Demo
     case 'idor':
       Object.assign(s, { selected: index === 0 ? 15 : 16, safe: index >= 2, tested: true }); break;
     case 'brute': Object.assign(s, { safe: index >= 2, tested: index === 1 || index === 3, attempts: 0 }); break;
-    case 'csrf': Object.assign(s, { safe: index >= 2, tested: index === 1 || index === 3 }); break;
+    // Ljudski faktor: revealed = poziv je u toku; tested = podrška je odlučila.
+    case 'social': Object.assign(s, { revealed: true, safe: index >= 2, tested: index === 1 || index === 3 }); break;
     case 'upload':
       Object.assign(s, { selected: index === 0 ? 0 : 2, safe: index >= 3, tested: [0, 2, 4].includes(index) }); break;
     case 'phishing': Object.assign(s, { safe: index >= 2, tested: index > 0, revealed: index > 0 }); break;
@@ -39,7 +40,7 @@ export function resultFor(id: DemoId, state: DemoState): { tone: 'good' | 'bad' 
       if (s.selected === 15) return { tone: 'good', title: '200 — Sopstveni profil', detail: 'Marko ima pravo da vidi svoje izmišljene podatke.' };
       return s.safe ? { tone: 'good', title: '403 — Nemate ovlašćenje', detail: 'Server ne daje pristup tuđem privatnom profilu.' } : { tone: 'bad', title: 'Simulirano neovlašćeno čitanje', detail: 'Marko vidi tuđi privatni profil bez odgovarajuće dozvole.' };
     case 'brute': return s.safe ? { tone: 'good', title: 'Ograničenje + dodatna provera', detail: 'Posle trećeg demo pokušaja uključuje se vremensko ograničenje.' } : { tone: 'bad', title: 'Ponavljanje bez ograničenja', detail: 'Tačno pet fiksnih događaja — bez pogađanja pravih lozinki.' };
-    case 'csrf': return s.safe ? { tone: 'good', title: 'Zahtev odbijen — token ne odgovara', detail: 'Postavka ostaje „Privatno“. Poeni ostaju 100.' } : { tone: 'bad', title: 'Neželjena promena prihvaćena', detail: 'Lokalna postavka je promenjena u „Javno“. Poeni ostaju 100.' };
+    case 'social': return s.safe ? { tone: 'good', title: 'Povratni poziv: prevara je pala', detail: 'Prava Ana je na času i ne zna ni za kakav poziv. Lozinka i dvofaktor ostaju netaknuti.' } : { tone: 'bad', title: 'Nalog je predat pozivaocu', detail: 'Lozinka i dvofaktor resetovani na osnovu javnih podataka i pritiska. Sve je izmišljeno; nema pravih poziva.' };
     case 'upload':
       if (s.selected === 0) return { tone: 'good', title: 'Provera prošla', detail: 'Virtuelna fotografija: JPEG sadržaj, 240 KB. Bezbedno skladištenje.' };
       if (s.selected === 1) return { tone: 'good', title: 'Format nije dozvoljen za fotografiju', detail: 'PDF je dokument, a ovo mesto očekuje sliku.' };

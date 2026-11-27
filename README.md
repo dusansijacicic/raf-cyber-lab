@@ -1,6 +1,6 @@
 # RAF Cyber Lab — jedna prezentacija na sajtu
 
-Glavni prikaz je objedinjena prezentacija sa **142 slajda**, uključujući 32 teorijska uvoda, 40 uzastopnih ilustracija, osam ugrađenih demonstracija i pet kviz pitanja. Sažeti tok ima 73 slajda i tri pitanja. Svaka tema počinje teorijom, pre konkretnog primera.
+Glavni prikaz je objedinjena prezentacija sa **144 slajda**, uključujući 32 teorijska uvoda, 40 uzastopnih ilustracija, osam ugrađenih demonstracija i pet kviz pitanja. Sažeti tok ima 75 slajdova i tri pitanja. Svaka tema počinje teorijom, pre konkretnog primera.
 
 ## Novo poglavlje: savremene pretnje i AI
 
@@ -48,7 +48,7 @@ npm run preview
 
 U Windows PowerShell-u koristi `npm.cmd` ako je blokiran `npm.ps1`. Vite sluša na `http://127.0.0.1:5173`; produkcioni preview podrazumevano na portu 4173. Browser provera podrazumeva pokrenut server; drugu adresu postavi kroz `LAB_TEST_URL`.
 
-`npm test` proverava model simulacija, oba plana i redosled prezentacije. `npm run test:mega` prolazi svih slajdova (142), osam demoa, kviz, prozor predavača, animacije, reduced motion i mobilne rasporede. Za kompatibilnost, prethodni laboratorijski prikaz ostaje na `?lab=1`, sa njegovim proverama `npm run test:browser`. Glavni sajt otvara novu objedinjenu prezentaciju.
+`npm test` proverava model simulacija, oba plana i redosled prezentacije. `npm run test:mega` prolazi svih slajdova (144), osam demoa, kviz, prozor predavača, animacije, reduced motion i mobilne rasporede. Za kompatibilnost, prethodni laboratorijski prikaz ostaje na `?lab=1`, sa njegovim proverama `npm run test:browser`. Glavni sajt otvara novu objedinjenu prezentaciju.
 
 ## Struktura
 
@@ -72,7 +72,7 @@ node scripts/make-offline.mjs
 python scripts/package-delivery.py
 ```
 
-Samostalni HTML sadrži sve biblioteke, stilove i Roboto font, bez mrežnog preuzimanja fontova ili API-ja. PowerPoint fajlovi od 24/39 slajdova ostaju kao kraća rezerva; aktuelna glavna prezentacija na sajtu ima 142 slajda. Interakcije i nova ilustrovana priča rade direktno na sajtu i u ažuriranom HTML fajlu.
+Samostalni HTML sadrži sve biblioteke, stilove i Roboto font, bez mrežnog preuzimanja fontova ili API-ja. PowerPoint fajlovi od 24/39 slajdova ostaju kao kraća rezerva; aktuelna glavna prezentacija na sajtu ima 144 slajda. Interakcije i nova ilustrovana priča rade direktno na sajtu i u ažuriranom HTML fajlu.
 
 Za PowerPoint koristi `RAF_Cyber_Lab_VELIKI_FONT.pptx` ili `RAF_Cyber_Lab_50_min_VELIKI_FONT.pptx` iz `ISPORUKA`. Obe kopije imaju uvećan tekst u Tahomi, kod u Consolasu i sačuvane izvorne animacije (110/174). Originalne datoteke ostaju sačuvane. Skripta `scripts/large-powerpoint.ps1` pravi nove kopije pomoću instaliranog PowerPoint-a i proverava prelivanje svih tekstualnih polja; ne zatvara korisnikove dokumente.
 
@@ -144,11 +144,12 @@ Browser provere (`scripts/*-check.mjs`) dobijaju pristup preko `scripts/presente
 
 ## Novi redosled napada i listanje knjige — 27. novembar 2026.
 
-Redosled poglavlja: **SQL injection → IDOR → brute-force → fajlovi (upload) → phishing → DoS/DDoS → man-in-the-middle → CSRF**. XSS je uklonjen iz prezentacije. Sesija više nije poseban napad: pojmovi sesije, tokena i kolačića (Secure, HttpOnly, SameSite) objašnjeni su u uvodu, na slajdovima „Prijava jednom. Propusnica za svaki klik.“ i „Tri oznake na ceduljici.“, jer ih koriste brute-force, man-in-the-middle i CSRF.
+Redosled poglavlja: **SQL injection → IDOR → brute-force → fajlovi (upload) → phishing → DoS/DDoS → man-in-the-middle → ljudski faktor**. XSS i CSRF su uklonjeni iz prezentacije. Sesija više nije poseban napad: pojmovi sesije, tokena i kolačića (Secure, HttpOnly, SameSite) objašnjeni su u uvodu, na slajdovima „Prijava jednom. Propusnica za svaki klik.“ i „Tri oznake na ceduljici.“, jer ih koriste brute-force i man-in-the-middle.
 
 - **Brute-force** dobija tri slajda pre primera: rečnički napad (kako „marko“ postaje „Marko2008!“), skup znakova (osnova na stepen dužine) i interaktivni kalkulator vremena pogađanja sa četiri pretpostavljene brzine (online sa ograničenjem i bez njega, ukradena baza sa sporim i brzim hešom) i prekidačem „u rečniku je“. Računica je u `src/data/deepDive.ts` i pokrivena je testovima.
 - **Fajlovi** dobijaju dva slajda: prvi bajtovi fajla naspram imena i MIME tipa, i četiri stanice puta fajla (prijem, obrada, čuvanje, prikaz).
 - **DoS/DDoS** i **man-in-the-middle** su nova poglavlja sa teorijom, pet ilustracija, interaktivnim demoom i poukom.
+- **Ljudski faktor** (društveni inženjering) zamenjuje CSRF: teorija (uloga, pritisak, prečica), slajd sa deset tehnika, šest istinitih priča na mim-karticama koje se okreću klikom (Pentagon 2008, Target 2013, MGM 2023, Uber 2022, Arup 2024, USB eksperiment 2016; izvori su na teorijskim slajdovima) i demo „poziv IT podršci“. Mimovi su originalni, od emodžija — bez tuđih slika i lica stvarnih ljudi.
 - Kviz: XSS pitanje je zamenjeno pitanjem o dužini lozinke.
 
 Animacije: prelazak na sledeći ili prethodni slajd je diskretan — kratko pretapanje uz blagi pomak u smeru listanja (View Transitions API, bez duplikata u DOM-u). Uz to: savijeni ugao strane za listanje, brojač koji se prevrne, tekst koji izranja red po red, slika koja se zakreće u 3D, pečat broja poglavlja, odsjaj preko naslova i spori zum fotografija. Uz smanjeno kretanje sve se isključuje, a strana se samo smeni.

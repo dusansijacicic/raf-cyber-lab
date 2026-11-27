@@ -38,7 +38,7 @@ try{
   const context=await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'});
   const page=await context.newPage();context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
   await page.goto(base);await page.evaluate(()=>localStorage.clear());await page.reload();
-  const total=Number((await page.locator('.m-counter>span').innerText()).replace(/\D/g,''));expect(total).toBe(142);
+  const total=Number((await page.locator('.m-counter>span').innerText()).replace(/\D/g,''));expect(total).toBe(144);
   const shots=['pocetak','posao-programera','vibe-coding-uvod','vibe-coding-primer','vibe-coding-rizici','vibe-coding-pre-objave','sql-teorija-idea','sql-teorija-history','sql-slika-4','sql-slika-5','sql-demonstracija','phishing-rnicrosoft','trend-ai-odbrana','velika-slika'];
   for(let i=0;i<total;i++){
     const id=new URL(page.url()).hash.slice(1);

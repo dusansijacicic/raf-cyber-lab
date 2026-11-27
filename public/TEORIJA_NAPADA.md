@@ -4,7 +4,7 @@ Provera izvora: 2026-11-10.
 
 Skripta prati glavni sajt: https://raf-cyber-lab.vercel.app. Za svaku temu prvo idu ideja, mehanizam, istorijski kontekst i zaštita; tek zatim ilustracija, demonstracija i popravka.
 
-Kompletan tok ima 142 slajda i predviđa oko 75 minuta, odnosno 75–90 minuta uz detaljnu diskusiju. Sažeti tok ima 73 slajda i okvirno traje 40 minuta. To su procene za vođeno predavanje, ne trajanje automatskog prikaza.
+Kompletan tok ima 144 slajda i predviđa oko 75 minuta, odnosno 75–90 minuta uz detaljnu diskusiju. Sažeti tok ima 75 slajdova i okvirno traje 40 minuta. To su procene za vođeno predavanje, ne trajanje automatskog prikaza.
 
 Istorijski datumi su dokumentovani orijentiri. Rang šire OWASP kategorije nije procenat svih napada niti dokaz godine globalne najveće popularnosti. Godina standarda ili smernice nije datum nastanka napada.
 
@@ -489,72 +489,74 @@ Otvori [početak teorije](https://raf-cyber-lab.vercel.app/#mitm-teorija-idea), 
 - [RFC 6797 · HSTS](https://datatracker.ietf.org/doc/html/rfc6797)
 - [RFC 8446 · TLS 1.3](https://datatracker.ietf.org/doc/html/rfc8446)
 
-## CSRF — teorija pre primera
+## SOCIAL — teorija pre primera
 
-**Početno pitanje:** Da li važeća sesija dokazuje da je korisnik želeo ovu radnju?
+**Početno pitanje:** Zašto provaljivati sistem ako je lakše ubediti čoveka?
 
-**Istorijski trag:** CSRF je A5 u OWASP listi 2007, A8 u 2013; zaštita i danas zavisi od arhitekture.
+**Istorijski trag:** 2008: zaražen USB postaje najteži upad u američke vojne mreže; 2023: jedan poziv obara sisteme MGM-a.
 
-**Može li da se spreči?** Preventabilan za konkretne tokove uz provere zahteva; SameSite je deo odbrane.
+**Može li da se spreči?** Smanjuje se procedurama, obukom i tehnikom; ljudsku grešku ne briše nijedan filter.
 
-### Ideja — CSRF: sesija bez namere.
+### Ideja — Ljudski faktor: hakovanje ljudi.
 
-Cross-Site Request Forgery navodi browser prijavljenog korisnika da pošalje neželjeni zahtev aplikaciji kojoj taj korisnik veruje.
+Društveni inženjering navodi osobu da sama otvori vrata: kaže lozinku, uključi nađeni USB, pusti nekoga unutra ili odobri prijavu.
 
-- **Šta se zloupotrebljava:** Autentikacioni podatak koji browser u odgovarajućim okolnostima automatski prilaže zahtevu.
-- **Ideja napada:** Izazvati promenu u ime korisnika bez odgovarajuće provere porekla i namere zahteva.
-- **Moguće posledice:** Neželjene promene postavki ili druge radnje koje nalog inače sme da izvrši.
+- **Meta:** Ljudi koji žele da pomognu: podrška, recepcija, nove kolege, porodica.
+- **Ideja napada:** Zaobići tehničku zaštitu tako što je neko sa pristupom sam isključi ili preda.
+- **Moguće posledice:** Preuzet nalog, ukradeni podaci ili prebačen novac — bez ijedne linije koda.
 
-Napadač ne mora pročitati odgovor da bi neželjena promena bila problem. CSRF nije isto što i krađa lozinke ili sesije: zahtevu daje identitet postojeća, ispravna sesija. Primer za publiku je uredno potpisan nalog čiji sadržaj vlasnik nije nameravao da pošalje.
+Phishing je jedan oblik: poruke i linkovi. Ovde su ostali kanali — telefon, fizički ulaz, USB, video-poziv. Zajedničko: napadač ne obija bravu, nego ubedi nekoga da otključa.
 
-**Za predavača:** Ponovi dva odvojena pitanja: „Ko je korisnik?“ i „Zašto je ovaj zahtev stigao?“ Prvo može imati tačan odgovor, a da druga provera nedostaje. Tek zatim uvedi dva taba u budućem primeru.
+**Za predavača:** Pitaj: „Šta je lakše — razbiti lozinku od 16 znakova ili pozvati nekoga ko je zna?“ Pusti publiku da odgovori pre nego što nastaviš.
 
-### Mehanizam — Kada browser postane posrednik.
+### Mehanizam — Uloga, pritisak, prečica.
 
-Rizik postoji kada se spoje uslovi za slanje i nedostaju provere na prijemnoj strani.
+Gotovo svaki napad na ljude koristi iste tri poluge.
 
-- **01 · Važeća prijava:** Korisnik ima akreditiv koji browser može automatski poslati uz zahtev.
-- **02 · Izazvan zahtev:** Nepouzdana stranica može pokrenuti zahtev za radnju pod uslovima browsera.
-- **03 · Nedostaje potvrda:** Server prihvata promenu bez odgovarajućeg tokena ili drugih provera zahteva.
+- **01 · Uloga:** Napadač je „IT podrška“, „nova koleginica“, „serviser“ ili „direktor“.
+- **02 · Pritisak:** Hitnost, autoritet i strah — ili nagrada i radoznalost.
+- **03 · Prečica:** Traži da se preskoči procedura: „samo ovaj put“, „nemam vremena“.
 
-Pravila kolačića, metoda i načina slanja utiču na izvodljivost. API koji prihvata samo eksplicitni Authorization header ima drugačiji profil rizika od automatski poslatog kolačića. CORS nije univerzalni lek: ograničavanje čitanja odgovora ne sprečava svako slanje zahteva.
+Kanali: poziv (vishing), SMS (smishing), USB na parkingu (baiting), ulazak za nekim (tailgating), gledanje preko ramena, bombardovanje zahtevima za odobrenje (MFA umor), deepfake glas ili video.
 
-**Za predavača:** Nemoj reći da svaki drugi tab uvek nosi sesiju. Pređi kroz uslove i reci da arhitektura određuje zaštitu. Pomozi publici da razlikuje „može da izazove promenu“ od „može da pročita sve podatke“.
+**Za predavača:** Na tabli napiši tri reči: uloga, pritisak, prečica. U svakoj priči koja sledi pitaj publiku da ih pronađe.
 
-### Istorija — Zaštite napreduju. Provere ostaju potrebne.
+### Istorija — Od USB-a u bazi do lažnog video-poziva.
 
-CSRF je dugo prepoznat, a biblioteke i browseri daju slojeve odbrane.
+Neke od najvećih šteta nisu počele rupom u kodu, nego čovekom.
 
-- **2007:** CSRF je A5 na OWASP Top 10 listi.
-- **2013:** CSRF je A8. Niži rang nije dokaz da je problem nestao.
-- **Danas:** OWASP smernice kombinuju tokene, osobine kolačića i provere konteksta zahteva.
+- **2008:** Zaražen USB u vojnom laptopu na Bliskom istoku postaje najteži upad u američke vojne mreže.
+- **2023:** Napadači pronalaze zaposlenog na LinkedIn-u i pozivaju IT podršku; kazina MGM danima bez sistema.
+- **2024:** Zaposleni firme Arup prebacuje oko 25 miliona dolara posle deepfake video-poziva.
 
-Ovo su istorijski orijentiri iz konkretnih izdanja, ne univerzalna statistika napada. U nastavnoj proceni relevantnost zavisi od toga kako aplikacija autentikuje zahteve i menja stanje. Zaštita ugrađena u framework mora biti uključena i pravilno korišćena.
+Ovo su javno opisani slučajevi; ko je stajao iza njih je ponegde sporno. Zajedničko: tehnička zaštita je postojala, a vrata je otvorio čovek koji je verovao da pomaže.
 
-**Za predavača:** Pitaj: „Ako je problem star, da li smemo da isključimo kontrolu koju biblioteka već pruža?“ Poveži odgovor sa novim endpointima i izuzecima koji mogu zaobići postojeću zaštitu.
+**Za predavača:** Reci: „Pentagon, kazino i velika inženjerska firma — svi su imali skupu zaštitu. Nijedna nije pomogla kad je čovek otvorio vrata.“
 
-### Zaštita — Potvrdi zahtev. Sačuvaj stanje.
+### Zaštita — Procedura je zaštita za ljude.
 
-Koristi podržani mehanizam frameworka i proveravaj radnje koje menjaju podatke.
+Cilj nije da ljudi budu sumnjičavi, nego da im pravilo olakša da kažu „ne“.
 
-- **Osnovni mehanizam:** Odgovarajući CSRF token i serverska validacija; ne menjaj stanje običnim GET zahtevom.
-- **Dodatne provere:** SameSite politika i odgovarajuće Origin/Referer ili Fetch Metadata provere.
-- **Osetljive promene:** Po potrebi traži ponovnu potvrdu i testiraj odbijanje nedostajućeg ili nevažećeg tokena.
+- **Za organizaciju:** Povratni poziv na zvanični broj i dva odobrenja za osetljive radnje.
+- **Tehnika pomaže:** Passkeys, odobrenje sa brojem umesto „Da/Ne“, blokada nepoznatih USB uređaja.
+- **Za svakog:** Zastani na hitnost; proveri drugim kanalom; nađeni USB predaj, ne uključuj.
 
-SameSite=Lax nije zabrana svih cross-site zahteva. Token ne pomaže ako je zlonamerni kod već unutar samog sajta. Autentikacija i autorizacija i dalje su potrebne. Popravka je proverljiva za konkretan tok; ne postoji jedan atribut koji rešava svaku arhitekturu.
+Obuka pomaže, ali ne garantuje: i stručnjaci nasedaju. Zato organizacija ne sme da kažnjava prijavu greške — brza prijava smanjuje štetu više nego stid koji je skriva.
 
-**Za predavača:** Pre primera traži formulaciju: „Prijavljen ne znači da je želeo ovu promenu.“ Zatim pokaži istu radnju bez i sa proverom, bez pravih mrežnih zahteva. U oba slučaja identitet ostaje isti.
+**Za predavača:** Završi: „Pravilo ‚pozvaću vas nazad na zvanični broj‘ štiti i onoga ko pita i onoga ko odgovara.“
 
 ### Sada primer
 
-Otvori [početak teorije](https://raf-cyber-lab.vercel.app/#csrf-teorija-idea), zatim idi redom do [prve ilustracije](https://raf-cyber-lab.vercel.app/#csrf-slika-1) i [demonstracije](https://raf-cyber-lab.vercel.app/#csrf-demonstracija).
+Otvori [početak teorije](https://raf-cyber-lab.vercel.app/#social-teorija-idea), zatim idi redom do [prve ilustracije](https://raf-cyber-lab.vercel.app/#social-slika-1) i [demonstracije](https://raf-cyber-lab.vercel.app/#social-demonstracija).
 
 ### Primarni izvori
 
-- [OWASP · CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html)
-- [OWASP Top 10 · 2007](https://wiki.owasp.org/images/f/f2/OWASP_Top_10_RC2.pdf)
-- [OWASP Top 10 · 2013](https://wiki.owasp.org/images/f/f8/OWASP_Top_10_-_2013.pdf)
-- [RFC 6265 · cookies](https://datatracker.ietf.org/doc/html/rfc6265)
+- [CISA · društveni inženjering](https://www.cisa.gov/news-events/news/avoiding-social-engineering-and-phishing-attacks)
+- [Pentagon 2008 · USB](https://www.darkreading.com/cyberattacks-data-breaches/pentagon-confirms-flash-drive-breached-military-network)
+- [MGM 2023 · poziv podršci](https://specopssoft.com/blog/mgm-resorts-service-desk-hack/)
+- [Arup 2024 · deepfake](https://fortune.com/europe/2024/05/17/arup-deepfake-fraud-scam-victim-hong-kong-25-million-cfo/)
+- [Uber 2022 · MFA umor](https://www.darkreading.com/cyberattacks-data-breaches/uber-breach-external-contractor-mfa-bombing-attack)
+- [USB eksperiment 2016](https://research.google/pubs/users-really-do-plug-in-usb-drives-they-find/)
 
 ## Savremene pretnje i AI — nastavak
 

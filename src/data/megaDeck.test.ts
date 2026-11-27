@@ -29,7 +29,7 @@ describe('jedinstvena mega prezentacija',()=>{
     const example=frames.findIndex(f=>['story','lookalike','live'].includes(f.kind));
     expect(example).toBeGreaterThanOrEqual(5);
     // Između teorije i primera smeju da stoje samo dublji slajdovi (rečnik, kombinacije, fajl).
-    expect(frames.slice(5,example).every(f=>f.kind==='brutemath'||f.kind==='filedeep')).toBe(true);
+    expect(frames.slice(5,example).every(f=>f.kind==='brutemath'||f.kind==='filedeep'||f.kind==='socialdeep')).toBe(true);
     for(const f of frames.slice(1,5)){
       expect(f.kind).toBe('theory');
       expect(attackTheory[s.id].pages[f.theoryStage!].points).toHaveLength(3);
@@ -47,8 +47,8 @@ describe('jedinstvena mega prezentacija',()=>{
       expect(attackTheory[s.id].sources.length).toBeGreaterThanOrEqual(2);
       attackTheory[s.id].sources.forEach(source=>expect(new URL(source.url).protocol).toBe('https:'));
     }
-    expect(completeDeck).toHaveLength(141+Number(presenterIntroductionReady));
-    expect(short).toHaveLength(72+Number(presenterIntroductionReady));
+    expect(completeDeck).toHaveLength(143+Number(presenterIntroductionReady));
+    expect(short).toHaveLength(74+Number(presenterIntroductionReady));
   });
   it('sadrži primer microsoft/rnicrosoft sa izmišljenim domenima u oba trajanja',()=>{
     for(const duration of [30,50] as const){const f=getMegaDeck(duration).find(f=>f.kind==='lookalike')!;expect(f.description).toContain('rnicrosoft');expect(f.explanation).toContain('rnicrosoft.example');}
@@ -64,8 +64,9 @@ describe('jedinstvena mega prezentacija',()=>{
     expect(completeDeck.find(f=>f.id==='vibe-coding-uvod')!.explanation).toContain('A01–A10');
     expect(transcriptForFrame(completeDeck.find(f=>f.id==='vibe-coding-primer')!).filter(b=>b.kind==='stage')).toHaveLength(4);
   });
-  it('redosled napada: SQL, IDOR, brute-force, fajlovi, phishing, DoS, MitM, CSRF — bez XSS-a i sesije kao napada',()=>{
-    expect(scenarios.map(s=>s.id)).toEqual(['sql','idor','brute','upload','phishing','dos','mitm','csrf']);
+  it('redosled napada: SQL, IDOR, brute-force, fajlovi, phishing, DoS, MitM, ljudski faktor — bez XSS-a, CSRF-a i sesije kao napada',()=>{
+    expect(scenarios.map(s=>s.id)).toEqual(['sql','idor','brute','upload','phishing','dos','mitm','social']);
+    expect(completeDeck.some(f=>/csrf/i.test(f.id)||/\bCSRF\b/.test(f.title+f.description+f.explanation))).toBe(false);
     const chapters=completeDeck.filter(f=>f.kind==='chapter').map(f=>f.demo);
     expect(chapters).toEqual(scenarios.map(s=>s.id));
     expect(completeDeck.some(f=>/xss/i.test(f.id)||/XSS/.test(f.title+f.explanation))).toBe(false);
@@ -85,6 +86,14 @@ describe('jedinstvena mega prezentacija',()=>{
     expect(getMegaDeck(30).filter(f=>f.kind==='brutemath').map(f=>f.id)).toEqual(['brute-recnik','brute-vreme']);
     expect(completeDeck.find(f=>f.id==='brute-vreme')!.explanation).toContain('10 milijardi');
     expect(completeDeck.filter(f=>f.demo==='upload'&&f.kind==='filedeep').map(f=>f.id)).toEqual(['upload-anatomija','upload-put']);
+  });
+  it('ljudski faktor ima tehnike i istinite priče pre primera poziva IT podršci, u oba toka',()=>{
+    for(const duration of [30,50] as const){
+      const ids=getMegaDeck(duration).filter(f=>f.demo==='social').map(f=>f.id);
+      expect(ids.slice(0,3)).toEqual(['social-uvod','social-teorija-idea',duration===50?'social-teorija-mechanism':'social-tehnike']);
+      expect(ids).toContain('social-tehnike');expect(ids).toContain('social-price');
+    }
+    expect(completeDeck.find(f=>f.id==='social-price')!.explanation).toContain('297');
   });
   it('RAF poglavlje dolazi posle velike slike, pre kraja, u oba toka',()=>{
     for(const duration of [30,50] as const){
@@ -116,7 +125,7 @@ describe('jedinstvena mega prezentacija',()=>{
     const trends=completeDeck.filter(f=>f.kind==='modern');
     expect(trends).toHaveLength(8);
     expect(new Set(trends.map(f=>f.topic)).size).toBe(8);
-    expect(completeDeck.indexOf(trends[0])).toBeGreaterThan(completeDeck.findIndex(f=>f.id==='csrf-pouka'));
+    expect(completeDeck.indexOf(trends[0])).toBeGreaterThan(completeDeck.findIndex(f=>f.id==='social-pouka'));
     expect(completeDeck.indexOf(trends.at(-1)!)).toBeLessThan(completeDeck.findIndex(f=>f.kind==='quiz'));
     expect(getMegaDeck(30).filter(f=>f.kind==='modern')).toHaveLength(4);
   });

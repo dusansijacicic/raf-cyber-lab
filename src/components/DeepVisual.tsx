@@ -1,6 +1,6 @@
-import { useState } from 'react';
+import { useState, type ReactNode } from 'react';
 import { ArrowRight, BookOpen, Check, CircleAlert, Clock3, Cog, EyeOff, Eye, FileImage, FileText, Globe, HardDrive, Inbox, KeyRound, LockKeyhole, Monitor, Server, ShieldCheck, Ticket, X } from 'lucide-react';
-import { alphabetSize, attackers, charsets, formatCombinations, formatDuration, log10Combinations, type BruteTopic, type CharsetId, type ConceptTopic, type FileTopic } from '../data/deepDive';
+import { alphabetSize, attackers, charsets, formatCombinations, formatDuration, log10Combinations, type BruteTopic, type CharsetId, type ConceptTopic, type FileTopic, type SocialTopic } from '../data/deepDive';
 import '../deep.css';
 
 /* ---------- Pojmovi u uvodu ---------- */
@@ -21,7 +21,7 @@ export function ConceptVisual({ topic }: { topic: ConceptTopic }) {
   const flags = [
     { name: 'Secure', icon: LockKeyhole, text: 'Putuje samo šifrovanom (HTTPS) vezom.', tag: 'man-in-the-middle' },
     { name: 'HttpOnly', icon: EyeOff, text: 'JavaScript u stranici ne može da je pročita.', tag: 'krađa iz stranice' },
-    { name: 'SameSite', icon: Globe, text: 'Ne ide uz zahteve koje pokreću drugi sajtovi.', tag: 'CSRF' },
+    { name: 'SameSite', icon: Globe, text: 'Ne ide uz zahteve koje pokreću drugi sajtovi.', tag: 'tuđi sajtovi' },
     { name: 'Rok + odjava', icon: Clock3, text: 'Ističe i poništava se na serveru.', tag: 'ukradena propusnica' }
   ];
   return <div className="m-concept-art" data-topic="cookie">
@@ -110,4 +110,51 @@ export function FileDeep({ topic }: { topic: FileTopic }) {
       <p className="risk"><CircleAlert size={15} />{s.risk}</p><p className="fix"><ShieldCheck size={15} />{s.fix}</p>
     </div>)}</div>
   </div>;
+}
+
+/* ---------- Ljudski faktor: tehnike i istinite priče sa mimovima ---------- */
+const techniques = [
+  { emoji: '🎭', name: 'Izmišljena uloga', term: 'pretexting', example: '„Ja sam novi kolega iz IT-a.“', fix: 'proveri preko poznatog kontakta' },
+  { emoji: '📞', name: 'Lažni poziv', term: 'vishing', example: '„Banka ovde, pročitajte mi kod.“', fix: 'spusti i pozovi zvanični broj' },
+  { emoji: '💬', name: 'SMS prevara', term: 'smishing', example: '„Paket čeka, platite carinu.“', fix: 'ne otvaraj link iz poruke' },
+  { emoji: '🔌', name: 'USB mamac', term: 'baiting', example: 'USB „Plate 2025“ na parkingu', fix: 'nađeni USB predaj, ne uključuj' },
+  { emoji: '🚪', name: 'Ulazak za nekim', term: 'tailgating', example: 'Neko nosi kutije pice: „samo da uđem“', fix: 'ljubazno: „prislonite karticu“' },
+  { emoji: '👀', name: 'Pogled preko ramena', term: 'shoulder surfing', example: 'PIN na bankomatu, lozinka na papiriću', fix: 'zakloni tastaturu, bez papirića' },
+  { emoji: '🗑️', name: 'Pretraga smeća', term: 'dumpster diving', example: 'odštampani spiskovi i lozinke', fix: 'iseckaj papire sa podacima' },
+  { emoji: '🎁', name: 'Usluga za uslugu', term: 'quid pro quo', example: '„Besplatno ću vam ubrzati računar.“', fix: 'pomoć samo kroz zvaničan kanal' },
+  { emoji: '🔔', name: 'MFA umor', term: 'MFA fatigue', example: '40 zahteva „Odobri prijavu?“ u noći', fix: 'nisi to ti? odbij i prijavi' },
+  { emoji: '🤖', name: 'Lažni glas i video', term: 'deepfake', example: '„Šef“ na video-pozivu traži uplatu', fix: 'proveri drugim kanalom' }
+];
+type Meme =
+  | { kind: 'expect'; expect: [string, string]; reality: [string, string] }
+  | { kind: 'two'; no: string; yes: string }
+  | { kind: 'nobody'; lines: string[]; punch: string }
+  | { kind: 'phone'; count: string; bubble: string }
+  | { kind: 'meeting'; caption: string };
+const stories: { where: string; year: string; tech: string; meme: Meme; story: string; lesson: string }[] = [
+  { where: 'Pentagon', year: '2008', tech: 'USB mamac', meme: { kind: 'expect', expect: ['🛰️🕶️💻', 'sateliti, špijuni, laseri'], reality: ['🔌', 'jedan zaražen USB'] }, story: 'Zaražen USB ubačen u vojni laptop u bazi na Bliskom istoku proširio se i na tajne mreže. Proglašen je najtežim upadom u vojne računare SAD; posle toga je USB zabranjen.', lesson: 'Radoznalost i USB su stari par.' },
+  { where: 'Target', year: '2013', tech: 'spoljni izvođač', meme: { kind: 'two', no: 'Probiti zaštitu za 40 miliona kartica', yes: 'Ući preko firme za klimu ❄️' }, story: 'Napadači su ušli u mrežu lanca Target lozinkama firme za klimatizaciju — prema izveštajima, posle phishing poruke toj firmi. Pogođeno je oko 40 miliona kartica.', lesson: 'Lanac je jak koliko najslabiji partner.' },
+  { where: 'MGM kazina', year: '2023', tech: 'lažni poziv', meme: { kind: 'nobody', lines: ['Niko:', 'Apsolutno niko:', 'Napadač, 10 minuta sa IT podrškom: „Zdravo, zaboravio sam lozinku 🥺“'], punch: '🎰 Kazina: ❌ danima' }, story: 'Pronašli su zaposlenog na LinkedIn-u i pozvali IT podršku kao on. Prema izveštajima, za oko 10 minuta dobili su pristup. Kazina danima bez sistema; šteta oko 100 miliona dolara.', lesson: 'Jedan poziv, nijedna linija koda.' },
+  { where: 'Uber', year: '2022', tech: 'MFA umor', meme: { kind: 'phone', count: '×47', bubble: '„Ćao, ovde Uber IT 🙂 samo klikni Odobri da prestane.“' }, story: 'Napadač je imao lozinku spoljnog saradnika i zatrpavao ga zahtevima za odobrenje. Onda mu se na WhatsApp-u javio kao „IT podrška“: „samo odobri“. Saradnik je odobrio.', lesson: 'Dvofaktor ne pomaže ako ga čovek odobri.' },
+  { where: 'Arup, Hong Kong', year: '2024', tech: 'deepfake', meme: { kind: 'meeting', caption: 'Učesnika: 6 · stvarnih: 1' }, story: 'Na video-sastanku sa „finansijskim direktorom“ svi ostali učesnici bili su deepfake. Službenik je u 15 uplata prebacio oko 25 miliona dolara pre nego što je proverio.', lesson: 'Video više nije dokaz identiteta.' },
+  { where: 'Ilinois, SAD', year: '2016', tech: 'eksperiment', meme: { kind: 'two', no: 'Obuka: „Ne uključuj nepoznate USB-ove.“', yes: 'Ja, na parkingu: „Samo da vidim čiji je 🤔“' }, story: 'Istraživači su po kampusu ostavili 297 USB-ova. Procena: 45–98% je uključeno u računar, prvi već posle nekoliko minuta — najčešće „da se nađe vlasnik“.', lesson: 'Dobra namera nije zaštita.' }
+];
+function MemeArt({ meme }: { meme: Meme }): ReactNode {
+  if (meme.kind === 'expect') return <div className="meme meme-expect"><div><small>OČEKIVANJE</small><span className="emo">{meme.expect[0]}</span><em>{meme.expect[1]}</em></div><div><small>REALNOST</small><span className="emo big">{meme.reality[0]}</span><em>{meme.reality[1]}</em></div></div>;
+  if (meme.kind === 'two') return <div className="meme meme-two"><div className="no"><span className="emo">🙅</span><p>{meme.no}</p></div><div className="yes"><span className="emo">😏👉</span><p>{meme.yes}</p></div></div>;
+  if (meme.kind === 'nobody') return <div className="meme meme-nobody">{meme.lines.map((l, i) => <p key={i} className={i < meme.lines.length - 1 ? 'dim' : ''}>{l}</p>)}<strong>{meme.punch}</strong></div>;
+  if (meme.kind === 'phone') return <div className="meme meme-phone"><div className="screen">{[0, 1, 2].map(i => <span key={i} style={{ animationDelay: `${i * .25}s` }}>🔔 Odobri prijavu?</span>)}<b>{meme.count}</b></div><p className="wa">{meme.bubble}</p></div>;
+  return <div className="meme meme-meeting"><div className="grid">{['🤖', '🤖', '🤖', '🤖', '🤖', '🙂'].map((e, i) => <span key={i} className={i === 5 ? 'you' : ''}>{e}<small>{i === 5 ? 'ti' : 'deepfake'}</small></span>)}</div><em>{meme.caption}</em></div>;
+}
+export function SocialDeep({ topic }: { topic: SocialTopic }) {
+  const [open, setOpen] = useState<number[]>([]);
+  if (topic === 'techniques') return <div className="m-tech-art">{techniques.map((t, i) => <div key={t.term} style={{ animationDelay: `${.05 + i * .06}s` }}>
+    <span className="emo" aria-hidden="true">{t.emoji}</span>
+    <div><strong>{t.name}<small>{t.term}</small></strong><p>{t.example}</p><p className="fix"><ShieldCheck size={13} />{t.fix}</p></div>
+  </div>)}</div>;
+  return <div className="m-meme-cards">{stories.map((st, i) => { const flipped = open.includes(i); return <article key={st.where} className={`m-meme-card ${flipped ? 'flipped' : ''}`} style={{ animationDelay: `${.05 + i * .08}s` }}>
+    <header><strong>{st.where}</strong><span>{st.year}</span><em>{st.tech}</em></header>
+    <div className="m-meme-body">{flipped ? <div className="m-meme-story"><p>{st.story}</p><b>→ {st.lesson}</b></div> : <MemeArt meme={st.meme} />}</div>
+    <button onClick={() => setOpen(o => flipped ? o.filter(x => x !== i) : [...o, i])} aria-expanded={flipped}>{flipped ? '← Nazad na mim' : 'Šta se stvarno desilo?'}</button>
+  </article>; })}</div>;
 }

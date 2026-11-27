@@ -35,7 +35,7 @@ try {
   await page.setViewportSize({ width: 1366, height: 768 });
   await page.getByRole('button', { name: 'Pregled simulacija', exact: true }).click();
   await expect(page.locator('.library-card')).toHaveCount(8);
-  const ids = ['sql', 'idor', 'brute', 'upload', 'phishing', 'dos', 'mitm', 'csrf'];
+  const ids = ['sql', 'idor', 'brute', 'upload', 'phishing', 'dos', 'mitm', 'social'];
   const vulnerableAt = [2, 1, 1, 2, 1, 1, 1, 1];
   // The application continues operating while all network access is disabled.
   await context.setOffline(true);

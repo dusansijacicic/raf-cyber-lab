@@ -4,15 +4,15 @@ import { attackTheory, theoryLabels, theoryStages, type TheoryStage } from './at
 import { presenterIntroductionReady, presenterName, presenterProfile, presenterSpeech } from './presenterProfile';
 import { vibeCaseSteps, vibeLessons, type VibeTopic } from './vibeCoding';
 import { rafJoin, rafPrograms, type RafTopic } from './rafPromo';
-import { deepFrames, type BruteTopic, type ConceptTopic, type FileTopic } from './deepDive';
+import { deepFrames, type BruteTopic, type ConceptTopic, type FileTopic, type SocialTopic } from './deepDive';
 
-export type FrameKind = 'cover' | 'speaker' | 'vibe' | 'problem' | 'attack' | 'developer' | 'vote' | 'architecture' | 'identity' | 'ethics' | 'chapter' | 'theory' | 'story' | 'live' | 'compare' | 'lookalike' | 'modern' | 'quiz' | 'answer' | 'summary' | 'raf' | 'concept' | 'brutemath' | 'filedeep' | 'outro';
+export type FrameKind = 'cover' | 'speaker' | 'vibe' | 'problem' | 'attack' | 'developer' | 'vote' | 'architecture' | 'identity' | 'ethics' | 'chapter' | 'theory' | 'story' | 'live' | 'compare' | 'lookalike' | 'modern' | 'quiz' | 'answer' | 'summary' | 'raf' | 'concept' | 'brutemath' | 'filedeep' | 'socialdeep' | 'outro';
 export type Frame = {
   id: string; kind: FrameKind; chapter: string; title: string; kicker: string;
   description: string; explanation: string; speaker: string; nextHint: string;
   demo?: DemoId; step?: number; question?: number; short?: boolean;
   topic?: ModernTopic; sources?: PrimarySource[]; theoryStage?: TheoryStage; vibeTopic?: VibeTopic; rafTopic?: RafTopic;
-  conceptTopic?: ConceptTopic; bruteTopic?: BruteTopic; fileTopic?: FileTopic;
+  conceptTopic?: ConceptTopic; bruteTopic?: BruteTopic; fileTopic?: FileTopic; socialTopic?: SocialTopic;
 };
 type Story = { title: string; description: string; explanation: string; speaker: string };
 const story = (title: string, description: string, explanation: string, speaker = ''): Story => ({ title, description, explanation, speaker: speaker || 'Sačekaj da se animacija prikaže. Pokaži istaknuti deo slike, pročitaj objašnjenje i pitaj publiku šta očekuje na sledećem koraku.' });
@@ -38,13 +38,6 @@ export const stories: Record<DemoId, Story[]> = {
     story('„Pogrešna lozinka.“ I opet isto.', 'Ranjivi model prihvata obradu svakog novog pokušaja bez vremenskog ograničenja.', 'Sama ispravna provera lozinke nije dovoljna. Moramo razmišljati o učestalosti, riziku ponavljanja i ponovnoj upotrebi lozinki. To je deo projektovanja prijavljivanja.'),
     story('Ponavljanje povećava rizik.', 'Sistem nema dodatnu prepreku čak ni posle više neuspeha.', 'Ne tvrdimo da pet pokušaja otkriva lozinku. Ovaj mali niz ilustruje odsustvo zaštite od ponavljanja; slabije ili ponovljene lozinke dodatno povećavaju rizik.'),
     story('Usporavanje. Ograničenje. Dodatna provera.', 'U modelu se četvrti i peti pokušaj ograničavaju. Po potrebi se traži MFA.', 'Ograničava se učestalost u vremenskom periodu, uz dodatne provere prilagođene riziku. Trajno zaključavanje nije idealno: neko bi mogao namerno da zaključava tuđe naloge i ugrozi dostupnost.')
-  ],
-  csrf: [
-    story('Prijavljen u igru. Otvoren još jedan tab.', 'SkolaNet prepoznaje Marka. Njegov profil je privatan i ima 100 izmišljenih poena.', 'Važeća sesija pomaže aplikaciji da zna ko je korisnik. Ali sama sesija ne dokazuje da je korisnik nameravao svaku pojedinačnu promenu koja stiže iz browsera.'),
-    story('Druga stranica pokušava da izazove radnju.', 'Nepouzdani tab predstavlja pokušaj neželjene promene postavke profila.', 'U određenim okolnostima browser može priložiti autentikacione podatke uz zahtev koji je izazvala druga stranica. CSRF je problem odsustva odgovarajuće provere takvih zahteva. Ovde nema pravih mrežnih zahteva.'),
-    story('Server vidi sesiju, ali ne proverava zahtev.', 'Ranjivi model prihvata radnju zato što je Marko prijavljen.', 'Autentikacija i autorizacija su potrebne, ali za ovakve zahteve razmišljamo i o tome da li je zahtev očekivan i pravilno potvrđen. Izbor zaštite zavisi od arhitekture aplikacije.'),
-    story('Postavka se promenila bez Markove namere.', 'Privatno postaje javno u lokalnom modelu. Poeni ostaju 100.', 'Ova animacija menja samo izmišljenu postavku u memoriji aplikacije. Pokazuje razliku između „korisnik je prijavljen“ i „korisnik je želeo ovu radnju“.'),
-    story('Token ne odgovara. Promena se odbija.', 'Isti pokušaj više ne menja postavku: profil ostaje privatan.', 'Odgovarajući CSRF tokeni i SameSite podešavanje kolačića čine slojeve odbrane. Ne postoji jedno univerzalno podešavanje za svaku aplikaciju; zaštita prati način prijavljivanja i slanja zahteva.')
   ],
   upload: [
     story('Želimo da pošaljemo fotografiju.', 'Virtuelna fotografija.jpg ima ilustrovani JPEG sadržaj i veličinu 240 KB.', 'Aplikacija koja prima datoteke mora da odluči koji su formati dozvoljeni, koliko smeju biti veliki i kako se bezbedno čuvaju. Naziv je samo prvi trag.'),
@@ -73,6 +66,13 @@ export const stories: Record<DemoId, Story[]> = {
     story('Posrednik čita — i može da menja.', 'Uređaj u sredini vidi korisničko ime i demo propusnicu DEMO-TOKEN-123.', 'Man-in-the-middle može da prisluškuje, ali i da menja sadržaj: da ubaci lažni link ili izmeni odgovor. Zato šifrovanje mora da štiti i tajnost i integritet poruke.'),
     story('Kopirana propusnica radi kao prava.', 'Sa kopiranom sesijom posrednik izgleda kao prijavljeni Marko.', 'Zato sesijski kolačić nosi oznaku Secure — da se nikad ne šalje bez HTTPS-a. Firesheep je 2010. pokazao koliko je ovo bilo lako na otvorenim mrežama, dok veliki sajtovi nisu prešli na HTTPS svuda.', 'Poveži sa pojmom propusnice iz uvoda: server prepoznaje propusnicu, ne lice.'),
     story('HTTPS. HSTS. Upozorenje se ne preskače.', 'Isti put, sada šifrovan: posrednik vidi samo nečitljive bajtove.', 'TLS (katanac) šifruje put i proverava da sertifikat pripada tom domenu. HSTS govori browseru da sajt otvara samo preko HTTPS-a. Ako browser prikaže „Veza nije privatna“, ne klikći „Nastavi svejedno“ — to može biti baš posrednik.', 'Završna rečenica: „Katanac štiti put. Ne kaže da je sajt pošten — to smo naučili kod phishinga.“')
+  ],
+  social: [
+    story('Ponedeljak, 7:50. Zvoni telefon IT podrške.', 'Pozivalac se predstavlja kao nastavnica Ana Jovanović i zvuči uznemireno.', 'Društveni inženjering napada ljude, ne kod. Napadač ne traži rupu u programu — traži osobu koja želi da pomogne. IT podrška je savršena meta: posao joj je da pomaže.', 'Pitaj: „Ko od vas bi pomogao nastavnici koja je u panici?“ Većina ruku ide gore — to je poenta.'),
+    story('Hitno. Autoritet. Uverljiva priča.', '„Telefon mi je pao u more, za 10 minuta upisujem ocene, direktor će me ubiti!“', 'Tri poluge: hitnost (nema vremena za proveru), autoritet (nastavnica, direktor) i priča koja objašnjava zašto uobičajeni put ne radi. To je izmišljena uloga — pretexting.'),
+    story('Provera koja ništa ne proverava.', 'Podrška pita ime, odeljenje i datum rođenja — sve to piše na školskom sajtu i Instagramu.', 'Javni podaci nisu dokaz identiteta. Napadač ih skupi pre poziva: školski sajt, LinkedIn, društvene mreže. Upravo tako su 2023. pali sistemi kazina MGM.'),
+    story('Lozinka i dvofaktor — predati preko telefona.', 'Nalog nastavnice prelazi u ruke pozivaoca, zajedno sa dvofaktorskom zaštitom.', 'Nikakav kod nije probijen. Sve zaštite su ugašene jednim ljubaznim gestom. Zato kažemo da je čovek često najlakša vrata.', 'Naglasi: „Ovo nije glupost podrške — ovo je dobar napadač i loša procedura.“'),
+    story('Povratni poziv. Pravilo bez izuzetka.', 'Podrška kaže: „Pozvaću vas na broj iz imenika.“ Prava Ana je na času i ne zna ni za kakav poziv.', 'Procedura štiti i zaposlenog: povratni poziv na zvanični broj, potvrda preko nadređenog, bez reseta dvofaktora na osnovu poziva. Ljubazno odbiti i proveriti nije nepristojno — to je posao.')
   ]
 };
 
@@ -135,7 +135,7 @@ export function transcriptForFrame(frame: Frame) {
       return [{ kind: 'stage', text: `${theoryLabels[stage]} · ${page.title.replace(/\n/g, ' ')}` }, { kind: 'speech', text: page.lead }, ...page.points.map(p => ({ kind: 'speech', text: `${p.title}: ${p.text}` })), { kind: 'speech', text: page.detail }, { kind: 'stage', text: page.speech }];
     });
   }
-  if (frame.kind === 'concept' || frame.kind === 'brutemath' || frame.kind === 'filedeep') return [{ kind: 'stage', text: frame.speaker }, { kind: 'speech', text: frame.description }, { kind: 'speech', text: frame.explanation }];
+  if (frame.kind === 'concept' || frame.kind === 'brutemath' || frame.kind === 'filedeep' || frame.kind === 'socialdeep') return [{ kind: 'stage', text: frame.speaker }, { kind: 'speech', text: frame.description }, { kind: 'speech', text: frame.explanation }];
   if (frame.kind === 'raf') return [{ kind: 'stage', text: frame.speaker }, { kind: 'speech', text: frame.description }, { kind: 'speech', text: frame.explanation },
     ...(frame.rafTopic === 'programs' ? rafPrograms.map(p => ({ kind: 'speech', text: `${p.name} (${p.level}): ${p.summary}` })) : frame.rafTopic === 'join' ? rafJoin.map(j => ({ kind: 'speech', text: `${j.title}: ${j.text.replace(/\n/g, ' ')}` })) : [])];
   if (frame.kind === 'chapter') return [{ kind: 'stage', text: frame.speaker }, { kind: 'speech', text: frame.description }, { kind: 'speech', text: frame.explanation }];

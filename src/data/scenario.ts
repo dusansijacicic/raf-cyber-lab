@@ -2,7 +2,7 @@ import transcript from './transcript.json';
 import sqlPresenter from './sqlPresenter.json';
 import { SQL_DRIVER_NOTE } from './sqlDemo';
 
-export type DemoId = 'sql' | 'idor' | 'brute' | 'upload' | 'phishing' | 'dos' | 'mitm' | 'csrf';
+export type DemoId = 'sql' | 'idor' | 'brute' | 'upload' | 'phishing' | 'dos' | 'mitm' | 'social';
 export type SlideId = 'intro' | 'architecture' | DemoId | 'quick' | 'quiz' | 'outro';
 export type Duration = 30 | 50;
 export type NoteBlock = { kind: string; text: string };
@@ -124,17 +124,25 @@ export const scenarios: Scenario[] = [
     ]
   },
   {
-    id: 'csrf', title: 'CSRF', subtitle: 'Prijavljen si. Ali zahtev nije tvoj.', category: 'NAMERA KORISNIKA', color: 'blue',
-    question: 'Da li prijavljen korisnik zaista želi svaki zahtev iz browsera?',
-    situation: 'Marko je prijavljen u izmišljenu igru i ima 100 poena. Nepouzdana stranica pokušava da promeni postavku profila.',
-    mistake: 'Model proverava sesiju, ali ne proverava da li je zahtev očekivan i odobren.',
-    fix: 'CSRF token i odgovarajuća SameSite politika su slojevi odbrane. Zaštita zavisi od načina prijavljivanja i slanja zahteva.',
-    takeaway: 'Prijava ne dokazuje nameru za svaku radnju.',
-    actions: ['Prikaži dve stranice', 'Simuliraj neželjeni zahtev', 'Uključi CSRF zaštitu', 'Ponovi zahtev'],
-    actionNotes: ['Levo je SkolaNet, desno nepouzdana stranica.', 'Lokalna postavka se menja bez namere korisnika.', 'Vrati prvobitnu postavku i uključi proveru tokena.', 'Token se ne poklapa: zahtev se odbija, stanje ostaje isto.'],
-    vulnerableCode: ['// Pogrešno: dovoljna je samo sesija', 'if (session.isLoggedIn) {', '  changeProfileSetting();', '}'],
-    safeCode: ['// Konceptualni model', 'if (!validCsrfToken(request)) {', '  return { status: 403 };', '}', '// SameSite je dodatni sloj zaštite'],
-    codeNotes: ['Promena stanja zahteva odgovarajuće provere.', 'Token mora odgovarati očekivanom zahtevu.', 'Neispravan zahtev ne menja podatke.', 'Ovde se sve odvija isključivo u lokalnom stanju.'], transcriptId: 'D9.1'
+    id: 'social', title: 'Ljudski faktor', subtitle: 'Najlakša vrata su često čovek.', category: 'DRUŠTVENI INŽENJERING', color: 'blue',
+    question: 'Može li jedan telefonski poziv da otvori ceo sistem?',
+    situation: 'IT podrška SkolaNeta prima poziv: „Ovde nastavnica Ana Jovanović. Na ekskurziji sam, telefon mi je pao u more — hitno mi resetujte lozinku i dvofaktor, za 10 minuta upisujem ocene!“ Sve što pozivalac zna, piše na školskom sajtu i društvenim mrežama.',
+    mistake: 'Podrška proverava identitet podacima koji su javni (ime, odeljenje, datum rođenja) i, pod pritiskom hitnosti i autoriteta, resetuje lozinku i dvofaktorsku zaštitu na broj pozivaoca.',
+    fix: 'Procedura koja se ne preskače: povratni poziv na broj iz zvaničnog imenika, potvrda preko nadređenog i nikad reset dvofaktora samo na osnovu poziva. Ljubazno odbij i proveri — koliko god da je hitno.',
+    takeaway: 'Hitnost i autoritet su znak da usporiš i proveriš.',
+    actions: ['Primi poziv', 'Proveri „identitet“ javnim podacima', 'Uključi proceduru', 'Ponovi isti poziv'],
+    actionNotes: ['Pozivalac zvuči uverljivo: ime, odeljenje, panika i rok od 10 minuta.', 'Pitanja „za proveru“ imaju odgovore na internetu. Nalog se predaje pozivaocu. Sve je izmišljeno.', 'Procedura: povratni poziv na zvanični broj i potvrda preko nadređenog.', 'Prava Ana je na času i ne zna ni za kakav poziv. Prevara pada.'],
+    vulnerableCode: ['// „Provera“ identiteta preko telefona', 'if (caller.knows(name, className, birthday)) {', '  resetPassword(account);', '  resetMfa(account, caller.phone);', '}'],
+    safeCode: ['// Procedura koja se ne preskače', 'callBack(directory.officialNumber(account));', 'requireApproval(account.manager);', '// nikad reset dvofaktora samo na osnovu poziva'],
+    codeNotes: ['Javni podaci (ime, odeljenje, rođendan) nisu dokaz identiteta — svako ih može pronaći.', 'Povratni poziv ide na broj iz zvaničnog imenika, ne na broj koji je pozivalac dao.', 'Osetljive promene (lozinka, dvofaktor) traže drugu, nezavisnu potvrdu.', 'Procedura štiti i zaposlenog: „takvo je pravilo“ je lakše reći od „ne verujem vam“.'],
+    notes: [
+      { kind: 'speech', text: 'Do sada smo napadali kod: upite, brojeve u adresi, lozinke, fajlove, put podataka. Ali šta ako je najlakši put — čovek?' },
+      { kind: 'speech', text: 'Društveni inženjering znači navesti osobu da sama otvori vrata: da kaže lozinku, uključi nađeni USB, pusti nekoga u zgradu ili odobri prijavu. Napadač ne obija bravu — ubedi nekoga da otključa.' },
+      { kind: 'stage', text: '[Pusti poziv. Pitaj publiku ko bi pomogao nastavnici u panici. Pokaži da su pitanja „za proveru“ javna.]' },
+      { kind: 'speech', text: 'Primetite tri poluge: uloga (nastavnica), pritisak (10 minuta, ocene, direktor) i prečica (resetujte mi i dvofaktor). Upravo tako su 2023. pali sistemi kazina MGM — jednim pozivom IT podršci.' },
+      { kind: 'stage', text: '[Uključi proceduru i ponovi poziv: povratni poziv na zvanični broj, prava Ana ne zna ni za šta.]' },
+      { kind: 'speech', text: 'Pravilo „pozvaću vas nazad na zvanični broj“ nije nepristojno. Ono štiti i onoga ko pita i onoga ko odgovara. I zapamtite: kada vas neko požuruje i poziva se na autoritet — to je znak da usporite.' }
+    ]
   }
 ];
 

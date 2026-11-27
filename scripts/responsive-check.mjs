@@ -7,7 +7,7 @@ let count = 0;
 try {
   for (const [width, height] of [[360, 800], [768, 1024], [1024, 768], [1366, 768], [1920, 1080]]) {
     await page.setViewportSize({ width, height });
-    for (const id of ['sql', 'idor', 'brute', 'upload', 'phishing', 'dos', 'mitm', 'csrf']) {
+    for (const id of ['sql', 'idor', 'brute', 'upload', 'phishing', 'dos', 'mitm', 'social']) {
       await page.goto(`http://127.0.0.1:5173/?lab=1&slide=${id}`);
       await expect(page.locator('.demo-heading h1')).toBeVisible();
       if (width >= 1024) await page.getByRole('button', { name: 'Projektor', exact: true }).click();
