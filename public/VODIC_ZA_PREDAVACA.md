@@ -1,6 +1,6 @@
 # Režija predavanja — RAF Cyber Lab
 
-Glavna prezentacija: https://raf-cyber-lab.vercel.app. Kompletan tok ima 132 slajda; sažeti ima 65. Ovo uputstvo prati aktuelni sajt i offline HTML. Rezervni PowerPoint fajlovi zadržavaju raniji, kraći raspored.
+Glavna prezentacija: https://raf-cyber-lab.vercel.app. Kompletan tok ima 135 slajdova; sažeti ima 68. Ovo uputstvo prati aktuelni sajt i offline HTML. Rezervni PowerPoint fajlovi zadržavaju raniji, kraći raspored.
 
 Tekst je uvećan za prikaz publici: Roboto naslovi, Tahoma tekst, glavni opisi 22–26 px na desktopu. U panelu „Šta se ovde dešava?“ klikni ikonu za uvećanje ako želiš celo objašnjenje u većem prozoru; Esc ga zatvara. Automatsko puštanje zastaje dok čitaš. Roboto je ugrađen i u offline HTML, pa radi bez interneta.
 
@@ -78,7 +78,7 @@ U phishing poglavlju poređenje **microsoft/rnicrosoft** dolazi tek posle teorij
 
 Beleške otvorene tasterom N vidljive su na trenutnom ekranu. Za privatnost koristi odvojen prozor i proširene ekrane. Za najpouzdaniju lokalnu sinhronizaciju pokreni `npm.cmd run dev` i oba prozora otvori na istom `http://127.0.0.1:5173`; ponašanje skladišta za file: adrese zavisi od browsera. Ako nema drugog ekrana, odštampaj skriptu.
 
-Ako je prozor predavača blokiran, dozvoli iskačući prozor pre predavanja ili koristi odštampane beleške. Offline HTML radi bez mreže; spoljne reference tada čitaj iz ranije pripremljenog materijala. Rezervni PPTX sadrži prethodnu verziju sa 24/39 slajdova; aktuelna prezentacija sa teorijom (132 slajda) je na sajtu i u HTML-u.
+Prozor predavača i beleške traže lozinku predavača; u istom pregledaču se unosi jednom. Ako je prozor predavača blokiran, dozvoli iskačući prozor pre predavanja ili koristi odštampane beleške. Offline HTML radi bez mreže; spoljne reference tada čitaj iz ranije pripremljenog materijala. Rezervni PPTX sadrži prethodnu verziju sa 24/39 slajdova; aktuelna prezentacija sa teorijom (132 slajda) je na sajtu i u HTML-u.
 
 ## Vibe coding — kako izvodiš dodatak
 

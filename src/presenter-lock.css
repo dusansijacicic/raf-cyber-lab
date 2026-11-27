@@ -1,0 +1,22 @@
+/* Zaključavanje beleški i prozora predavača. */
+.m-lock-form{display:flex;flex-direction:column;gap:10px;text-align:left}
+.m-lock-form>label{font-size:15px;font-weight:650;letter-spacing:.3px;color:var(--raf-blue-dark)}
+.m-lock-row{display:flex;gap:10px}
+.m-lock-row>input{flex:1;min-width:0;height:50px;padding:0 16px;border:1px solid var(--raf-line-strong);border-radius:10px;background:#fff;color:var(--raf-navy);font:600 22px/1 Consolas,monospace;letter-spacing:4px}
+.m-lock-row>input[aria-invalid=true]{border-color:var(--raf-danger);background:var(--raf-danger-soft)}
+.m-lock-row>.m-button{height:50px;white-space:nowrap}
+.m-lock-row>.m-button:disabled{opacity:.55;cursor:not-allowed}
+.m-lock-error{margin:0;font-size:15px;color:var(--raf-danger);font-weight:600}
+.m-lock-form>small{font-size:14px;line-height:1.6;color:var(--raf-muted)}
+.m-lock-screen{min-height:100vh;display:grid;place-items:center;padding:24px;background:radial-gradient(ellipse at 85% 10%,#dceeff,transparent 55%),var(--raf-canvas)}
+.m-lock-card{width:min(520px,100%);display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding:34px 34px 26px;background:#fff;border:1px solid var(--raf-line);border-top:4px solid var(--raf-yellow);border-radius:16px;box-shadow:0 18px 50px #173e6b14}
+.m-lock-logo{height:38px;width:auto;margin-bottom:6px}
+.m-lock-icon{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:var(--raf-blue-soft);color:var(--raf-blue-dark)}
+.m-lock-card>h1{font-size:28px;line-height:1.25;color:var(--raf-navy)}
+.m-lock-card>p{font-size:17px;line-height:1.7;color:var(--raf-body);margin-bottom:6px}
+.m-lock-card>.m-lock-form{width:100%}
+.m-lock-back{display:inline-flex;align-items:center;gap:8px;margin-top:6px;padding:8px 10px;border:0;background:none;color:var(--raf-blue-dark);font-size:15px;cursor:pointer}
+.m-lock-back:hover{text-decoration:underline}
+.m-lock-dialog-intro{font-size:17px;line-height:1.7;color:var(--raf-body);margin-bottom:18px}
+.notes-drawer .m-lock-form{margin-top:16px}
+@media(max-width:520px){.m-lock-row{flex-direction:column}.m-lock-card{padding:26px 20px 20px}.m-lock-card>h1{font-size:24px}}

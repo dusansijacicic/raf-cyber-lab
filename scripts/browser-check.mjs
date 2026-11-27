@@ -1,4 +1,5 @@
 import { chromium, expect } from '@playwright/test';
+import { grantPresenterAccess } from './presenter-access.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -10,6 +11,7 @@ const output = path.resolve('test-results');
 fs.mkdirSync(output, { recursive: true });
 const chrome = ['C:/Program Files/Google/Chrome/Application/chrome.exe', 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p => fs.existsSync(p));
 const browser = await chromium.launch({ ...(chrome ? { executablePath: chrome } : {}), headless: true });
+grantPresenterAccess(browser);
 const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
 const errors = [];
 context.on('page', page => page.on('pageerror', e => errors.push(e.message)));

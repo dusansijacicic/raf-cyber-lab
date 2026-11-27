@@ -4,8 +4,14 @@ import { transformSync } from 'esbuild';
 const root = process.cwd();
 const dist = path.join(root, 'dist');
 let html = fs.readFileSync(path.join(dist, 'index.html'), 'utf8');
+// RAF fotografije i logotipi (public/raf) postaju data: adrese, pa offline HTML
+// prikazuje slike i kada se kopira sam, bez foldera raf/.
+const inlineRafAssets = code => code.replace(/\.\/raf\/[a-z0-9-]+\.(?:jpg|svg)/g, ref => {
+  const mime = ref.endsWith('.svg') ? 'image/svg+xml' : 'image/jpeg';
+  return `data:${mime};base64,${fs.readFileSync(path.join(dist, ref.slice(2))).toString('base64')}`;
+});
 html = html.replace(/<script type="module"[^>]*src="([^"]+)"[^>]*><\/script>/, (_, file) => {
-  const js = fs.readFileSync(path.join(dist, file.replace(/^\.\//, '')), 'utf8');
+  const js = inlineRafAssets(fs.readFileSync(path.join(dist, file.replace(/^\.\//, '')), 'utf8'));
   const code = transformSync(js, { format: 'iife', minify: true }).code.replace(/<\/script/gi, '<\\/script');
   return `<script defer>${code}</script>`;
 });

@@ -1,16 +1,18 @@
 import {chromium,expect} from '@playwright/test';
+import { grantPresenterAccess } from './presenter-access.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 const base=process.env.LAB_TEST_URL??'https://raf-cyber-lab.vercel.app';
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+grantPresenterAccess(browser);
 try{
   const context=await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'});
   const page=await context.newPage(),errors=[];page.on('pageerror',e=>errors.push(e.message));
   const response=await page.goto(base);expect(response.status()).toBe(200);
-  await expect(page.locator('.kind-cover h1')).toBeVisible();await expect(page.locator('.m-counter>span')).toHaveText('/ 132');
+  await expect(page.locator('.kind-cover h1')).toBeVisible();await expect(page.locator('.m-counter>span')).toHaveText('/ 135');
   await expect(page.locator('.mega-app')).toHaveCSS('background-color','rgb(245, 247, 250)');
-  await expect(page.locator('.m-brand>span')).toHaveCSS('background-color','rgb(255, 174, 6)');
+  await expect(page.locator('.m-brand-logo')).toBeVisible();expect(await page.locator('.m-brand-logo').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
   await expect(page.locator('.m-start-button')).toHaveCSS('background-color','rgb(30, 115, 190)');
   await page.evaluate(()=>document.fonts.ready);
   expect(await page.locator('.kind-cover h1').evaluate(el=>getComputedStyle(el).fontFamily)).toContain('RAF Roboto');
@@ -62,12 +64,12 @@ try{
   }
   const guide=await context.request.get(`${base}/TEORIJA_NAPADA.md`);expect(guide.status()).toBe(200);expect(await guide.text()).toContain('teorija svih osam napada');
   const vibeGuide=await context.request.get(`${base}/VIBE_CODING.md`);expect(vibeGuide.status()).toBe(200);expect(await vibeGuide.text()).toContain('Korak 4');
-  await page.getByRole('button',{name:'Pregled svih slajdova'}).click();await page.getByRole('button',{name:'40 min · sažeto',exact:true}).click();await expect(page.locator('.m-map-chapter button')).toHaveCount(65);
-  await page.keyboard.press('Escape');await page.goto(`${base}#o-predavacu`);await expect(page.locator('.m-speaker-card')).toContainText('Dušan Šijačić');await expect(page.locator('.m-counter>span')).toHaveText('/ 65');
+  await page.getByRole('button',{name:'Pregled svih slajdova'}).click();await page.getByRole('button',{name:'40 min · sažeto',exact:true}).click();await expect(page.locator('.m-map-chapter button')).toHaveCount(68);
+  await page.keyboard.press('Escape');await page.goto(`${base}#o-predavacu`);await expect(page.locator('.m-speaker-card')).toContainText('Dušan Šijačić');await expect(page.locator('.m-counter>span')).toHaveText('/ 68');
   await page.clock.install();await page.getByRole('button',{name:'Automatsko puštanje',exact:true}).click();await page.clock.fastForward(60000);await expect(page.locator('.kind-speaker')).toBeVisible();
   const offlineContext=await browser.newContext({offline:true,reducedMotion:'reduce'}),offline=await offlineContext.newPage();
   await offline.goto(pathToFileURL(path.resolve('../ISPORUKA/RAF_Cyber_Lab_OFFLINE.html')).href+'#o-predavacu');
   await expect(offline.locator('.m-speaker-identity h2')).toHaveText('Dušan Šijačić');await expect(offline.locator('.m-frame-copy>p')).toContainText('devet godina');
   expect(errors).toEqual([]);
-  console.log('HTTP 200 without login; loaded Roboto, large text and explanation reader, both large-font PPTX downloads; presenter intro, four layouts, notes, autoplay pause and offline; 132/65 slides, all theory sequences and vibe case; no JavaScript errors.');
+  console.log('HTTP 200 without login; loaded Roboto, large text and explanation reader, both large-font PPTX downloads; presenter intro, four layouts, notes, autoplay pause and offline; 135/68 slides, all theory sequences and vibe case; no JavaScript errors.');
 }finally{await browser.close();}

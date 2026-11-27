@@ -4,7 +4,7 @@ import '../speaker.css';
 
 export default function SpeakerIntro() {
   return <section className="m-speaker-card" aria-label="O predavaču">
-    <div className="m-speaker-card-top"><span>UPOZNAJMO SE</span><UserRound size={20} /></div>
+    <figure className="m-speaker-photo"><img src="./raf/raf-laboratorija.jpg" alt="Studenti u računarskoj laboratoriji Računarskog fakulteta" /><figcaption><img src="./raf/raf-logo-belo.svg" alt="Računarski fakultet" /><span>UPOZNAJMO SE</span></figcaption><UserRound className="m-speaker-photo-icon" size={20} /></figure>
     <div className="m-speaker-identity">
       <div className="m-speaker-avatar" aria-hidden="true">{presenterInitials}</div>
       <div><h2>{presenterName}</h2><p>{presenterProfile.role}</p>{presenterProfile.affiliation && <span>{presenterProfile.affiliation}</span>}</div>

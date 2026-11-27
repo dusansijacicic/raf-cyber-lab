@@ -9,3 +9,5 @@ playwright-report/
 
 .vercel
 .env*
+# Originalne fotografije i logo fajlovi (web verzije su u public/raf)
+materijali/

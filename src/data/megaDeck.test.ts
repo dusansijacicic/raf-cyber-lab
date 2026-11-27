@@ -1,9 +1,11 @@
+/// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
 import { completeDeck, getMegaDeck, stories, transcriptForFrame } from './megaDeck';
 import { scenarios } from './scenario';
 import { modernSlides, sourceReviewedAt } from './modernTrends';
 import { attackTheory, theoryStages } from './attackTheory';
 import { presenterIntroductionReady } from './presenterProfile';
+import { rafPhotos, rafPrograms } from './rafPromo';
 describe('jedinstvena mega prezentacija',()=>{
   it('počinje problemom, vrstama napada i ulogom programera pre demonstracija',()=>{
     expect(completeDeck.filter(f=>f.kind!=='speaker').slice(0,5).map(f=>f.kind)).toEqual(['cover','problem','attack','developer','vibe']);
@@ -43,8 +45,8 @@ describe('jedinstvena mega prezentacija',()=>{
       expect(attackTheory[s.id].sources.length).toBeGreaterThanOrEqual(2);
       attackTheory[s.id].sources.forEach(source=>expect(new URL(source.url).protocol).toBe('https:'));
     }
-    expect(completeDeck).toHaveLength(131+Number(presenterIntroductionReady));
-    expect(short).toHaveLength(64+Number(presenterIntroductionReady));
+    expect(completeDeck).toHaveLength(134+Number(presenterIntroductionReady));
+    expect(short).toHaveLength(67+Number(presenterIntroductionReady));
   });
   it('sadrži primer microsoft/rnicrosoft sa izmišljenim domenima u oba trajanja',()=>{
     for(const duration of [30,50] as const){const f=getMegaDeck(duration).find(f=>f.kind==='lookalike')!;expect(f.description).toContain('rnicrosoft');expect(f.explanation).toContain('rnicrosoft.example');}
@@ -59,6 +61,23 @@ describe('jedinstvena mega prezentacija',()=>{
     }
     expect(completeDeck.find(f=>f.id==='vibe-coding-uvod')!.explanation).toContain('A01–A10');
     expect(transcriptForFrame(completeDeck.find(f=>f.id==='vibe-coding-primer')!).filter(b=>b.kind==='stage')).toHaveLength(4);
+  });
+  it('RAF poglavlje dolazi posle velike slike, pre kraja, u oba toka',()=>{
+    for(const duration of [30,50] as const){
+      const deck=getMegaDeck(duration),ids=deck.map(f=>f.id);
+      expect(ids.slice(-5)).toEqual(['velika-slika','raf-studije','raf-zivot','raf-za-srednjoskolce','kraj']);
+      deck.filter(f=>f.kind==='raf').forEach(f=>{expect(f.rafTopic).toBeTruthy();expect(transcriptForFrame(f).length).toBeGreaterThan(2);});
+    }
+    expect(rafPrograms).toHaveLength(6);
+    rafPrograms.forEach(p=>expect(new URL(p.url).hostname).toBe('raf.edu.rs'));
+  });
+  it('sve RAF slike postoje u public/raf i nisu originali od više megabajta',()=>{
+    const files=import.meta.glob<string>('../../public/raf/*',{eager:true,query:'?inline',import:'default'});
+    for(const src of new Set(rafPhotos)){
+      const data=files[`../../public/${src.replace('./','')}`];
+      expect(data,src).toMatch(/^data:image\//);
+      expect(data.length*.75).toBeLessThan(400*1024);
+    }
   });
   it('pitanje prethodi objašnjenju i tačan odgovor nije u naslovu pitanja',()=>{
     completeDeck.filter(f=>f.kind==='quiz').forEach(f=>{const next=completeDeck[completeDeck.indexOf(f)+1];expect(next.kind).toBe('answer');expect(next.question).toBe(f.question);});

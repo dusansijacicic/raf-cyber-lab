@@ -1,9 +1,11 @@
 import {chromium,expect} from '@playwright/test';
+import { grantPresenterAccess } from './presenter-access.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import {pathToFileURL} from 'node:url';
 const base=process.env.LAB_TEST_URL??'http://127.0.0.1:4173';
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+grantPresenterAccess(browser);
 const out='test-results/raf-palette';fs.mkdirSync(out,{recursive:true});
 const errors=[],failures=[];let checked=0;
 async function audit(page,label){
@@ -36,7 +38,7 @@ try{
   const context=await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'});
   const page=await context.newPage();context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
   await page.goto(base);await page.evaluate(()=>localStorage.clear());await page.reload();
-  const total=Number((await page.locator('.m-counter>span').innerText()).replace(/\D/g,''));expect(total).toBe(132);
+  const total=Number((await page.locator('.m-counter>span').innerText()).replace(/\D/g,''));expect(total).toBe(135);
   const shots=['pocetak','posao-programera','vibe-coding-uvod','vibe-coding-primer','vibe-coding-rizici','vibe-coding-pre-objave','sql-teorija-idea','sql-teorija-history','sql-slika-4','sql-slika-5','sql-demonstracija','phishing-rnicrosoft','trend-ai-odbrana','velika-slika'];
   for(let i=0;i<total;i++){
     const id=new URL(page.url()).hash.slice(1);
@@ -58,7 +60,7 @@ try{
   await page.goto(`${base}/?lab=1`);await audit(page,'legacy-lab');await page.screenshot({path:`${out}/legacy-lab.png`});
   const offline=await browser.newContext({offline:true,reducedMotion:'reduce'});const p=await offline.newPage();
   await p.goto(pathToFileURL(path.resolve('../ISPORUKA/RAF_Cyber_Lab_OFFLINE.html')).href);
-  await expect(p.locator('.m-brand>span')).toHaveCSS('background-color','rgb(255, 174, 6)');
+  await expect(p.locator('.m-brand-logo')).toBeVisible();expect(await p.locator('.m-brand-logo').evaluate(img=>img.complete&&img.naturalWidth>0)).toBe(true);
   await p.screenshot({path:`${out}/offline.png`});
   fs.writeFileSync(`${out}/contrast-report.json`,JSON.stringify({checked,failures,errors},null,2));
   console.log(JSON.stringify({slides:total,textSamplesChecked:checked,contrastFailures:failures.length,examples:failures.slice(0,18),errors},null,2));

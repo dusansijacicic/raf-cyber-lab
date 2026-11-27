@@ -3,13 +3,14 @@ import { modernSlides, type ModernTopic, type PrimarySource } from './modernTren
 import { attackTheory, theoryLabels, theoryStages, type TheoryStage } from './attackTheory';
 import { presenterIntroductionReady, presenterName, presenterProfile, presenterSpeech } from './presenterProfile';
 import { vibeCaseSteps, vibeLessons, type VibeTopic } from './vibeCoding';
+import { rafJoin, rafPrograms, type RafTopic } from './rafPromo';
 
-export type FrameKind = 'cover' | 'speaker' | 'vibe' | 'problem' | 'attack' | 'developer' | 'vote' | 'architecture' | 'identity' | 'ethics' | 'chapter' | 'theory' | 'story' | 'live' | 'compare' | 'lookalike' | 'modern' | 'quiz' | 'answer' | 'summary' | 'outro';
+export type FrameKind = 'cover' | 'speaker' | 'vibe' | 'problem' | 'attack' | 'developer' | 'vote' | 'architecture' | 'identity' | 'ethics' | 'chapter' | 'theory' | 'story' | 'live' | 'compare' | 'lookalike' | 'modern' | 'quiz' | 'answer' | 'summary' | 'raf' | 'outro';
 export type Frame = {
   id: string; kind: FrameKind; chapter: string; title: string; kicker: string;
   description: string; explanation: string; speaker: string; nextHint: string;
   demo?: DemoId; step?: number; question?: number; short?: boolean;
-  topic?: ModernTopic; sources?: PrimarySource[]; theoryStage?: TheoryStage; vibeTopic?: VibeTopic;
+  topic?: ModernTopic; sources?: PrimarySource[]; theoryStage?: TheoryStage; vibeTopic?: VibeTopic; rafTopic?: RafTopic;
 };
 type Story = { title: string; description: string; explanation: string; speaker: string };
 const story = (title: string, description: string, explanation: string, speaker = ''): Story => ({ title, description, explanation, speaker: speaker || 'Sačekaj da se animacija prikaže. Pokaži istaknuti deo slike, pročitaj objašnjenje i pitaj publiku šta očekuje na sledećem koraku.' });
@@ -107,8 +108,16 @@ function chapterFrames(id: DemoId): Frame[] {
 }
 const quiz: Frame[] = questions.flatMap((q, question) => (['quiz', 'answer'] as const).map(kind => ({ id: `kviz-${question+1}-${kind}`, kind, chapter: 'Mini-kviz', kicker: `PITANJE ${question+1} / 5`, title: kind === 'quiz' ? q.title : q.options[q.correct], description: kind === 'quiz' ? 'Daj publici nekoliko sekundi. Zatim izaberi odgovor ili pređi na objašnjenje.' : q.explanation, explanation: q.explanation, speaker: kind === 'quiz' ? 'Pročitaj pitanje i sačekaj glasanje. Odgovor se otkriva na sledećem slajdu; možeš prvo izabrati predlog publike.' : 'Potvrdi tačan odgovor i poveži ga sa viđenim primerom.', nextHint: kind === 'quiz' ? 'Otkrij tačan odgovor' : question === 4 ? 'Poveži sve u jednu sliku' : 'Sledeće pitanje', question, short: [0, 1, 4].includes(question) })));
 
+// Promotivni deo: gde se uči ono što smo videli. Podaci i fotografije su u rafPromo.ts.
+const rafChapter: Frame[] = [
+  { id: 'raf-studije', kind: 'raf', rafTopic: 'programs', chapter: 'Računarski fakultet', kicker: 'GDE SE OVO UČI? / RAČUNARSKI FAKULTET', title: 'Šest puteva\nu računarstvo.', description: 'Baze podataka, mreže, softver, podaci i dizajn — oblasti iz današnjih primera uče se na Računarskom fakultetu.', explanation: 'Akademske studije traju četiri godine (240 ESPB), a strukovne Informacione tehnologije tri (180 ESPB). Bezbednost se izričito pominje u opisima Softverskog inženjerstva i Informacionih tehnologija. Klik na karticu otvara program na raf.edu.rs.', speaker: 'Poveži programe sa današnjim primerima: SQL injection i baze podataka, sesije i veb aplikacije, mreže i administracija sistema, AI i mašinsko učenje. Ne čitaj sve kartice — pitaj publiku koja oblast ih najviše privlači. Opisi programa su sa raf.edu.rs (provereno 27. 11. 2026).', nextHint: 'Kako izgleda van predavanja?', short: true },
+  { id: 'raf-zivot', kind: 'raf', rafTopic: 'life', chapter: 'Računarski fakultet', kicker: 'VAN PREDAVANJA', title: 'Ne samo predavanja.\nPravimo stvari.', description: 'Igre, elektronika, zvuk i dizajn. Znanje se najbolje proveri kada nešto što si napravio zaista proradi.', explanation: 'Fotografije sa RAF-a: RAF Game Dev Club (powered by Nordeus), razvoj igre u Unity-ju, Arduino radionica, muzički studio i radovi sa Multimedijalnog dizajna. Isti princip kao danas: prvo razumeš kako sistem radi, zatim ga gradiš i proveravaš.', speaker: 'Pusti publiku da pogleda fotografije. Ispričaj jedan konkretan primer iz rada sa studentima — projekat, radionicu ili igru. Pitaj: „Šta biste vi prvo napravili?“', nextHint: 'Šta možeš već sada?', short: true },
+  { id: 'raf-za-srednjoskolce', kind: 'raf', rafTopic: 'join', chapter: 'Računarski fakultet', kicker: 'ŠTA MOŽEŠ VEĆ SADA', title: 'Ne moraš da čekaš\nmaturu.', description: 'Takmičenje, IT seminar i pripremna nastava već su otvoreni za srednjoškolce. Prijemni ispit je u junu 2027.', explanation: 'Na rang-listi se sabiraju uspeh iz srednje škole (do 40 bodova) i prijemni ispit (do 60). Rokovi i datumi su sa raf.edu.rs, provereni 27. 11. 2026 — pre svakog predavanja proveri da neki nije prošao.', speaker: 'Praktičan slajd: pokaži dugme za upis i reci da se datumi uvek proveravaju na raf.edu.rs. Ako je predavanje posle nekog roka, preskoči taj red. Pozovi zainteresovane da priđu posle predavanja.', nextHint: 'Poruka za kraj', short: true }
+];
+
 export const completeDeck: Frame[] = [...intro, ...scenarios.flatMap(s => chapterFrames(s.id)), ...modernSlides.flatMap((f): Frame[] => [{ ...f, kind: 'modern', chapter: 'Savremene pretnje i AI' }, ...(f.topic === 'ai-developer' ? [vibeFrame('case'), vibeFrame('risks'), vibeFrame('release')] : [])]), ...quiz,
   { id: 'velika-slika', kind: 'summary', chapter: 'Zaključak', kicker: 'OSAM PRIMERA. JEDAN NAČIN RAZMIŠLJANJA.', title: 'Bezbednost je\nniz dobrih odluka.', description: 'Proveri unos. Proveri dozvolu. Zaštiti kontekst. Razmišljaj o ponavljanju i sesijama.', explanation: 'Ne oslanjamo se na to da korisnik neće primetiti broj, da komentar izgleda normalno ili da fajl ima poznato ime. Pravila se sprovode na odgovarajućem mestu, za svaki relevantan zahtev.', speaker: 'Pozovi učenike da za svaki od osam primera navedu makar jednu zaštitu. Ne ponavljaj sve detalje ako je vreme pri kraju.', nextHint: 'Poruka za kraj', short: true },
+  ...rafChapter,
   { id: 'kraj', kind: 'outro', chapter: 'Zaključak', kicker: 'SADA ZNAŠ GDE DA GLEDAŠ', title: 'Da razumeš kako se napada,\nnauči kako se pravi.', description: 'Programiranje. Baze podataka. Mreže. Radoznalost.', explanation: 'Ko bi radije pravio aplikacije, a ko pronalazio i popravljao greške? Potrebni su nam i jedni i drugi. Hvala na pažnji!', speaker: 'Podseti na Računarski fakultet i osnove računarstva. Traži završno glasanje: razvoj aplikacija ili istraživanje bezbednosti? Zahvali publici.', nextHint: 'Vrati se na početak', short: true }
 ];
 export function getMegaDeck(duration: Duration = 50): Frame[] { return duration === 50 ? completeDeck : completeDeck.filter(f => f.short); }
@@ -122,6 +131,8 @@ export function transcriptForFrame(frame: Frame) {
       return [{ kind: 'stage', text: `${theoryLabels[stage]} · ${page.title.replace(/\n/g, ' ')}` }, { kind: 'speech', text: page.lead }, ...page.points.map(p => ({ kind: 'speech', text: `${p.title}: ${p.text}` })), { kind: 'speech', text: page.detail }, { kind: 'stage', text: page.speech }];
     });
   }
+  if (frame.kind === 'raf') return [{ kind: 'stage', text: frame.speaker }, { kind: 'speech', text: frame.description }, { kind: 'speech', text: frame.explanation },
+    ...(frame.rafTopic === 'programs' ? rafPrograms.map(p => ({ kind: 'speech', text: `${p.name} (${p.level}): ${p.summary}` })) : frame.rafTopic === 'join' ? rafJoin.map(j => ({ kind: 'speech', text: `${j.title}: ${j.text.replace(/\n/g, ' ')}` })) : [])];
   if (frame.kind === 'chapter') return [{ kind: 'stage', text: frame.speaker }, { kind: 'speech', text: frame.description }, { kind: 'speech', text: frame.explanation }];
   if (frame.kind === 'modern') return [{ kind: 'speech', text: frame.speaker }, { kind: 'speech', text: frame.explanation }, { kind: 'stage', text: 'Prikaži animaciju, zatim poveži pouku sa ranijim demonstracijama. Primarni izvori su navedeni na slajdu.' }];
   const id: SlideId = frame.demo ?? (frame.kind === 'quiz' || frame.kind === 'answer' ? 'quiz' : frame.kind === 'outro' || frame.kind === 'summary' ? 'outro' : frame.kind === 'architecture' || frame.kind === 'identity' ? 'architecture' : 'intro');

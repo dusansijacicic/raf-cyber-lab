@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { grantPresenterAccess } from './presenter-access.mjs';
 import path from 'node:path';
 import {buildSync} from 'esbuild';
 import {chromium, expect} from '@playwright/test';
@@ -16,6 +17,7 @@ export {vibeCaseSteps,vibeRisks,vibeReleaseChecks} from './src/data/vibeCoding';
 `,resolveDir:process.cwd(),loader:'ts'},bundle:true,write:false,platform:'node',format:'esm'});
 const data=await import(`data:text/javascript;base64,${Buffer.from(bundle.outputFiles[0].text).toString('base64')}`);
 const browser=await chromium.launch({executablePath:'C:/Program Files/Google/Chrome/Application/chrome.exe',headless:true});
+grantPresenterAccess(browser);
 const base=process.env.LAB_TEST_URL??'http://127.0.0.1:4173';
 const entries=[],errors=[];
 try{

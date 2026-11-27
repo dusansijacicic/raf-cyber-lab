@@ -1,10 +1,12 @@
 import { chromium, expect } from '@playwright/test';
+import { grantPresenterAccess } from './presenter-access.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const base = process.env.LAB_TEST_URL ?? 'http://127.0.0.1:4173';
 const browser = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome/Application/chrome.exe', headless: true });
+grantPresenterAccess(browser);
 const ids = ['sql','idor','xss','brute','csrf','upload','phishing','session'];
 const stages = ['idea','mechanism','history','prevention'];
 const errors = [];
@@ -40,11 +42,11 @@ try {
     await page.goto(`${base}#${id}-uvod`);await page.locator('.m-next').click();
     await expect(page.locator('.m-theory-art')).toHaveAttribute('data-theory-stage','idea');
     await expect(page.locator('.m-theory-essentials>div')).toHaveCount(2);
-    await expect(page.locator('.m-counter>span')).toHaveText('/ 65');
+    await expect(page.locator('.m-counter>span')).toHaveText('/ 68');
   }
   await page.locator('.m-theory-tabs button').nth(2).click();
   await expect(page.locator('.m-theory-art')).toHaveAttribute('data-theory-stage','history');
-  await expect(page.locator('.m-counter>span')).toHaveText('/ 132');
+  await expect(page.locator('.m-counter>span')).toHaveText('/ 135');
   await page.locator('.m-theory-sources summary').click();
   await expect(page.locator('.m-theory-sources a').first()).toHaveAttribute('href',/^https:\/\//);
   const response = await context.request.get(`${base}/TEORIJA_NAPADA.md`);expect(response.status()).toBe(200);expect(await response.text()).toContain('teorija svih osam napada');

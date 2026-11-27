@@ -1,4 +1,5 @@
 import { chromium, expect } from '@playwright/test';
+import { grantPresenterAccess } from './presenter-access.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -6,6 +7,7 @@ const base = process.env.LAB_TEST_URL ?? 'http://127.0.0.1:5173';
 const out = path.resolve('test-results/mega');fs.mkdirSync(out,{recursive:true});
 const executablePath=['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>fs.existsSync(p));
 const browser=await chromium.launch({...(executablePath?{executablePath}:{}),headless:true});
+grantPresenterAccess(browser);
 const context=await browser.newContext({viewport:{width:1366,height:768},reducedMotion:'reduce'});
 const errors=[];context.on('page',p=>p.on('pageerror',e=>errors.push(e.message)));
 const page=await context.newPage();
@@ -80,7 +82,7 @@ try{
   await expect(page.locator('.m-map-chapter button')).toHaveCount(total);
   await page.getByRole('button',{name:'40 min · sažeto',exact:true}).click();
   const shortCount=await page.locator('.m-map-chapter button').count();expect(shortCount).toBeLessThan(total);
-  expect(shortCount).toBe(65);
+  expect(shortCount).toBe(68);
   await page.getByRole('button',{name:'75 min · kompletno',exact:true}).click();
   await page.keyboard.press('Escape');
   await page.goto(`${base}#sql-slika-3`);await expect(page.locator('.m-story-art')).toHaveAttribute('data-step','2');

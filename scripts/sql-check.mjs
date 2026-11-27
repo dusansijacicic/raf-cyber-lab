@@ -1,4 +1,5 @@
 import { chromium, expect } from '@playwright/test';
+import { grantPresenterAccess } from './presenter-access.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -7,6 +8,7 @@ const payload="marko15'; DROP TABLE demo_users; --";
 const out=path.resolve('test-results/sql-drop');fs.mkdirSync(out,{recursive:true});
 const executablePath=['C:/Program Files/Google/Chrome/Application/chrome.exe','C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'].find(p=>fs.existsSync(p));
 const browser=await chromium.launch({...(executablePath?{executablePath}:{}),headless:true});
+grantPresenterAccess(browser);
 const errors=[];let checks=0;
 async function fits(page,label){const bounds=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,bottom:document.querySelector('.m-controls').getBoundingClientRect().bottom,height:innerHeight}));expect(bounds.scroll,label).toBeLessThanOrEqual(bounds.width+1);expect(bounds.bottom,label).toBeLessThanOrEqual(bounds.height+1);checks++;}
 try{

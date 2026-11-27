@@ -1,6 +1,6 @@
 # RAF Cyber Lab — jedna prezentacija na sajtu
 
-Glavni prikaz je objedinjena prezentacija sa **132 slajda**, uključujući 32 teorijska uvoda, 40 uzastopnih ilustracija, osam ugrađenih demonstracija i pet kviz pitanja. Sažeti tok ima 65 slajdova i tri pitanja. Svaka tema počinje teorijom, pre konkretnog primera.
+Glavni prikaz je objedinjena prezentacija sa **135 slajdova**, uključujući 32 teorijska uvoda, 40 uzastopnih ilustracija, osam ugrađenih demonstracija i pet kviz pitanja. Sažeti tok ima 68 slajdova i tri pitanja. Svaka tema počinje teorijom, pre konkretnog primera.
 
 ## Novo poglavlje: savremene pretnje i AI
 
@@ -15,7 +15,7 @@ Pre kviza dolazi osam novih slajdova: direktne i posredne zavisnosti, poznati pr
 5. Na slajdu **Tvoj potez** demonstracija je već ugrađena. Prati korake desno i uporedi ranjivi i zaštićeni model. **Dalje** nastavlja istu prezentaciju.
 6. Phishing uključuje poređenje **microsoft / rnicrosoft**, sa uvećanjem razlike i izmišljenim domenima `.example`.
 7. **Sadržaj** otvara sve slajdove i izbor sažetog toka od oko 40 minuta i kompletnog toka od oko 75 minuta (75–90 uz diskusiju).
-8. **Predavač** otvara poseban sinhronizovan prozor: trenutna replika, uputstva, sledeći slajd, tajmer i ceo originalni transkript.
+8. **Predavač** otvara poseban sinhronizovan prozor: trenutna replika, uputstva, sledeći slajd, tajmer i ceo originalni transkript. Prozor predavača i beleške (N) traže lozinku predavača — vidi „Lozinka predavača“.
 
 Klik na ikonu za automatsko puštanje uključuje tajmer. Prezentacija čeka tvoj klik na naslovnoj, glasanju, phishing poređenju, kvizu i demonstracijama. Interval se bira u podešavanjima. Na nižem ekranu pojedini slajdovi i demo sadržaj mogu da se skroluju; navigacija ostaje na ekranu.
 
@@ -48,7 +48,7 @@ npm run preview
 
 U Windows PowerShell-u koristi `npm.cmd` ako je blokiran `npm.ps1`. Vite sluša na `http://127.0.0.1:5173`; produkcioni preview podrazumevano na portu 4173. Browser provera podrazumeva pokrenut server; drugu adresu postavi kroz `LAB_TEST_URL`.
 
-`npm test` proverava model simulacija, oba plana i redosled prezentacije. `npm run test:mega` prolazi svih slajdova (132), osam demoa, kviz, prozor predavača, animacije, reduced motion i mobilne rasporede. Za kompatibilnost, prethodni laboratorijski prikaz ostaje na `?lab=1`, sa njegovim proverama `npm run test:browser`. Glavni sajt otvara novu objedinjenu prezentaciju.
+`npm test` proverava model simulacija, oba plana i redosled prezentacije. `npm run test:mega` prolazi svih slajdova (135), osam demoa, kviz, prozor predavača, animacije, reduced motion i mobilne rasporede. Za kompatibilnost, prethodni laboratorijski prikaz ostaje na `?lab=1`, sa njegovim proverama `npm run test:browser`. Glavni sajt otvara novu objedinjenu prezentaciju.
 
 ## Struktura
 
@@ -72,7 +72,7 @@ node scripts/make-offline.mjs
 python scripts/package-delivery.py
 ```
 
-Samostalni HTML sadrži sve biblioteke, stilove i Roboto font, bez mrežnog preuzimanja fontova ili API-ja. PowerPoint fajlovi od 24/39 slajdova ostaju kao kraća rezerva; aktuelna glavna prezentacija na sajtu ima 132 slajda. Interakcije i nova ilustrovana priča rade direktno na sajtu i u ažuriranom HTML fajlu.
+Samostalni HTML sadrži sve biblioteke, stilove i Roboto font, bez mrežnog preuzimanja fontova ili API-ja. PowerPoint fajlovi od 24/39 slajdova ostaju kao kraća rezerva; aktuelna glavna prezentacija na sajtu ima 135 slajdova. Interakcije i nova ilustrovana priča rade direktno na sajtu i u ažuriranom HTML fajlu.
 
 Za PowerPoint koristi `RAF_Cyber_Lab_VELIKI_FONT.pptx` ili `RAF_Cyber_Lab_50_min_VELIKI_FONT.pptx` iz `ISPORUKA`. Obe kopije imaju uvećan tekst u Tahomi, kod u Consolasu i sačuvane izvorne animacije (110/174). Originalne datoteke ostaju sačuvane. Skripta `scripts/large-powerpoint.ps1` pravi nove kopije pomoću instaliranog PowerPoint-a i proverava prelivanje svih tekstualnih polja; ne zatvara korisnikove dokumente.
 
@@ -113,3 +113,31 @@ python -X utf8 scripts/verify-gamma-pdf.py
 ```
 
 Izvoz slika koristi instalirani Chrome i Playwright; PDF skripte koriste ReportLab, Pillow, PyMuPDF i pypdf. Međufajlovi i slike za proveru su u `test-results/gamma-export`, a isporučuje se jedan samostalan PDF.
+
+## Računarski fakultet: fotografije, logo i promotivni slajdovi — 27. novembar 2026.
+
+Originalne fotografije i logo fajlovi su u `materijali/slike-original/`. Taj folder ne ide u git ni na Vercel (preko 130 MB). Web verzije pravi:
+
+```sh
+python scripts/make-raf-media.py
+```
+
+Skripta smanjuje fotografije, briše EXIF i GPS podatke sa telefona i iz AI/PDF logotipa pravi SVG (`raf-logo.svg`, `raf-logo-belo.svg`, `raf-znak-belo.svg`). Rezultat je u `public/raf/`, oko 1 MB.
+
+Gde se vide:
+
+- gornja traka na svim slajdovima i u prozoru predavača: beli RAF logo (na telefonu samo znak);
+- naslovni slajd: plavi logo iznad naslova i fotografija laptopa sa terminalom iza animacije;
+- „Zdravo, ja sam…“: fotografija računarske laboratorije u kartici predavača;
+- novo poglavlje **Računarski fakultet**, tri slajda posle „Bezbednost je niz dobrih odluka“, u oba toka: šest studijskih programa sa fotografijama i linkovima, galerija (Game Dev Club, Unity, Arduino radionica, muzički studio, dizajn) i „Ne moraš da čekaš maturu“ (RAF Challenge, RAF IT Days, pripremna nastava, prijemni);
+- završni slajd: RAF logo.
+
+Podaci su u `src/data/rafPromo.ts`, prikaz u `src/components/RafVisual.tsx`, stil u `src/raf-promo.css`. Opisi programa i datumi preuzeti su sa raf.edu.rs 27. 11. 2026. Pre svakog predavanja proveri da li je neki rok prošao. Samostalni HTML ugrađuje sve RAF slike, pa je sada oko 3 MB.
+
+## Lozinka predavača
+
+Dugme **Predavač**, beleške na ekranu (N) i adrese `?presenter=mega` i `?lab=1&presenter=1` traže lozinku predavača. U pregledaču se unosi jednom. **Zaključaj** u prozoru predavača ili u podešavanjima (dugme sa tastaturom) ponovo zaključava. U kodu je samo SHA-256 heš lozinke; uputstvo za promenu je u `src/presenterAccess.ts`.
+
+Ograničenje: ovo je zaključavanje u pregledaču, za statički sajt. Učenik sa linkom ne može da klikne do beleški, ali tekst beleški je i dalje u JavaScript paketu sajta, a `VODIC_ZA_PREDAVACA.md` i `TRANSKRIPT_PREDAVACA.md` su dostupni preko svoje adrese. Za pravu zaštitu potrebna je serverska provera.
+
+Browser provere (`scripts/*-check.mjs`) dobijaju pristup preko `scripts/presenter-access.mjs`, bez lozinke u kodu.

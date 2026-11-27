@@ -5,6 +5,8 @@ import { ScenarioIcon } from './components/Icons';
 import { byId, formatMinute, getNotes, getPlan, questions, scenarios, type DemoId, type Duration, type SlideId } from './data/scenario';
 import { initialDemo, type DemoState } from './data/simulation';
 import MegaPresentation from './MegaPresentation';
+import { PresenterLockScreen, PresenterPasswordForm } from './components/PresenterLock';
+import { hasPresenterAccess } from './presenterAccess';
 
 type View = 'home' | 'presentation' | 'library' | 'quiz' | 'guide';
 type State = { view: View; duration: Duration; slide: SlideId; demos: Record<DemoId, DemoState>; tutorial: boolean; vote: string | null; architecture: number; quickReveal: number; quizIndex: number; answers: Record<number, number>; allQuestions: boolean; startedAt: number | null; accumulated: number };
@@ -34,6 +36,7 @@ function LabApp() {
   const [toast, setToast] = useState('');
   const [now, setNow] = useState(Date.now());
   const isPresenter = new URLSearchParams(location.search).get('presenter') === '1';
+  const [presenterAccess, setPresenterAccess] = useState(hasPresenterAccess);
   const latest = useRef(state);
   latest.current = state;
   const update = useCallback((patch: Partial<State>) => setState(s => ({ ...s, ...patch })), []);
@@ -99,6 +102,7 @@ function LabApp() {
       case 'outro': return <Outro onRestart={start} onLibrary={() => update({ view: 'library' })} />;
     }
   };
+  if (isPresenter && !presenterAccess) return <PresenterLockScreen onUnlock={() => setPresenterAccess(true)} />;
   if (isPresenter) return <div className="presenter-window"><div className="presenter-top"><Brand /><span className="tag green"><Radio size={12} />Sinhronizovano lokalno</span><span className="presenter-clock">{formatSeconds(elapsed)} / {state.duration}:00</span><button className="secondary compact" onClick={toggleTimer}>{state.startedAt ? <Pause size={15} /> : <Play size={15} />}{state.startedAt ? 'Pauza' : 'Nastavi'}</button></div><div className="presenter-layout"><aside><span className="eyebrow">TVOJ KONTROLNI PANEL</span><h1>{slide.title}</h1><p className="muted">{formatMinute(slide.startMinute)}–{formatMinute(slide.startMinute + slide.durationMinutes)} · {slide.label}</p><div className="presenter-nav"><button className="secondary" onClick={() => move(-1)} disabled={slideIndex === 0}><ArrowLeft size={16} />Prethodno</button><button className="primary" onClick={() => move(1)} disabled={slideIndex === plan.length - 1}>Sledeće<ArrowRight size={16} /></button></div><div className="presenter-next"><small>SLEDEĆA TEMA</small><strong>{plan[slideIndex + 1]?.title ?? 'Predavanje završeno'}</strong><p>{getNotes(plan[slideIndex + 1]?.id ?? 'outro').find(n => n.kind === 'speech')?.text.slice(0, 180)}…</p></div><ol className="presenter-agenda">{plan.map((p, i) => <li key={p.id}><button className={state.slide === p.id ? 'active' : ''} onClick={() => update({ slide: p.id, view: 'presentation' })}><span>{String(i+1).padStart(2, '0')}</span>{p.title}<small>{formatMinute(p.startMinute)}</small></button></li>)}</ol><p className="micro-copy">Premesti ovaj prozor na svoj ekran. Na projektoru ostavi glavni prozor aplikacije. Sinhronizacija radi između prozora istog pregledača.</p></aside><Notes slideId={state.slide} /></div></div>;
 
   return <div className={`app-shell ${projector ? 'projector' : ''}`}>
@@ -113,7 +117,7 @@ function LabApp() {
       </main>
       {state.view !== 'presentation' && <footer className="main-footer"><span><ShieldCheck size={13} />Obrazovno okruženje · svi podaci su izmišljeni</span><span>NAPRAVLJENO ZA RADOZNALE.</span></footer>}
     </div>
-    {notesOpen && <aside className="notes-drawer"><div className="drawer-top"><strong><BookOpen size={17} />Beleške predavača</strong><button className="icon-button" aria-label="Zatvori beleške" onClick={() => setNotesOpen(false)}><X size={19} /></button></div><p className="notes-warning"><Eye size={15} />Ovaj panel je vidljiv na ovom ekranu. Za privatne beleške otvori zaseban prozor.</p><button className="secondary full-width" onClick={openPresenter}><ExternalLink size={15} />Odvoji beleške na drugi ekran</button><Notes slideId={state.slide} /></aside>}
+    {notesOpen && <aside className="notes-drawer"><div className="drawer-top"><strong><BookOpen size={17} />Beleške predavača</strong><button className="icon-button" aria-label="Zatvori beleške" onClick={() => setNotesOpen(false)}><X size={19} /></button></div><p className="notes-warning"><Eye size={15} />Ovaj panel je vidljiv na ovom ekranu. Za privatne beleške otvori zaseban prozor.</p>{presenterAccess ? <><button className="secondary full-width" onClick={openPresenter}><ExternalLink size={15} />Odvoji beleške na drugi ekran</button><Notes slideId={state.slide} /></> : <PresenterPasswordForm onUnlock={() => setPresenterAccess(true)} />}</aside>}
     {libraryDemo && <div className="modal-backdrop demo-overlay"><section className="library-demo-modal" role="dialog" aria-modal="true" aria-label={`${byId[libraryDemo].title} — dodatna demonstracija`}><button autoFocus className="modal-close icon-button" aria-label="Zatvori simulaciju" onClick={() => setLibraryDemo(null)}><X /></button><Demo key={libraryDemo} id={libraryDemo} state={state.demos[libraryDemo]} onChange={s => changeDemo(libraryDemo, s)} tutorial={true} /></section></div>}
     {toast && <div className="toast" role="status"><Info size={18} />{toast}<button className="icon-button" aria-label="Zatvori obaveštenje" onClick={() => setToast('')}><X size={16} /></button></div>}
   </div>;
