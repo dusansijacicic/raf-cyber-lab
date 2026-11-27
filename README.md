@@ -122,11 +122,11 @@ Originalne fotografije i logo fajlovi su u `materijali/slike-original/`. Taj fol
 python scripts/make-raf-media.py
 ```
 
-Skripta smanjuje fotografije, briše EXIF i GPS podatke sa telefona i iz AI/PDF logotipa pravi SVG (`raf-logo.svg`, `raf-logo-belo.svg`, `raf-znak-belo.svg`). Rezultat je u `public/raf/`, oko 1 MB.
+Skripta smanjuje fotografije, briše EXIF i GPS podatke sa telefona i iz AI/PDF logotipa pravi SVG (`raf-logo.svg`, `raf-logo-belo.svg`, `raf-znak.svg`, `raf-znak-belo.svg`). Rezultat je u `public/raf/`, oko 1 MB.
 
 Gde se vide:
 
-- gornja traka na svim slajdovima i u prozoru predavača: beli RAF logo (na telefonu samo znak);
+- gornja traka na svim slajdovima i u prozoru predavača: krupan beli RAF logo u staklenom „pečatu“ sa odsjajem (na telefonu samo znak); RAF znak je i diskretan vodeni žig u donjem desnom uglu svakog slajda;
 - naslovni slajd: plavi logo iznad naslova i fotografija laptopa sa terminalom iza animacije;
 - „Zdravo, ja sam…“: fotografija računarske laboratorije u kartici predavača;
 - novo poglavlje **Računarski fakultet**, tri slajda posle „Bezbednost je niz dobrih odluka“, u oba toka: šest studijskih programa sa fotografijama i linkovima, galerija (Game Dev Club, Unity, Arduino radionica, muzički studio, dizajn) i „Ne moraš da čekaš maturu“ (RAF Challenge, RAF IT Days, pripremna nastava, prijemni);

@@ -62,10 +62,13 @@ def make_logos() -> None:
     if f'fill="{RAF_BLUE}"' not in svg:
         sys.exit(f'Logo više nema očekivanu boju {RAF_BLUE}; proveri izvorni PDF.')
     (OUT / 'raf-logo.svg').write_text(clean_svg(svg, RAF_BLUE), encoding='utf-8')
-    (OUT / 'raf-logo-belo.svg').write_text(clean_svg(svg, '#ffffff'), encoding='utf-8')
+    # Beli logo za tamnu traku: bez praznog prostora oko crteža, da natpis bude krupniji.
+    white = re.sub(r'viewBox="[^"]*"', 'viewBox="3 5 137.5 23"', clean_svg(svg, '#ffffff'), count=1)
+    (OUT / 'raf-logo-belo.svg').write_text(white, encoding='utf-8')
     # Znak bez teksta: isti crtež, samo uži viewBox (x 3-33, y 7-28 u PDF jedinicama).
-    mark = re.sub(r'viewBox="[^"]*"', 'viewBox="3 7 30 21"', clean_svg(svg, '#ffffff'), count=1)
-    (OUT / 'raf-znak-belo.svg').write_text(mark, encoding='utf-8')
+    for name, color in (('raf-znak-belo.svg', '#ffffff'), ('raf-znak.svg', RAF_BLUE)):
+        mark = re.sub(r'viewBox="[^"]*"', 'viewBox="3 7 30 21"', clean_svg(svg, color), count=1)
+        (OUT / name).write_text(mark, encoding='utf-8')
 
 
 def main() -> None:

@@ -39,4 +39,4 @@ export const rafLinks = {
   upis: 'https://raf.edu.rs/upis/upis-na-osnovne-akademske-studije/'
 };
 export const rafNextLevels = 'Posle osnovnih: master akademske i master strukovne studije, pa doktorske studije.';
-export const rafPhotos = [...rafPrograms.map(p => p.photo.src), ...rafLife.map(p => p.photo.src), './raf/it-tastature.jpg', './raf/raf-laboratorija.jpg', './raf/raf-logo.svg', './raf/raf-logo-belo.svg', './raf/raf-znak-belo.svg'];
+export const rafPhotos = [...rafPrograms.map(p => p.photo.src), ...rafLife.map(p => p.photo.src), './raf/it-tastature.jpg', './raf/raf-laboratorija.jpg', './raf/raf-logo.svg', './raf/raf-logo-belo.svg', './raf/raf-znak-belo.svg', './raf/raf-znak.svg'];

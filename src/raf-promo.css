@@ -1,9 +1,16 @@
 /* RAF promotivni slajdovi, logo u traci, naslovna i završna fotografija. */
 
-/* Logo u gornjoj traci */
-.m-brand-logo{height:27px;width:auto;display:block}
-.m-brand-mark{height:26px;width:auto;display:none}
-.m-brand-divider{width:1px;height:26px;background:#4a6e93;margin:0 4px}
+/* Gornja traka: veći RAF „pečat“ sa odsjajem, vidljiv na svakom slajdu */
+.mega-app .m-topbar{height:72px;min-height:72px;background:radial-gradient(ellipse 360px 140% at 0% 50%,#2f86d470,transparent 70%),linear-gradient(110deg,#091e3e,#173e6b)}
+.m-brand-stamp{position:relative;display:inline-flex;align-items:center;padding:7px 15px;border-radius:13px;background:linear-gradient(135deg,#ffffff26,#ffffff0a);border:1px solid #ffffff3d;box-shadow:inset 0 1px 0 #ffffff38,0 8px 22px #00000030;overflow:hidden;isolation:isolate}
+.m-brand-stamp::after{content:'';position:absolute;top:-60%;bottom:-60%;left:-70%;width:45%;background:linear-gradient(100deg,transparent,#ffffff70,transparent);transform:skewX(-20deg);animation:m-raf-shine 7s ease-in-out 1.5s infinite;pointer-events:none}
+@keyframes m-raf-shine{0%{left:-70%}22%,100%{left:140%}}
+.m-brand-logo{height:34px;width:auto;display:block;filter:drop-shadow(0 0 12px #9fd0ff70)}
+.m-brand-mark{height:30px;width:auto;display:none;filter:drop-shadow(0 0 10px #9fd0ff70)}
+.m-brand-divider{width:1px;height:38px;background:#4a6e93;margin:0 6px}
+/* Vodeni žig: RAF znak u donjem desnom uglu svakog slajda, iza sadržaja */
+.mega-app .m-content{isolation:isolate}
+.m-raf-watermark{position:absolute;right:2.2vw;bottom:10px;z-index:-1;height:min(34vh,300px);width:auto;opacity:.06;pointer-events:none;user-select:none}
 
 /* Naslovna */
 .m-cover-logo{display:block;height:44px;width:auto;margin-bottom:4px}
@@ -17,7 +24,7 @@
 .m-speaker-photo{position:relative;margin:0;height:118px;overflow:hidden;border-bottom:3px solid var(--raf-yellow)}
 .m-speaker-photo>img{width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
 .m-speaker-photo>figcaption{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center;gap:8px;padding:0 26px;color:#fff;background:linear-gradient(90deg,#091e3ee6 0%,#091e3e8c 45%,#091e3e14 100%)}
-.m-speaker-photo>figcaption>img{height:30px;width:auto;align-self:flex-start}
+.m-speaker-photo>figcaption>img{height:24px;width:auto;align-self:flex-start}
 .m-speaker-photo>figcaption>span{font-size:14px;letter-spacing:1px;font-weight:650;color:#d9e9f8}
 .m-speaker-photo>.m-speaker-photo-icon{position:absolute;right:22px;top:18px;z-index:2;color:#fff}
 @media(min-width:721px) and (max-height:800px){.m-speaker-photo{height:104px}}
@@ -59,7 +66,7 @@
 .m-raf-join-photo{position:relative;margin:0;border-radius:14px;overflow:hidden;min-height:300px;background:var(--raf-navy)}
 .m-raf-join-photo>img:first-child{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .m-raf-join-photo::after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 55%,#091e3ed9)}
-.m-raf-join-logo{position:absolute;left:16px;bottom:16px;z-index:1;height:26px;width:auto}
+.m-raf-join-logo{position:absolute;left:16px;bottom:16px;z-index:1;height:21px;width:auto}
 .m-raf-join-list{display:flex;flex-direction:column;gap:9px}
 .m-raf-join-list>div{display:flex;gap:13px;align-items:flex-start;padding:11px 14px;border:1px solid var(--raf-line);border-left:4px solid var(--raf-blue);border-radius:11px;background:#fff}
 .m-raf-join-list>div:first-child{border-left-color:var(--raf-yellow)}
@@ -83,13 +90,15 @@
   .m-raf-life{grid-auto-rows:clamp(140px,23vh,200px);gap:10px}
   .m-raf-join-list{gap:7px}.m-raf-join-list>div{padding:8px 12px}.m-raf-join-list>div>span{width:34px;height:34px}.m-raf-join-list strong{font-size:16px}.m-raf-join-list p{font-size:14px}.m-raf-link{padding:8px 13px;font-size:15px}
 }
-@media(max-width:1150px){.m-brand-logo{height:23px}}
+@media(min-width:721px) and (max-height:800px){.mega-app .m-topbar{height:62px;min-height:62px}.m-brand-stamp{padding:6px 12px}.m-brand-logo{height:27px}.m-brand-divider{height:30px}.m-raf-watermark{height:min(30vh,220px)}}
+@media(max-width:1150px){.m-brand-logo{height:26px}}
+@media(prefers-reduced-motion:reduce){.m-brand-stamp::after{animation:none;display:none}}
 /* Telefon */
 @media(max-width:720px){
-  .m-brand-logo,.m-brand-divider{display:none}.m-brand-mark{display:block;height:24px}
+  .mega-app .m-topbar{height:60px;min-height:60px}.m-brand-logo,.m-brand-divider{display:none}.m-brand-mark{display:block;height:30px}.m-brand-stamp{padding:5px 9px;border-radius:10px}.m-raf-watermark{display:none}
   .m-cover-logo{height:34px}
   .m-cover-photo{inset:6% 0 10% 0}
-  .m-speaker-photo{height:96px}.m-speaker-photo>figcaption{padding:0 18px}.m-speaker-photo>figcaption>img{height:24px}
+  .m-speaker-photo{height:96px}.m-speaker-photo>figcaption{padding:0 18px}.m-speaker-photo>figcaption>img{height:20px}
   .m-raf-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.m-raf-program>div>strong{font-size:16px}.m-raf-program>div>span{font-size:13px}
   .m-raf-life{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:150px;gap:9px}
   .m-raf-join{grid-template-columns:1fr}.m-raf-join-photo{min-height:150px}
