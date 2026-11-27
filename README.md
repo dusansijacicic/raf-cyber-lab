@@ -1,0 +1,115 @@
+# RAF Cyber Lab — jedna prezentacija na sajtu
+
+Glavni prikaz je objedinjena prezentacija sa **132 slajda**, uključujući 32 teorijska uvoda, 40 uzastopnih ilustracija, osam ugrađenih demonstracija i pet kviz pitanja. Sažeti tok ima 65 slajdova i tri pitanja. Svaka tema počinje teorijom, pre konkretnog primera.
+
+## Novo poglavlje: savremene pretnje i AI
+
+Pre kviza dolazi osam novih slajdova: direktne i posredne zavisnosti, poznati propusti naspram kompromitovanih paketa, zaštita lanca isporuke, promenljivi malver, dokumentovani AI eksperimenti, ML/EDR odbrana, AI pregled koda i prompt injection. Svaki slajd ima primarne izvore i poseban govor predavača. Kompletan tok je sada okvirno 75–90 minuta, u zavisnosti od pitanja. Izvori i datumi provere su u `public/IZVORI_SAVREMENE_PRETNJE.md`.
+
+## Kako se koristi
+
+1. Otvori sajt ili samostalni `../ISPORUKA/RAF_Cyber_Lab_OFFLINE.html`.
+2. Klikni **Pusti prezentaciju**. Zatim koristi **Dalje**, strelice ili razmak.
+3. Uvod objašnjava problem, ranjivosti, napade i našu odgovornost kao programera, pa put browser → server → baza.
+4. Svaki napad prvo ima četiri teorijska slajda: ideja, mehanizam, istorija i zaštita. Zatim idu situacija, pokušaj, greška, posledica i popravka — svaka je zaseban animirani slajd sa detaljnim objašnjenjem.
+5. Na slajdu **Tvoj potez** demonstracija je već ugrađena. Prati korake desno i uporedi ranjivi i zaštićeni model. **Dalje** nastavlja istu prezentaciju.
+6. Phishing uključuje poređenje **microsoft / rnicrosoft**, sa uvećanjem razlike i izmišljenim domenima `.example`.
+7. **Sadržaj** otvara sve slajdove i izbor sažetog toka od oko 40 minuta i kompletnog toka od oko 75 minuta (75–90 uz diskusiju).
+8. **Predavač** otvara poseban sinhronizovan prozor: trenutna replika, uputstva, sledeći slajd, tajmer i ceo originalni transkript.
+
+Klik na ikonu za automatsko puštanje uključuje tajmer. Prezentacija čeka tvoj klik na naslovnoj, glasanju, phishing poređenju, kvizu i demonstracijama. Interval se bira u podešavanjima. Na nižem ekranu pojedini slajdovi i demo sadržaj mogu da se skroluju; navigacija ostaje na ekranu.
+
+## SQL primer sa DROP TABLE
+
+SQL demonstracija koristi tekstualni primer `marko15'; DROP TABLE demo_users; --`. Prikazuje odvojene SELECT i DROP naredbe, zatim uklonjenu tabelu u modelu i sačuvanu tabelu pri parametrizaciji. Više naredbi zavisi od drajvera, podešavanja i prava; Python `sqlite3.Cursor.execute()` ih ne prihvata u jednom pozivu. Nema prave baze niti izvršavanja unosa. Aktuelni govor za ovaj primer je u `src/data/sqlPresenter.json`, a originalni transkript ostaje sačuvan.
+
+## Prečice
+
+- ← / →, Page Up / Page Down: prethodni / sledeći slajd.
+- Razmak: sledeći slajd, osim tokom rada u polju ili na dugmetu.
+- F: ceo ekran; E: detaljno objašnjenje; M: sadržaj; N: beleške na trenutnom ekranu.
+- Home / End: početak / kraj; Esc: zatvori panel.
+- Na telefonu možeš koristiti dugmad ili prevlačenje levo/desno.
+
+Za privatne beleške koristi dva proširena ekrana, ne klonirani prikaz. Beleške otvorene tasterom N vide se na trenutnom ekranu. Sinhronizacija dva prozora koristi isti profil pregledača i isti domen; lokalni server je pouzdaniji od `file:` adresa.
+
+## Razvoj
+
+Potreban je Node.js 22.18+ ili kompatibilni noviji LTS.
+
+```sh
+npm install
+npm run dev
+npm test
+npm run test:mega
+npm run build
+npm run preview
+```
+
+U Windows PowerShell-u koristi `npm.cmd` ako je blokiran `npm.ps1`. Vite sluša na `http://127.0.0.1:5173`; produkcioni preview podrazumevano na portu 4173. Browser provera podrazumeva pokrenut server; drugu adresu postavi kroz `LAB_TEST_URL`.
+
+`npm test` proverava model simulacija, oba plana i redosled prezentacije. `npm run test:mega` prolazi svih slajdova (132), osam demoa, kviz, prozor predavača, animacije, reduced motion i mobilne rasporede. Za kompatibilnost, prethodni laboratorijski prikaz ostaje na `?lab=1`, sa njegovim proverama `npm run test:browser`. Glavni sajt otvara novu objedinjenu prezentaciju.
+
+## Struktura
+
+- `src/MegaPresentation.tsx`: prikaz i kontrole jedinstvene prezentacije.
+- `src/data/megaDeck.ts`: redosled, tekst, detaljna objašnjenja i uputstva za svaki kadar.
+- `src/data/attackTheory.ts`: ideja, mehanizam, istorija, zaštita, govor i izvori za svih osam napada.
+- `src/components/TheoryVisual.tsx`: teorijske kartice i navigacija kroz četiri dela.
+- `src/components/StoryVisual.tsx`: animirane, kodom nacrtane ilustracije osam scenarija.
+- `src/components/Demo.tsx`: osam ugrađenih, bezopasnih interaktivnih simulacija.
+- `src/data/transcript.json`: ceo govor iz izvornog dokumenta.
+- `src/mega.css`: responzivan izgled, animacije i podrška za smanjeno kretanje.
+- `src/raf-theme.css`: zajednička svetla paleta inspirisana raf.edu.rs; boje u ostalim stilovima koriste semantičke promenljive iz ovog fajla.
+- `src/readability.css`: krupnija tipografija, Roboto naslovi i Tahoma tekst, raspored gustih ilustracija i prikaz celog objašnjenja za čitanje.
+
+## Offline i rezervni fajlovi
+
+```sh
+node scripts/make-theory-guide.mjs
+npm run build
+node scripts/make-offline.mjs
+python scripts/package-delivery.py
+```
+
+Samostalni HTML sadrži sve biblioteke, stilove i Roboto font, bez mrežnog preuzimanja fontova ili API-ja. PowerPoint fajlovi od 24/39 slajdova ostaju kao kraća rezerva; aktuelna glavna prezentacija na sajtu ima 132 slajda. Interakcije i nova ilustrovana priča rade direktno na sajtu i u ažuriranom HTML fajlu.
+
+Za PowerPoint koristi `RAF_Cyber_Lab_VELIKI_FONT.pptx` ili `RAF_Cyber_Lab_50_min_VELIKI_FONT.pptx` iz `ISPORUKA`. Obe kopije imaju uvećan tekst u Tahomi, kod u Consolasu i sačuvane izvorne animacije (110/174). Originalne datoteke ostaju sačuvane. Skripta `scripts/large-powerpoint.ps1` pravi nove kopije pomoću instaliranog PowerPoint-a i proverava prelivanje svih tekstualnih polja; ne zatvara korisnikove dokumente.
+
+Na desktopu je glavni tekst veb prezentacije 22–26 px, teorijske kartice 18–23 px, a čitač detaljnog objašnjenja 23 px. Dugme za uvećanje u panelu „Šta se ovde dešava?“ otvara celo objašnjenje i pauzira automatski prikaz dok je panel otvoren. Navigacija, beleške, raniji laboratorijski prikaz i offline HTML koriste iste uvećane stilove.
+
+Tipografija prati Roboto naslove i Tahoma tekst sa [RAF sajta](https://raf.edu.rs/). Roboto je preuzet iz [zvaničnog Google Fonts repozitorijuma](https://github.com/google/fonts/tree/main/ofl/roboto), sa podrškom za srpska slova; font i SIL OFL 1.1 licenca su u `public/fonts`. Licenca je uključena i u samostalni HTML. Dodatna provera: `node scripts/typography-check.mjs` uz produkcioni preview na 4173.
+
+Skriptu teorije generiši pre build-a ako menjaš podatke u attackTheory.ts, kako bi i dist dobio novu kopiju. Dodatna provera `node scripts/theory-check.mjs` koristi produkcioni preview na portu 4173 i proverava teoriju na četiri veličine ekrana, kratki tok, izvore, govor i offline HTML.
+
+## Model i objavljivanje
+
+Nema pravog SQL-a, izvršavanja korisničkog JavaScript-a, čitanja kolačića, pravog upload-a ni prikupljanja lozinki. Sve promene su lokalna stanja sa izmišljenim podacima. Nema telemetrije.
+
+Vercel koristi `vercel.json`: Vite, `npm run build`, izlaz `dist`. Promenljive okruženja nisu potrebne. `.vercel` i lokalne `.env` datoteke se ne arhiviraju. Podatke objave i stvarni URL vidi u `../VERCEL_OBJAVA.md` nakon završene objave.
+
+## Teorija pre svakog primera — 10. novembar 2026.
+
+Svih osam poglavlja sada počinje idejom napada, mehanizmom i uslovima, dokumentovanim istorijskim kontekstom i mogućnostima sprečavanja. Tek potom dolaze postojeće ilustracije i demo. Dodata su 32 teorijska slajda sa objašnjenjima i govorom predavača. Sažeti tok zadržava osnovnu teoriju, istorijski trag i odgovor o zaštiti za svih osam tema.
+
+Skripta za pripremu je u `ISPORUKA/TEORIJA_NAPADA.md`, odnosno `public/TEORIJA_NAPADA.md` u izvornom projektu; na slajdovima je dostupna kroz „Izvori i skripta za pripremu“. Istorijski datumi ne predstavljaju tvrdnje o globalnom vrhuncu popularnosti. Zaštita razlikuje preventabilne propuste od rizika koji se smanjuju u više slojeva.
+
+## Vibe coding — dopuna
+
+Četiri slajda: osnovna ideja u uvodu, interaktivna provera prototipa u četiri koraka, povezivanje sa IDOR/SQL/XSS/tajnama/paketima i provere pre javne objave. Detaljna skripta sa govorom i izvorima je u `public/VIBE_CODING.md`; generiše se naredbom `node scripts/make-vibe-guide.mjs` pre build-a. Provera novih kadrova i interakcije: `node scripts/vibe-check.mjs` uz preview na 4173.
+
+Kratko predstavljanje Dušana Šijačića je drugi slajd u oba toka. Podaci koje je predavač dostavio su u `src/data/presenterProfile.ts`, prikaz u `SpeakerIntro.tsx`, a govor u sinhronizovanim beleškama. Uvod ističe devet godina rada kao saradnika u nastavi na RAF-u, skoro dve decenije podučavanja i oblasti relevantne za temu. Datum rođenja i puna radna biografija nisu deo slajda.
+
+## Jedan dokument za Gamma AI
+
+`ISPORUKA/RAF_Cyber_Lab_SADRZAJ_I_SLIKE_ZA_GAMMA.pdf` objedinjuje sadržaj svih 132 slajda, 163 ilustracije i stanja, objašnjenja, kod, odgovore na kviz i 37 primarnih izvora. Svaki korak osam demonstracija i četiri koraka provere prototipa imaju svoju sliku. Tekst se može označiti i kopirati, a PDF ima navigaciju po poglavljima i temama. Kontrole sajta i privatni prozor predavača nisu deo izvoza.
+
+Za ponovno generisanje prvo pokreni produkcioni preview na portu 4173, pa u drugom terminalu:
+
+```powershell
+node scripts/collect-gamma-content.mjs
+python -X utf8 scripts/make-gamma-pdf.py
+python -X utf8 scripts/verify-gamma-pdf.py
+```
+
+Izvoz slika koristi instalirani Chrome i Playwright; PDF skripte koriste ReportLab, Pillow, PyMuPDF i pypdf. Međufajlovi i slike za proveru su u `test-results/gamma-export`, a isporučuje se jedan samostalan PDF.

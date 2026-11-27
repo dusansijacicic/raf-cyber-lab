@@ -1,0 +1,20 @@
+{
+  "title": "SQL injection — SELECT; DROP TABLE kao tekstualna simulacija",
+  "blocks": [
+    { "kind": "stage", "text": "[Otvori SQL poglavlje. Kreni normalnim unosom marko15.]" },
+    { "kind": "speech", "text": "„Pred vama je mala aplikacija. Zamislite školski imenik. Tražim korisnika Marko, unesem marko15 i dobijem njegov izmišljeni profil. Za sada sve radi kako očekujemo.“" },
+    { "kind": "stage", "text": "[Pokaži SELECT naredbu i mesto gde završava korisnički unos.]" },
+    { "kind": "speech", "text": "„Server priprema upit za bazu. U ovoj namerno pogrešnoj ilustraciji programer spaja tekst koji je korisnik uneo sa SQL naredbom. Tu se gubi razlika između podatka i programa.“" },
+    { "kind": "stage", "text": "[Prikaži test unos: marko15'; DROP TABLE demo_users; --. Pokaži redom navodnik, ; i DROP TABLE.]" },
+    { "kind": "speech", "text": "„Šta ako neko ne unese samo ime? Ovde navodnik završava tekstualnu vrednost, a tačka-zarez odvaja naredbe. Posle prve pretrage pojavljuje se pokušaj druge naredbe: DROP TABLE demo_users. DROP TABLE znači uklanjanje cele tabele. Mi taj tekst ovde samo prikazujemo.“" },
+    { "kind": "stage", "text": "[Zastani na slajdu sa dve naredbe. Obavezno objasni uslove.]" },
+    { "kind": "speech", "text": "„Ovo ne radi isto u svakoj biblioteci. Drajver mora da dozvoli više naredbi u jednom pozivu, a nalog baze mora da ima pravo uklanjanja tabele. Na primer, Python sqlite3.Cursor.execute prihvata jednu naredbu i odbija više njih u istom pozivu. Zato prikazujemo moguću posledicu određene loše implementacije, a ne trik koji radi svuda.“" },
+    { "kind": "stage", "text": "[Prikaži simulirani ishod. Vizuelni model tabele nestaje. SQL se ne izvršava i izmišljeni podaci se ne menjaju.]" },
+    { "kind": "speech", "text": "„Tražili smo profil, a u našem modelu tabela više nije dostupna. Važno je da DROP nije samo brisanje jednog reda. Pitam vas: da li je aplikaciji koja samo pretražuje imenik uopšte potrebno pravo da uklanja tabele?“" },
+    { "kind": "stage", "text": "[Sačekaj odgovor publike. Uključi Zaštićeno i ponovi isti unos.]" },
+    { "kind": "speech", "text": "„Parametrizovani upit kaže: ovo je fiksna naredba, a ovo je vrednost. Sada ceo unos, sa tačkom-zarezom i DROP tekstom, ostaje jedna vrednost korisničkog imena. Takvog korisnika nema, ali tabela ostaje sačuvana. Zaštita nije u tome da zabranimo samo jednu reč, nego da pravilno odvojimo podatke i naredbu.“" },
+    { "kind": "stage", "text": "[Pokaži sačuvanu tabelu. Po želji otvori Pokaži kod.]" },
+    { "kind": "speech", "text": "„Uz to, nalog aplikacije dobija samo prava koja su mu potrebna. Parametrizacija ne rešava automatski ni dozvole naših korisnika. Zapamtite: korisnički unos je podatak, a ne naredba. I za sledeći primer — šta ako pronađemo pravi podatak, ali korisnik nema pravo da ga vidi?“" },
+    { "kind": "stage", "text": "[Pređi na IDOR. Resetuj demonstraciju ako želiš ponovo da pokažeš početno stanje.]" }
+  ]
+}

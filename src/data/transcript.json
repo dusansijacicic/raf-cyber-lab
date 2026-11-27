@@ -1,0 +1,654 @@
+{
+  "D1": {
+    "title": "00:00–03:00 — Otvaranje: „Da li biste uspeli da prevarite aplikaciju?“",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Slajd: NASLOV. Prikaži pozadinsku ilustraciju browsera i pitanje „Može li bez lozinke?“]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zdravo svima! Drago mi je što se danas družimo. Za početak, samo jedno kratko pitanje. Koliko vas koristi Instagram? TikTok? Discord? A koliko vas se makar jednom prijavilo na neku aplikaciju preko korisničkog imena i lozinke?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Podigni ruku i sačekaj da i učenici podignu.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Odlično. Znači, skoro svi. E sad, zamislite da imate svoj nalog, svoje poruke i fotografije. Sigurno ne želite da neko drugi može tek tako da dođe do njih. Pa hajde da vas pitam nešto zanimljivije: da li mislite da je moguće videti tuđe privatne podatke, a da ne znate tuđu lozinku?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Dva izbora na ekranu: MOŽE / NE MOŽE. Kratko glasanje.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Neki kažu može, neki ne može. I to je super, jer upravo to danas istražujemo. Pokazaću vam aplikaciju koju sam napravio samo za ovo predavanje. U njoj su svi korisnici izmišljeni, ništa ne povezujemo sa pravim sajtovima i sve što testiramo ostaje ovde.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Danas nećemo učiti kako da ugrozimo tuđe naloge. Naučićemo kako programeri slučajno naprave propust i kako stručnjaci za bezbednost takav propust, uz dozvolu, pronalaze i popravljaju. I obećavam vam: ne morate već da znate da programirate da biste razumeli ove primere.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Na kraju ćete vi meni reći: da li biste radije pravili aplikacije, ili tražili greške u njima?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Kako radi aplikacija?“]"
+      }
+    ]
+  },
+  "D2": {
+    "title": "03:00–06:00 — Šta se događa iza dugmeta „Prijavi se“?",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Slajd: tri velike kartice BROWSER → SERVER → BAZA. Animiraj tok.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Kada otvarate veb aplikaciju, vidite dugmad, slike, polja za unos i profile. To je ono što vam prikazuje browser, odnosno internet pregledač. Ali sve što vidite na ekranu nije cela aplikacija.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Kada kliknete na ‘Prijavi se’, vaš browser šalje zahtev serveru. Server je računar koji obrađuje taj zahtev i izvršava programski kod. On može da pita bazu podataka: ‘Da li postoji ovaj korisnik?’, ‘Da li je prijava ispravna?’, ‘Koje podatke sme da vidi?’ Zatim šalje odgovor nazad browseru.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik redom: Browser, Server, Baza.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pogledajte, ovde su tri dela. U prvom je korisnik. U drugom je logika aplikacije. U trećem su podaci. Najveći deo zaštite ne sme da zavisi samo od toga šta piše na ekranu. Prava provera mora da se obavlja na serveru.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zašto? Zato što korisnik može da promeni ono što šalje. Može da ukuca neobičan tekst, da izmeni broj u adresi ili da ponovi zahtev. Aplikacija zato mora da bude pripremljena za to.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zapamtite jednu rečenicu: korisnički unos je podatak, a ne naredba. Hajde sada da vidimo šta se desi kada programer to zaboravi.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: Demo 1 — SQL injection.]"
+      }
+    ]
+  },
+  "D3": {
+    "title": "06:00–12:00 — SQL Injection: podatak koji želi da bude naredba",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Ekran: demonstraciona pretraga korisnika. Režim „Ranjivo“.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pred vama je mala aplikacija. Zamislite da postoji školski portal sa nekoliko korisnika. Ja želim da pronađem profil korisnika Marko. Upišem ‘marko15’ i kliknem ‘Pretraži’.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Upiši marko15, klikni Pretraži. Pojavi se rezultat Marko.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Sve deluje normalno. Ali šta se zapravo dogodilo? Naš server je pripremio upit prema bazi. Jezik za razgovor sa relacionom bazom naziva se SQL. Njime možemo da tražimo i menjamo podatke.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Pokaži upit“.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pogledajte ovaj primer. Naredba kaže otprilike: pronađi red u tabeli korisnika čije je korisničko ime jednako onome što je ukucano. To je potpuno normalna upotreba baze. Ali u ovoj verziji programer nije napravio razliku između teksta SQL naredbe i teksta koji je uneo korisnik.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Hajde da pretpostavimo da korisnik ne unese običan nadimak, već posebno pripremljen tekst koji pokušava da promeni značenje upita. Ne morate da pamtite taj tekst — važan je princip.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Specijalno pripremljen test unos“. UI prikaže bezopasan, unapred pripremljen primer i označi delove upita različitim bojama. Ne izvršavaj sastavljeni SQL.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„U našoj simulaciji vidite da je podatak završio tamo gde je trebalo da ostane samo programska naredba. I odjednom ne dobijamo rezultat koji je programer očekivao.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Prikaži simulirani ishod“. Pojavi se ‘Neplanirano vraćen zapis’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„E sad, pitanje za vas: da li je ovo problem baze podataka ili načina na koji je programer napravio upit?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Pauza za odgovore.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Tako je — problem je u načinu pisanja programa. Baza radi ono što dobije kao naredbu. Ako smo joj poslali pogrešno sastavljenu naredbu, možemo dobiti nepredviđen rezultat.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Prebaci na „Zaštićeno“; prikaži parametrizovani upit.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Kako to popravljamo? Tako što kažemo: ovo je struktura upita, a ovo je korisnički podatak. Oni ne smeju da se mešaju. Za to služe parametrizovani upiti. Sada je čak i neobičan tekst samo tekst. Ne može da promeni samu SQL naredbu.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Ponovi isti test, prikaži ‘Nema neplaniranog rezultata’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Dakle, jedan isti unos; dve različite implementacije; dva različita ishoda. Bezbednost nije magija. Bezbednost je pažljivo programiranje.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Ipak, čak ni najbolji SQL upit ne rešava sve. Na primer, šta ako aplikacija pronađe baš onaj podatak koji ste tražili, ali vi nemate pravo da ga vidite?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: Demo 2 — IDOR.]"
+      }
+    ]
+  },
+  "D4": {
+    "title": "12:00–17:00 — IDOR: promeniš broj i vidiš tuđe podatke",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Ekran: kartica Markovog profila; izmišljena adresa skola.local/profil?id=15.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Sada je naš korisnik Marko uspešno prijavljen. Ima svoj profil, ime, poruke i školske podatke. Pogledajte adresu: na kraju piše ‘id jednako 15’. Šta mislite da je broj 15?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Sačekaj.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Tako je, identifikacioni broj profila. A sada, bez ikakvog komplikovanog alata, imamo jedno pitanje: šta ako taj broj promenimo u 16?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Traži glasanje: ‘Greška’, ‘Tuđi profil’, ‘Neće se ništa desiti’. Zatim izaberi ID 16.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„U ovoj namerno loše zamišljenoj verziji aplikacije — evo — prikazali su se Anini privatni podaci. Ali mi smo i dalje prijavljeni kao Marko. Nismo znali Aninu lozinku. Samo smo promenili broj!“"
+      },
+      {
+        "kind": "stage",
+        "text": "[UI pokazuje natpis: SIMULIRANO NEOVLAŠĆENO ČITANJE.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Ovaj tip propusta se često naziva IDOR, kada aplikacija direktno izlaže identifikator objekta, a ne proverava pravilno ko sme da pristupi samom objektu. Širi problem zove se neispravna kontrola pristupa.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pazite sad na dve reči koje zvuče slično, a znače različite stvari. Autentikacija je pitanje ‘Ko si ti?’ — na primer, da li si se uspešno prijavio. Autorizacija je pitanje ‘Šta ti smeš da uradiš?’ — da li smeš da čitaš baš te podatke.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Marko je autentikovan. Ali to ne znači da je autorizovan da čita Anin privatni profil.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Prebaci na „Zaštićeno“, ponovi promenu ID 15 → 16. Prikaži 403 — Zabranjen pristup.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Sada server proverava da li prijavljeni korisnik ima pravo na traženi profil. Za svoje podatke dobija odgovor. Za tuđe privatne podatke dobija zabranu. I to je ispravno.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Važna stvar: samo sakrivanje linka u interfejsu ne bi bilo dovoljno. Provera mora postojati na serveru, za svaki zahtev.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Dobro, imali smo SQL, imali smo brojeve u adresi. A šta je sa nečim potpuno običnim — recimo komentarom ispod objave?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: Demo 3 — XSS.]"
+      }
+    ]
+  },
+  "D5": {
+    "title": "17:00–21:00 — XSS: komentar koji ne želi da bude samo komentar",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Ekran: izmišljena društvena mreža, komentar sekcija.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zamislite da koristite neku društvenu mrežu. Vidite fotografiju i ispod nje komentare. Neko napiše ‘Super slika!’, neko pošalje smajli, neko napiše nešto duže. Deluje bezazleno.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: ‘Običan komentar’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„A sada zamislite da neko unese tekst koji liči na HTML ili JavaScript. Browser inače ume da tumači takav kod. Ako aplikacija tuđ komentar ubaci na stranicu kao aktivan kod, umesto da ga prikaže kao običan tekst, dobili smo ozbiljan problem.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: ‘Test komentar koji liči na kod’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„To se zove XSS — Cross-Site Scripting. U praksi posledice mogu biti različite, od promene izgleda stranice do ozbiljnijih problema, zavisno od ranjivosti i dostupnih zaštita.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: ‘Simuliraj nebezbedan prikaz’. Prikaži edukativnu animaciju, ne izvršavaj skriptu.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Evo, naša simulacija pokazuje šta bi moglo da pođe naopako ako komentar prestane da bude samo komentar i postane deo koda koji browser izvršava.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Sad vas pitam: da li treba potpuno zabraniti komentare da bismo bili bezbedni?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Kratka pauza.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Naravno da ne. Treba ih pravilno prikazivati. Korisnički tekst ostaje tekst. Ne sme automatski da postane aktivan HTML ili JavaScript. Uz to, postoji još nekoliko važnih zaštita, kao što je pravilan način obrade i ograničavanje izvršavanja skripti.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Prebaci na „Zaštićeno“. Isti komentar prikaži doslovno, kao tekst.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Isti unos, ali sada bezbedno prikazan. Nema nikakvog iznenadnog ponašanja. Ovo je primer koliko sitna odluka u kodu može da bude važna.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„A sada da se vratimo na nešto što svi poznajemo: lozinke. Šta ako neko ne zna vašu lozinku, ali pokušava da je pogodi mnogo puta?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: Demo 4 — Brute-force.]"
+      }
+    ]
+  },
+  "D6": {
+    "title": "21:00–24:00 — Brute-force: nije dovoljno samo imati lozinku",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Ekran: izmišljena login forma, brojač pokušaja.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Evo još jedne situacije. Neko želi da se prijavi na nalog, ali ne zna lozinku. Šta može da pokuša? Recimo, da isprobava različite kombinacije. Kada se to radi sistematski, govorimo o napadima pogađanja lozinki, kao što je brute-force. Kada se pokušavaju lozinke procurile sa drugih mesta, često govorimo o credential stuffing napadima.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Da li mislite da je dovoljno da aplikacija samo kaže ‘Pogrešna lozinka’, i tako neograničen broj puta?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Pauza.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Nije. U našem primeru simuliraćemo pet pokušaja, bez ikakvog stvarnog pogađanja naloga.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Pokreni simulaciju“. Brojač 1/5 do 5/5.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Vidite da aplikacija bez dodatne zaštite prihvata svaki novi pokušaj. To može povećati rizik, naročito ako ljudi koriste slabe ili ponovljene lozinke.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Prebaci na „Zaštićeno“.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Sada uvodimo ograničenje broja pokušaja u vremenskom periodu i dodatne provere. Tu pomaže i višefaktorska autentikacija — dodatna potvrda identiteta, ne samo lozinka.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Jednostavno trajno zaključavanje nije idealno, jer bi neko mogao namerno da zaključava tuđe naloge. Zato dobar sistem mora da vodi računa i o bezbednosti i o dostupnosti.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Dakle, čak i kada je provera lozinke ispravno napisana, moramo razmišljati o tome kako će se sistem ponašati kada neko ponavlja zahteve.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Još četiri opasnosti“.]"
+      }
+    ]
+  },
+  "D7": {
+    "title": "24:00–26:00 — Četiri brze opasnosti (CSRF, upload, phishing, sesije)",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Jedan slajd: četiri velike kartice koje se otkrivaju redom. Svaka 25–30 sekundi.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Do sada smo detaljno videli četiri problema. Ali lista se tu ne završava. Hoću za dva minuta da vam pokažem još četiri ideje koje će vam biti poznate iz svakodnevnog korišćenja interneta.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Kartica 1 — CSRF: ‘Prijavljeni ste, ali zahtev niste nameravali’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Prvo: zamislite da ste prijavljeni na neki sajt, a drugi sajt pokuša da navede vaš browser da pošalje zahtev koji niste želeli. U određenim okolnostima to je problem koji zovemo CSRF. Zato ozbiljne aplikacije imaju posebne provere takvih zahteva.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Kartica 2 — Upload: ‘Fajl ne mora biti ono što piše u nazivu’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Drugo: ako neko šalje fajl, da li je dovoljno da se on završava sa .jpg pa da verujemo da je bezbedna slika? Nije. Aplikacija mora proveriti i sadržaj i način skladištenja.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Kartica 3 — Phishing: ‘Lažna stranica’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Treće: nekad napadač uopšte ne napada program, nego pokušava da prevari čoveka. Lažna poruka i slična adresa sajta mogu navesti osobu da otkrije svoje podatke. To se zove phishing.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Kartica 4 — Sesija: ‘Digitalna propusnica’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Četvrto: nakon prijavljivanja, aplikacija često koristi sesiju, nešto poput digitalne propusnice. Ako takva propusnica bude kompromitovana, postoji rizik zloupotrebe. Zato se sesije pažljivo štite.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Vidite? Neke greške su u SQL-u, neke u proveri pristupa, neke u prikazivanju teksta, a neke u tome kako radimo sa ljudima i sesijama.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Kviz“.]"
+      }
+    ]
+  },
+  "D8": {
+    "title": "26:00–30:00 — Kviz i završna poruka",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Kviz: koristi pitanja 1, 2 i 5 iz Dela B5 za 2,5 minuta.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pre nego što završimo, tri brza pitanja. Bez ocena, samo da vidimo šta smo zapamtili.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Prvo: ako je korisnik prijavljen, da li automatski sme da vidi sve tuđe privatne profile?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Učenici glasaju. Otkrij: Ne.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Tako je. Prijava govori ko si, a dozvola govori šta smeš.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Drugo: šta pomaže da korisnički tekst ne promeni značenje SQL upita?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Učenici glasaju. Otkrij: Parametrizovani upiti.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Odlično. Razdvajamo podatke od naredbe.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„I treće: ako primetite nešto neobično na tuđem sajtu, da li je u redu da nastavite sa testiranjem bez dozvole?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Učenici glasaju. Otkrij: Ne.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Tako je. Testiramo svoje sisteme ili one za koje imamo izričitu dozvolu. Profesionalna sajber bezbednost znači i odgovornost.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Pređi na završni slajd: „Da biste razumeli kako se aplikacija napada, morate razumeti kako se pravi.“]"
+      },
+      {
+        "kind": "speech",
+        "text": "„I za kraj, želim da zapamtite jednu rečenicu: da biste razumeli kako se aplikacija napada, prvo morate razumeti kako se aplikacija pravi.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zato su programiranje, baze podataka, računarske mreže i rad veb aplikacija toliko važni. To su stvari koje se uče i izučavaju na Računarskom fakultetu, i kasnije možete da se usmerite ka razvoju softvera, sajber bezbednosti ili nekoj sasvim drugoj oblasti računarstva.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„A sada, kao što sam obećao na početku: podignite ruku ako biste više voleli da pravite aplikacije. A sada oni koji bi više voleli da pronalaze greške u njima?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Nasmej se, sačekaj reakciju.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Sjajno. I jedni i drugi su nam potrebni. Hvala vam na pažnji!“"
+      }
+    ]
+  },
+  "D9.1": {
+    "title": "CSRF — „Ako sam prijavljen, može li neko drugi da pošalje zahtev?“ (4–5 min)",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Demo 5: dve ilustrativne kartice. Levo je SkolaNet, desno „nepouzdana stranica“. Na SkolaNet-u je simulirani korisnik već prijavljen.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zamislite da ste se upravo prijavili na svoj nalog na jednoj veb aplikaciji. Sve je u redu; server zna ko ste. Onda, dok ste i dalje prijavljeni, otvorite još neku stranicu.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Sada dolazimo do jednog zanimljivog pitanja. Ako ta druga stranica pokuša da izazove zahtev prema prvom sajtu, kako prvi sajt zna da li ste baš vi želeli tu radnju?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Pokaži dve kartice. Pitanje publici: ‘Da li je dovoljno što je korisnik prijavljen?’]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Nije uvek dovoljno. Ako aplikacija ne proverava da li je zahtev očekivan i odobren, može nastati problem poznat kao CSRF, odnosno Cross-Site Request Forgery.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Recimo da imamo izmišljenu igru. U njoj korisnik može da promeni neku postavku profila. Naš demo prikazuje pokušaj da se to uradi bez očekivane potvrde. Važno: ništa se stvarno ne šalje; ovo je samo simulacija promena stanja.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Simuliraj neželjeni zahtev“; prikaži da se u ranjivom modelu postavka menja.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Ovde vidimo da je u našoj namerno pogrešnoj verziji radnja prihvaćena. Server se oslonio na to što je korisnik prijavljen, ali nije dovoljno proverio sam zahtev.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Prebaci na „Zaštićeno“. Klikni ponovo; ‘Odbijeno — token se ne poklapa’.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Kada uvedemo provere, kao što su CSRF tokeni, i pravilno podesimo kolačiće, aplikacija može odbiti zahtev koji ne prolazi zaštitu. Bitno je da se zaštita projektuje za konkretan način prijavljivanja i slanja zahteva.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pouka: nije svaki zahtev koji stiže iz vašeg browsera nužno nešto što ste vi nameravali da uradite.“"
+      }
+    ]
+  },
+  "D9.2": {
+    "title": "File Upload — „Fotografija koja nije fotografija“ (4–5 min)",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Demo 6: tri virtuelne datoteke, bez pravog upload polja.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Koliko vas je nekad poslalo domaći zadatak, CV ili fotografiju preko neke aplikacije? Sigurno veliki broj.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„A kako server zna da je fajl zaista ono što piše u njegovom nazivu? Recimo, ako se zove slika.jpg, znači li to da je automatski bezbedna slika?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Sačekaj odgovore.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Ne. Naziv i ekstenzija su samo jedan trag. Programer mora da proveri šta se zaista šalje, koje tipove datoteka sistem dozvoljava, kolika sme da bude veličina i gde se fajl bezbedno čuva.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: obična slika. Prikaži ‘Provera prošla’. Zatim ‘sumnjivi_fajl.jpg’; prikaži oznaku da se ilustrovani sadržaj ne poklapa sa očekivanim tipom.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Vidite, naziv kaže jedno, ali naši edukativni podaci prikazuju drugo. Ako se aplikacija osloni samo na tri slova na kraju naziva, može napraviti ozbiljan propust.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Prebaci na „Zaštićeno“.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Dobra aplikacija proverava dozvoljeni format i sadržaj, ograničava veličinu, čuva fajlove na bezbedan način, često pod novim imenima, i nikada ih ne tretira kao program koji treba izvršiti.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pouka: nemojte verovati fajlu samo zato što mu ime izgleda poznato.“"
+      }
+    ]
+  },
+  "D9.3": {
+    "title": "Phishing — „Najlakši put je ponekad preko čoveka“ (4–5 min)",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Demo 7: dve kartice sa izmišljenim brendom SkolaNet. Jedna legitimna skolanet.local, druga upozoravajuća skolanet-prijava.example, obe samo kao tekst.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Do sada smo gledali greške u programiranju. Ali šta ako napadač uopšte ne mora da pronađe grešku u kodu? Šta ako uspe da prevari čoveka?“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zamislite da dobijete poruku: ‘Vaš nalog će biti ugašen za deset minuta. Odmah se prijavite na ovom linku.’ Kako biste reagovali?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Pauza; pitaj nekoliko učenika.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Taj osećaj hitnosti je jedan od znakova upozorenja. Ovde su dve stranice koje na prvi pogled imaju slična imena. Ali pažljivije pogledajte njihove adrese.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Pronađi znakove upozorenja“; istakni razlike u domenu i poruci. Ne postoji login forma.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Lažna stranica može pokušati da navede korisnika da sam otkrije podatke. To se zove phishing. U takvoj situaciji najvažnije je ne ići slepo preko linka iz neočekivane poruke. Otvorite aplikaciju preko poznate adrese ili zvaničnog kanala i proverite da li postoji stvarno obaveštenje.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Dodatna potvrda prijavljivanja može smanjiti rizik, ali nije zamena za oprez.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pouka: ne mora svaka prevara da napadne računar — nekad pokušava da prevari osobu koja ga koristi.“"
+      }
+    ]
+  },
+  "D9.4": {
+    "title": "Session Hijacking — „Zašto ne kucamo lozinku za svaki klik?“ (4–5 min)",
+    "blocks": [
+      {
+        "kind": "stage",
+        "text": "[Demo 8: browser i server, konceptualna sesijska propusnica DEMO-TOKEN-123.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Kada se prijavite na aplikaciju, zašto ne morate da ukucavate lozinku svaki put kada kliknete na novu stranicu?“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Sačekaj ideje.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Zato što aplikacija obično održava sesiju. Možete da je zamislite kao privremenu digitalnu propusnicu. Server pomoću nje može da prepozna da je korisnik već uspešno prijavljen.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Prikaži put sesije“.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„I sada razmislite: šta bi se desilo kada bi neko neovlašćeno došao do važeće sesijske propusnice? U nekim slučajevima mogao bi pokušati da se predstavi kao prijavljeni korisnik. To je jedna od opasnosti koju povezujemo sa otmicom sesije.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Klik: „Simuliraj kompromitovanu sesiju“; prikazati samo ilustrativno upozorenje, nikakve prave tokene.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Ali u dobroj aplikaciji sesija se pažljivo štiti. Veza koristi HTTPS, sesijski kolačići imaju odgovarajuća zaštitna podešavanja, propusnice imaju ograničen životni vek, a odjava može da poništi sesiju.“"
+      },
+      {
+        "kind": "stage",
+        "text": "[Prebaci na „Zaštićeno“; prikaži zaštitne oznake.]"
+      },
+      {
+        "kind": "speech",
+        "text": "„Ove mere ne daju magičnu garanciju, ali značajno smanjuju određene rizike. Zato bezbednost nije samo ekran za prijavu: važan je i svaki sledeći zahtev.“"
+      },
+      {
+        "kind": "speech",
+        "text": "„Pouka: važno je zaštititi i način na koji aplikacija pamti da ste prijavljeni.“"
+      }
+    ]
+  }
+}
